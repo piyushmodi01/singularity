@@ -93,7 +93,8 @@ if __name__ == '__main__':
     mark = svg(f'<path d="{d}"/>')
     ember = svg(f'<path d="{d}"/><path d="{d}" fill="url(#ember)" clip-path="url(#tongues)"/>', GRAD + TAILCLIP)
     fa, fb = paths(FAV)
-    fav = svg(f'<path d="{fa}{fb}"/>')
+    fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#000"/>'
+           f'<g transform="translate(6.4 6.4) scale(.8)" fill="#fff"><path d="{fa}{fb}"/></g></svg>\n')
     for n, s in (('singularity-mark', mark), ('singularity-mark-ember', ember), ('singularity-mark-favicon', fav)):
         open(os.path.join(OUT, n + '.svg'), 'w').write(s)
     import json
