@@ -1,0 +1,182 @@
+{
+  "class": "sg-dialog",
+  "title": "Dialog",
+  "level": "organism",
+  "contain": true,
+  "minHeight": "24rem",
+  "summary": "A short question that stops the page until answered. It has a title, one or two sentences and one or two buttons, and never scrolls. For forms, use Modal.",
+  "responsive": "Centred from 40rem up. Below that the panel keeps 16 around it and the buttons stack with the main action first. If the screen is short, the panel scrolls inside.",
+  "states": [],
+  "selectors": [
+    ".sg-dialog__scrim",
+    ".sg-dialog__panel",
+    ".sg-dialog__icon",
+    ".sg-dialog__title",
+    ".sg-dialog__desc",
+    ".sg-dialog__actions",
+    ".sg-dialog--destructive",
+    ".sg-dialog--inline"
+  ],
+  "examples": [
+    {
+      "title": "Open it",
+      "html": "<div class=\"row\"><button class=\"sg-btn sg-btn--primary\" data-sg-open=\"dlg-leave\">Leave page</button> <button class=\"sg-btn sg-btn--secondary\" data-sg-open=\"dlg-del\">Delete project</button> <button class=\"sg-btn sg-btn--secondary\" data-sg-open=\"dlg-info\">Session ended</button></div><div class=\"sg-dialog\" id=\"dlg-leave\" hidden><div class=\"sg-dialog__scrim\"></div><div class=\"sg-dialog__panel\"><h2 class=\"sg-dialog__title\">Leave this page?</h2><p class=\"sg-dialog__desc\">You have changes that are not saved.</p><div class=\"sg-dialog__actions\"><button class=\"sg-btn sg-btn--secondary\" data-sg-close>Stay</button><button class=\"sg-btn sg-btn--primary\" data-sg-close>Leave</button></div></div></div><div class=\"sg-dialog sg-dialog--destructive\" id=\"dlg-del\" hidden><div class=\"sg-dialog__scrim\"></div><div class=\"sg-dialog__panel\"><span class=\"sg-dialog__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 5v3.8M8 11v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><h2 class=\"sg-dialog__title\">Delete this project?</h2><p class=\"sg-dialog__desc\">Its 14 pages and all comments are removed for everyone. This cannot be undone.</p><div class=\"sg-dialog__actions\"><button class=\"sg-btn sg-btn--secondary\" data-sg-close>Keep project</button><button class=\"sg-btn sg-btn--danger\" data-sg-close>Delete project</button></div></div></div><div class=\"sg-dialog\" id=\"dlg-info\" hidden><div class=\"sg-dialog__scrim\"></div><div class=\"sg-dialog__panel\"><span class=\"sg-dialog__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><h2 class=\"sg-dialog__title\">Your session ended</h2><p class=\"sg-dialog__desc\">Sign in again to carry on.</p><div class=\"sg-dialog__actions\"><button class=\"sg-btn sg-btn--primary\" data-sg-close>Sign in</button></div></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "variant",
+      "default, with icon, destructive (sg-dialog--destructive: danger icon and button)",
+      "default"
+    ],
+    [
+      "icon",
+      "optional .sg-dialog__icon above the title",
+      "none"
+    ],
+    [
+      "actions",
+      "one or two sg-btn: cancel first in the DOM, then confirm",
+      "two"
+    ],
+    [
+      "data-closable=\"false\"",
+      "Escape does nothing too",
+      "true"
+    ],
+    [
+      "initial focus",
+      "[data-sg-initial] or [autofocus], else secondary, else first button",
+      "safe action"
+    ],
+    [
+      "api",
+      "Singularity.dialog.open(id, opener), close(id); data-sg-open, data-sg-close. Needs modal.js",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab / Shift+Tab",
+      "Between the buttons only"
+    ],
+    [
+      "Escape",
+      "Same as cancel"
+    ],
+    [
+      "Open",
+      "Focus on the safest action; close returns to the opener"
+    ],
+    [
+      "Click on the dimmed page",
+      "Nothing. Answer with a button"
+    ]
+  ],
+  "a11y": [
+    "role=alertdialog and aria-modal, named by the title and described by the text.",
+    "Page behind is inert and cannot scroll. Focus stays inside.",
+    "The icon is decorative.",
+    "Phone: buttons stack full width, main action on top."
+  ],
+  "do": [
+    "Ask one question in the title; state the result in the text.",
+    "Name buttons after the result: Delete project, Keep project.",
+    "Use the destructive variant when data is lost."
+  ],
+  "dont": [
+    "Put a form, list or long text inside. Use Modal.",
+    "Open it for news. Use a toast or banner.",
+    "Use OK or Yes when a clearer verb fits.",
+    "Stack dialogs."
+  ],
+  "component": "dialog",
+  "viewer": {
+    "stage": "overlay",
+    "template": "<div class=\"sg-dialog sg-dialog--inline{variant}\"><div class=\"sg-dialog__scrim\"></div><div class=\"sg-dialog__panel\" role=\"alertdialog\" aria-modal=\"true\" aria-labelledby=\"dv-t\" aria-describedby=\"dv-d\">{icon}<h2 class=\"sg-dialog__title\" id=\"dv-t\">{title}</h2><p class=\"sg-dialog__desc\" id=\"dv-d\">{desc}</p><div class=\"sg-dialog__actions\">{cancelBtn}<button class=\"sg-btn sg-btn--{confirmVariant}\" type=\"button\" data-sg-close>{confirm}</button></div></div></div>",
+    "controls": [
+      {
+        "id": "variant",
+        "label": "Variant",
+        "options": [
+          {
+            "label": "No icon",
+            "set": {
+              "variant": "",
+              "icon": "",
+              "confirmVariant": "primary"
+            }
+          },
+          {
+            "label": "With icon",
+            "set": {
+              "variant": "",
+              "icon": "<span class=\"sg-dialog__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>",
+              "confirmVariant": "primary"
+            }
+          },
+          {
+            "label": "Destructive",
+            "set": {
+              "variant": " sg-dialog--destructive",
+              "icon": "<span class=\"sg-dialog__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 5v3.8M8 11v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>",
+              "confirmVariant": "danger"
+            }
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "label": "Buttons",
+        "options": [
+          {
+            "label": "Two",
+            "set": {
+              "cancelBtn": "<button class=\"sg-btn sg-btn--secondary\" type=\"button\" data-sg-close>Cancel</button>"
+            }
+          },
+          {
+            "label": "One",
+            "set": {
+              "cancelBtn": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Delete this project?"
+      },
+      {
+        "id": "desc",
+        "label": "Text",
+        "type": "text",
+        "default": "Its 14 pages and all comments are removed for everyone."
+      },
+      {
+        "id": "confirm",
+        "label": "Confirm label",
+        "type": "text",
+        "default": "Delete project"
+      }
+    ],
+    "stageHeight": 380
+  },
+  "guidance": {
+    "use": [
+      "A yes or no question that must be answered now.",
+      "Confirming a delete or undoable change.",
+      "A blocker with one next step."
+    ],
+    "avoid": [
+      "Anything needing a form or scrolling.",
+      "Messages needing no answer: use Toast or Banner."
+    ],
+    "keyboard": [
+      "Tab stays inside.",
+      "Focus starts on the safest button."
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "component": "popover",
+  "class": "sg-popover",
+  "title": "Popover",
+  "level": "molecule",
+  "summary": "A panel that opens next to a button and holds a menu or content. It flips sides when short on room and is a bottom sheet on phones.",
+  "responsive": "Opens beside its trigger and flips to stay on screen. Below 40rem it is a bottom sheet. If it is taller than the screen, it scrolls inside.",
+  "states": [
+    "focus"
+  ],
+  "selectors": [
+    ".sg-popover--content",
+    ".sg-popover--static",
+    ".sg-popover__title",
+    ".sg-popover__body",
+    ".sg-popover__scrim",
+    "[data-open=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Holding a menu",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\" data-sg-popover=\"pop-a\">Actions</button><div class=\"sg-popover\" id=\"pop-a\" hidden><div class=\"sg-menu\" role=\"menu\" aria-label=\"Project actions\"><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 13l.7-3L10.5 3.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L6 12.3 3 13z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Edit</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M3 10V4.5A1.5 1.5 0 0 1 4.5 3H10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span class=\"sg-menu__text\">Duplicate</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 10V2.5M5 5l3-3 3 3M3 8.5V12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12V8.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Share</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Archive</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-disabled=\"true\"><span class=\"sg-menu__text\">Move to trash</span></div></div></div>"
+    },
+    {
+      "title": "Holding content",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\" data-sg-popover=\"pop-b\">Status</button><div class=\"sg-popover sg-popover--content\" id=\"pop-b\" role=\"dialog\" aria-labelledby=\"pop-b-t\" hidden><h3 class=\"sg-popover__title\" id=\"pop-b-t\">Review status</h3><p class=\"sg-popover__body\">Two reviewers still need to approve this change.</p></div>"
+    },
+    {
+      "title": "Placed above",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\" data-sg-popover=\"pop-c\" data-sg-placement=\"top\">Opens above</button><div class=\"sg-popover sg-popover--content\" id=\"pop-c\" data-sg-placement=\"top\" role=\"dialog\" aria-labelledby=\"pop-c-t\" hidden><h3 class=\"sg-popover__title\" id=\"pop-c-t\">Review status</h3><p class=\"sg-popover__body\">Two reviewers still need to approve this change.</p></div>"
+    },
+    {
+      "title": "Placed to the end",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\" data-sg-popover=\"pop-d\" data-sg-placement=\"end\">Opens beside</button><div class=\"sg-popover sg-popover--content\" id=\"pop-d\" data-sg-placement=\"end\" role=\"dialog\" aria-labelledby=\"pop-d-t\" hidden><h3 class=\"sg-popover__title\" id=\"pop-d-t\">Review status</h3><p class=\"sg-popover__body\">Two reviewers still need to approve this change.</p></div>"
+    }
+  ],
+  "props": [
+    [
+      "data-sg-popover",
+      "on the button: popover id",
+      "none"
+    ],
+    [
+      "data-sg-placement",
+      "flips if no room",
+      "bottom"
+    ],
+    [
+      "data-sg-align",
+      "along the button's edge",
+      "start"
+    ],
+    [
+      "data-sg-gap",
+      "button to panel, px",
+      "8"
+    ],
+    [
+      "data-sg-same-width",
+      "on the popover: at least button width",
+      "off"
+    ],
+    [
+      "data-sg-open",
+      "on the popover: open on load",
+      "off"
+    ],
+    [
+      "sg:open, sg:close",
+      "events on the popover",
+      "none"
+    ],
+    [
+      "Singularity.position(anchor, el, options)",
+      "shared helper. Options: placement, align, gap, margin, sameWidth, flip",
+      "none"
+    ],
+    [
+      "Singularity.popover",
+      "open(pop), close(pop, refocus), toggle(pop), isOpen(pop), reposition()",
+      "none"
+    ],
+    [
+      "data-sg-flip",
+      "false keeps the chosen side even if it does not fit",
+      "true"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Enter / Space on the button",
+      "Open, focus moves in"
+    ],
+    [
+      "Arrow Down / Up on the button",
+      "With a menu: open on first or last row"
+    ],
+    [
+      "Escape",
+      "Close, focus returns to the button"
+    ],
+    [
+      "Tab out",
+      "Close; focus moves on"
+    ]
+  ],
+  "a11y": [
+    "The button gets aria-haspopup (menu, listbox or dialog), aria-expanded and aria-controls.",
+    "Content popovers are role=dialog and need a title or aria-label. A menu inside keeps the menu role.",
+    "Not modal: the page behind stays reachable, and an outside click closes it.",
+    "On phones, tapping the dimmed background closes the sheet."
+  ],
+  "do": [
+    "Use it for a few options or a little content.",
+    "Give content popovers a short title.",
+    "Keep it under about 24rem wide."
+  ],
+  "dont": [
+    "Use it for something that must be answered. Use a dialog.",
+    "Put a long form in it. Use a modal.",
+    "Stack popovers."
+  ],
+  "guidance": {
+    "use": [
+      "Open it from a button, never hover.",
+      "Menu inside for actions, a few lines for details."
+    ],
+    "avoid": [
+      "Do not use it as a tooltip (hover, one line).",
+      "Do not open it on page load in real products."
+    ],
+    "keyboard": [
+      "Enter or Space opens.",
+      "Escape closes."
+    ]
+  },
+  "viewer": {
+    "stage": "overlay",
+    "template": "<button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\" data-sg-popover=\"vpop\" data-sg-placement=\"{placement}\">{label}</button><div class=\"sg-popover {cls}\" id=\"vpop\" data-sg-open {role}>{body}</div>",
+    "controls": [
+      {
+        "id": "content",
+        "label": "Holds",
+        "options": [
+          {
+            "label": "Menu",
+            "set": {
+              "cls": "",
+              "role": "",
+              "body": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"Project actions\"><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 13l.7-3L10.5 3.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L6 12.3 3 13z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Edit</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M3 10V4.5A1.5 1.5 0 0 1 4.5 3H10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span class=\"sg-menu__text\">Duplicate</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 10V2.5M5 5l3-3 3 3M3 8.5V12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12V8.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Share</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Archive</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-disabled=\"true\"><span class=\"sg-menu__text\">Move to trash</span></div></div>"
+            }
+          },
+          {
+            "label": "Content",
+            "set": {
+              "cls": "sg-popover--content",
+              "role": "role=\"dialog\" aria-label=\"Review status\"",
+              "body": "<h3 class=\"sg-popover__title\">Review status</h3><p class=\"sg-popover__body\">Two reviewers still need to approve this change.</p>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "placement",
+        "label": "Placement",
+        "options": [
+          {
+            "label": "Bottom",
+            "set": {
+              "placement": "bottom"
+            }
+          },
+          {
+            "label": "Top",
+            "set": {
+              "placement": "top"
+            }
+          },
+          {
+            "label": "Start",
+            "set": {
+              "placement": "start"
+            }
+          },
+          {
+            "label": "End",
+            "set": {
+              "placement": "end"
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Button label",
+        "type": "text",
+        "default": "Actions"
+      }
+    ],
+    "stageHeight": 380,
+    "center": true
+  },
+  "tokens": [
+    "bg-card",
+    "border-strong",
+    "radius-14",
+    "shadow-2",
+    "shadow-3",
+    "layer-dropdown",
+    "state-scrim",
+    "focus-ring"
+  ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page title</title>
+  <link rel="stylesheet" href="../singularity/tokens.css">
+  <link rel="stylesheet" href="../singularity/singularity.css">
+  <style>
+    h1 { margin: 0 0 var(--space-12); font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-line); font-weight: var(--text-heading-1-weight); letter-spacing: -0.03em; }
+    .lead { margin: 0; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <a class="sg-skip" href="#main">Skip to content</a>
+  <header class="sg-nav" data-autohide>
+    <div class="sg-nav__bar">
+      <a class="sg-nav__brand" href="#home">Product</a>
+      <nav class="sg-nav__links" id="nav-links" aria-label="Primary">
+        <a class="sg-nav__link" href="#home" aria-current="page">Home</a>
+        <a class="sg-nav__link" href="#reports">Reports</a>
+      </nav>
+      <button type="button" class="sg-nav__toggle" aria-label="Menu" aria-controls="nav-links">
+        <svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sg-container sg-page" id="main">
+    <div class="sg-grid">
+      <div class="sg-col-full">
+        <div class="sg-readable sg-stack sg-stack--section">
+          <header>
+            <h1>Page title</h1>
+            <p class="lead">One sentence on what this page is for.</p>
+          </header>
+
+          <section class="sg-card" aria-labelledby="h-empty">
+            <h2 class="sg-card__title" id="h-empty">Nothing here yet</h2>
+            <p class="sg-card__body">Say why it is empty and what a project is. Then offer one action.</p>
+            <div class="sg-card__footer">
+              <button type="button" class="sg-btn sg-btn--primary" id="create"><span class="sg-btn__label">Create project</span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sg-footer sg-footer--slim">
+    <div class="sg-footer__legal"><span>Footer text</span></div>
+  </footer>
+
+  <script src="../singularity/singularity.js"></script>
+  <script>
+    document.getElementById("create").addEventListener("click", function () {
+      Singularity.toast({ kind: "success", title: "Project created" });
+    });
+  </script>
+</body>
+</html>

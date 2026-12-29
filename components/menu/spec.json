@@ -1,0 +1,250 @@
+{
+  "component": "menu",
+  "class": "sg-menu",
+  "title": "Menu",
+  "level": "molecule",
+  "summary": "A list of actions or choices in rows. It works alone or inside a popover.",
+  "responsive": "Rows are 40 tall and 48 on touch. Row text cuts with an ellipsis and the shortcut shrinks first. Below 40rem a submenu opens as an indented list.",
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-menu__item",
+    ".sg-menu__text",
+    ".sg-menu__icon",
+    ".sg-menu__mark",
+    ".sg-menu__shortcut",
+    ".sg-menu__chevron",
+    ".sg-menu__label",
+    ".sg-menu__divider",
+    ".sg-menu--sub",
+    "[role=\"menuitemradio\"]",
+    "[aria-checked=\"true\"]",
+    "[aria-disabled=\"true\"]",
+    "[aria-expanded=\"true\"]",
+    "[data-state=\"hover\"]",
+    "[data-state=\"pressed\"]",
+    "[data-state=\"focus\"]"
+  ],
+  "examples": [
+    {
+      "title": "Standard",
+      "html": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"Project actions\"><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 13l.7-3L10.5 3.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L6 12.3 3 13z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Edit</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M3 10V4.5A1.5 1.5 0 0 1 4.5 3H10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span class=\"sg-menu__text\">Duplicate</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 10V2.5M5 5l3-3 3 3M3 8.5V12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12V8.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Share</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Archive</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-disabled=\"true\"><span class=\"sg-menu__text\">Move to trash</span></div></div>"
+    },
+    {
+      "title": "With checkmarks",
+      "html": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"View options\"><div role=\"group\" aria-labelledby=\"m2g1\"><div class=\"sg-menu__label\" id=\"m2g1\">Show</div><div class=\"sg-menu__item\" role=\"menuitemcheckbox\" aria-checked=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Grid lines</span></div><div class=\"sg-menu__item\" role=\"menuitemcheckbox\" aria-checked=\"false\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Rulers</span></div></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div role=\"group\" aria-labelledby=\"m2g2\"><div class=\"sg-menu__label\" id=\"m2g2\">Density</div><div class=\"sg-menu__item\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Compact</span></div><div class=\"sg-menu__item\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Comfortable</span></div><div class=\"sg-menu__item\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Spacious</span></div></div></div>"
+    },
+    {
+      "title": "With shortcuts",
+      "html": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"Edit\"><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Undo</span><span class=\"sg-menu__shortcut\">Cmd Z</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Redo</span><span class=\"sg-menu__shortcut\">Shift Cmd Z</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Cut</span><span class=\"sg-menu__shortcut\">Cmd X</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Copy</span><span class=\"sg-menu__shortcut\">Cmd C</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-disabled=\"true\"><span class=\"sg-menu__text\">Paste</span><span class=\"sg-menu__shortcut\">Cmd V</span></div></div>"
+    },
+    {
+      "title": "With a submenu",
+      "html": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"File\"><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">New file</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-controls=\"m4sub\"><span class=\"sg-menu__text\">Export as</span><span class=\"sg-menu__chevron\" aria-hidden=\"true\"></span></div><div class=\"sg-menu sg-menu--sub\" id=\"m4sub\" role=\"menu\" aria-label=\"Export as\" hidden><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">PNG</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">SVG</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">PDF</span></div></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Print</span></div></div>"
+    },
+    {
+      "title": "Group labels and dividers",
+      "html": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"Project\"><div role=\"group\" aria-labelledby=\"m5g1\"><div class=\"sg-menu__label\" id=\"m5g1\">File</div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Open</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Rename</span></div></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div role=\"group\" aria-labelledby=\"m5g2\"><div class=\"sg-menu__label\" id=\"m5g2\">Danger zone</div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Remove access</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-disabled=\"true\"><span class=\"sg-menu__text\">Delete project</span></div></div></div>"
+    },
+    {
+      "title": "Inside a popover",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\" data-sg-popover=\"menu-pop\">Actions</button><div class=\"sg-popover\" id=\"menu-pop\" hidden><div class=\"sg-menu\" role=\"menu\" aria-label=\"Project actions\"><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 13l.7-3L10.5 3.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L6 12.3 3 13z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Edit</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M3 10V4.5A1.5 1.5 0 0 1 4.5 3H10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span class=\"sg-menu__text\">Duplicate</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 10V2.5M5 5l3-3 3 3M3 8.5V12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12V8.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Share</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Archive</span></div><div class=\"sg-menu__item\" role=\"menuitem\" aria-disabled=\"true\"><span class=\"sg-menu__text\">Move to trash</span></div></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "role",
+      "menu on the list. menuitem, menuitemcheckbox or menuitemradio per row",
+      "menu / menuitem"
+    ],
+    [
+      "aria-checked",
+      "true or false on checkbox and radio rows",
+      "none"
+    ],
+    [
+      "aria-disabled",
+      "row is skipped and cannot activate",
+      "false"
+    ],
+    [
+      "aria-haspopup, aria-controls",
+      "on a submenu row. Submenu is a sibling .sg-menu--sub",
+      "none"
+    ],
+    [
+      "data-value",
+      "value in sg:select. Defaults to row text",
+      "row text"
+    ],
+    [
+      "data-keep-open",
+      "on a checkbox or radio row (or the menu): popover stays open",
+      "off"
+    ],
+    [
+      "sg:select",
+      "event on the row. detail: item, menu, value, checked, keepOpen",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Arrow Down / Up",
+      "Next or previous row. Wraps"
+    ],
+    [
+      "Home / End",
+      "First or last row"
+    ],
+    [
+      "Type letters",
+      "Jump to a row starting with them"
+    ],
+    [
+      "Enter / Space",
+      "Choose the row. Toggles a checkbox. Opens a submenu"
+    ],
+    [
+      "Arrow Right (Left in right-to-left)",
+      "Open a submenu and enter it"
+    ],
+    [
+      "Arrow Left or Escape",
+      "Close a submenu, back to its row"
+    ],
+    [
+      "Escape",
+      "In a popover: close, focus returns to the button"
+    ],
+    [
+      "Tab",
+      "Leave the menu. Closes a popover"
+    ]
+  ],
+  "a11y": [
+    "The list is role=menu. Rows are menuitem, menuitemcheckbox or menuitemradio. Group radios with role=group.",
+    "One row at a time is in the tab order (roving tabindex).",
+    "A checked row shows a check or dot, never colour alone.",
+    "The keyboard skips disabled rows. Rows are at least 40px high."
+  ],
+  "do": [
+    "Use it for actions on one thing: edit, share, delete.",
+    "Put the riskiest action last, after a divider.",
+    "Keep row text to a few words.",
+    "Add group labels past seven rows."
+  ],
+  "dont": [
+    "Forms, long text or buttons in a row. Use a popover.",
+    "Submenus more than one level deep.",
+    "Picking a form value. Use Select.",
+    "Hiding an unavailable row. Disable it and explain nearby."
+  ],
+  "guidance": {
+    "use": [
+      "Menu, popover or tooltip? A menu is a list of actions; you pick one. A popover is a panel opened from a button; it can hold a menu or other content. A tooltip is one short line naming a control, with nothing to act on.",
+      "Checkmark rows for on/off options. Radio rows when only one can be on.",
+      "Group related rows with a label or divider."
+    ],
+    "avoid": [
+      "Forms or long text in a menu. Use a popover.",
+      "Choosing a form value. Use Select."
+    ],
+    "keyboard": [
+      "Arrows move, Home and End jump, letters search.",
+      "Enter or Space chooses. Escape closes."
+    ]
+  },
+  "viewer": {
+    "template": "<div class=\"sg-menu\" role=\"menu\" aria-label=\"Example menu\">{rows}</div>",
+    "controls": [
+      {
+        "id": "type",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Standard",
+            "set": {
+              "rows": "<div class=\"sg-menu__item\" role=\"menuitem\" {state}><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 13l.7-3L10.5 3.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L6 12.3 3 13z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Edit</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"5\" y=\"5\" width=\"8\" height=\"8\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M3 10V4.5A1.5 1.5 0 0 1 4.5 3H10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span class=\"sg-menu__text\">Duplicate</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 10V2.5M5 5l3-3 3 3M3 8.5V12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 13 12V8.5\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><span class=\"sg-menu__text\">Share</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Archive</span></div><div class=\"sg-menu__item\" role=\"menuitem\" {disabled}><span class=\"sg-menu__text\">Move to trash</span></div>"
+            }
+          },
+          {
+            "label": "Checkmarks",
+            "set": {
+              "rows": "<div class=\"sg-menu__item\" role=\"menuitemcheckbox\" aria-checked=\"true\" {state}><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Grid lines</span></div><div class=\"sg-menu__item\" role=\"menuitemcheckbox\" aria-checked=\"false\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Rulers</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitemradio\" aria-checked=\"false\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Compact</span></div><div class=\"sg-menu__item\" role=\"menuitemradio\" aria-checked=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Comfortable</span></div><div class=\"sg-menu__item\" role=\"menuitemradio\" aria-checked=\"false\" {disabled}><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Spacious</span></div>"
+            }
+          },
+          {
+            "label": "Shortcuts",
+            "set": {
+              "rows": "<div class=\"sg-menu__item\" role=\"menuitem\" {state}><span class=\"sg-menu__text\">Undo</span><span class=\"sg-menu__shortcut\">Cmd Z</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Redo</span><span class=\"sg-menu__shortcut\">Shift Cmd Z</span></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Cut</span><span class=\"sg-menu__shortcut\">Cmd X</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Copy</span><span class=\"sg-menu__shortcut\">Cmd C</span></div><div class=\"sg-menu__item\" role=\"menuitem\" {disabled}><span class=\"sg-menu__text\">Paste</span><span class=\"sg-menu__shortcut\">Cmd V</span></div>"
+            }
+          },
+          {
+            "label": "Groups",
+            "set": {
+              "rows": "<div role=\"group\" aria-labelledby=\"vg1\"><div class=\"sg-menu__label\" id=\"vg1\">File</div><div class=\"sg-menu__item\" role=\"menuitem\" {state}><span class=\"sg-menu__text\">Open</span></div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Rename</span></div></div><div class=\"sg-menu__divider\" role=\"separator\"></div><div role=\"group\" aria-labelledby=\"vg2\"><div class=\"sg-menu__label\" id=\"vg2\">More</div><div class=\"sg-menu__item\" role=\"menuitem\"><span class=\"sg-menu__text\">Remove access</span></div><div class=\"sg-menu__item\" role=\"menuitem\" {disabled}><span class=\"sg-menu__text\">Delete project</span></div></div>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "data-state=\"hover\"",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "data-state=\"pressed\"",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "data-state=\"focus\"",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Disabled row",
+            "set": {
+              "state": "",
+              "disabled": "aria-disabled=\"true\""
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 360
+  },
+  "tokens": [
+    "bg-card",
+    "border-strong",
+    "text-primary",
+    "text-muted",
+    "text-disabled",
+    "state-hover",
+    "state-pressed",
+    "focus-ring",
+    "shadow-2"
+  ]
+}

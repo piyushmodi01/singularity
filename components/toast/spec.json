@@ -1,0 +1,188 @@
+{
+  "class": "sg-toast",
+  "title": "Toast",
+  "level": "molecule",
+  "summary": "A short message about something that just happened. It never blocks. Success and info go after 5 seconds, errors stay, and up to three stack.",
+  "responsive": "Bottom end from 40rem and full width at the bottom below it, inside the safe area. At most three show, and fewer when the screen is short.",
+  "states": [],
+  "selectors": [
+    ".sg-toasts",
+    ".sg-toasts__group",
+    ".sg-toast--success",
+    ".sg-toast--warning",
+    ".sg-toast--danger",
+    ".sg-toast__action",
+    ".sg-toast__close",
+    "[data-leaving=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Trigger one",
+      "html": "<div class=\"row\"><button class=\"sg-btn sg-btn--secondary\" data-sg-toast=\"Saved\" data-message=\"Your changes are live.\" data-kind=\"success\">Success</button><button class=\"sg-btn sg-btn--secondary\" data-sg-toast=\"Link copied\" data-kind=\"info\">Info</button><button class=\"sg-btn sg-btn--secondary\" data-sg-toast=\"Storage almost full\" data-message=\"You have 2 GB left.\" data-kind=\"warning\">Warning</button><button class=\"sg-btn sg-btn--secondary\" data-sg-toast=\"Could not save\" data-message=\"Check your connection and try again.\" data-kind=\"danger\">Error (stays)</button><button class=\"sg-btn sg-btn--secondary\" data-sg-toast=\"Item deleted\" data-undo data-kind=\"info\">With undo</button></div>"
+    },
+    {
+      "title": "Specimen",
+      "html": "<div class=\"sg-toast sg-toast--success\" role=\"status\" style=\"animation:none\"><span class=\"sg-toast__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M5.2 8.2l1.9 1.9 3.7-3.9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><div class=\"sg-toast__body\"><p class=\"sg-toast__title\">Saved</p><p class=\"sg-toast__message\">Your changes are live.</p></div><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-toast__close\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>"
+    }
+  ],
+  "props": [
+    [
+      "kind",
+      "info, success, warning, danger (error works as danger)",
+      "info"
+    ],
+    [
+      "title / message",
+      "title required, message optional",
+      "none"
+    ],
+    [
+      "action",
+      "{label, onClick}; sg-btn ghost small",
+      "none"
+    ],
+    [
+      "duration",
+      "ms; 0 keeps it. Hover and focus pause",
+      "5000"
+    ],
+    [
+      "return value",
+      "{dismiss(), el}",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Reaches the action and dismiss button"
+    ],
+    [
+      "Escape",
+      "Dismisses the focused toast; focus returns"
+    ],
+    [
+      "Hover or focus",
+      "Pauses the timer; leaving resumes it (1.5 s minimum)"
+    ]
+  ],
+  "a11y": [
+    "Success, info and warning use a polite live region. Errors use an assertive one.",
+    "Each kind has its own icon shape and a hidden lead word (Success, Error).",
+    "Action and dismiss are named buttons.",
+    "Reduced motion: no slide.",
+    "Never the only confirmation of something important."
+  ],
+  "do": [
+    "Confirm in one line. Offer Undo for reversible deletes.",
+    "Keep titles under five words."
+  ],
+  "dont": [
+    "Use a toast for something that needs action. Use Dialog, Modal or inline.",
+    "Stack more than three.",
+    "Put a form or long text inside.",
+    "Rely on the timer for important actions. Not everyone can pause it."
+  ],
+  "component": "toast",
+  "viewer": {
+    "template": "<div class=\"sg-toast sg-toast--{kind}\" role=\"{role}\" style=\"animation:none\"><span class=\"sg-toast__icon\">{icon}</span><div class=\"sg-toast__body\"><p class=\"sg-toast__title\">{title}</p>{message}</div>{action}<button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-toast__close\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>",
+    "controls": [
+      {
+        "id": "kind",
+        "label": "Kind",
+        "options": [
+          {
+            "label": "Info",
+            "set": {
+              "kind": "info",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "role": "status"
+            }
+          },
+          {
+            "label": "Success",
+            "set": {
+              "kind": "success",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M5.2 8.2l1.9 1.9 3.7-3.9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+              "role": "status"
+            }
+          },
+          {
+            "label": "Warning",
+            "set": {
+              "kind": "warning",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 2.2l6.2 11H1.8L8 2.2z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M8 6.8v3M8 11.8v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "role": "status"
+            }
+          },
+          {
+            "label": "Error",
+            "set": {
+              "kind": "danger",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 5v3.8M8 11v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "role": "alert"
+            }
+          }
+        ]
+      },
+      {
+        "id": "msg",
+        "label": "Message",
+        "options": [
+          {
+            "label": "With message",
+            "set": {
+              "message": "<p class=\"sg-toast__message\">Your changes are live.</p>"
+            }
+          },
+          {
+            "label": "Title only",
+            "set": {
+              "message": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "act",
+        "label": "Action",
+        "options": [
+          {
+            "label": "None",
+            "set": {
+              "action": ""
+            }
+          },
+          {
+            "label": "Undo",
+            "set": {
+              "action": "<button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--sm sg-toast__action\">Undo</button>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Saved"
+      }
+    ],
+    "stageHeight": 200
+  },
+  "guidance": {
+    "use": [
+      "Say that an action worked or failed.",
+      "Offer Undo after a reversible delete.",
+      "Use error for failures so the toast stays."
+    ],
+    "avoid": [
+      "Do not use a toast for a decision.",
+      "Do not add forms or several actions."
+    ],
+    "keyboard": [
+      "Tab reaches Undo and Dismiss.",
+      "Escape dismisses the focused toast."
+    ]
+  }
+}

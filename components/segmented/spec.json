@@ -1,0 +1,276 @@
+{
+  "class": "sg-segmented",
+  "title": "Segmented control",
+  "level": "molecule",
+  "summary": "A single-choice switch between views of the same content. Two to six segments, labelled or icon only. A pill slides to the choice.",
+  "responsive": "Items stay on one line. When the control is too wide it scrolls sideways with equal padding at both ends. On touch it grows to 48 tall.",
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-segmented--sm",
+    ".sg-segmented--lg",
+    ".sg-segmented--block",
+    ".sg-segmented--icon",
+    ".sg-segmented__item",
+    ".sg-segmented__label",
+    "[aria-checked=\"true\"]",
+    "[data-sg-ready]"
+  ],
+  "examples": [
+    {
+      "title": "Labelled (md)",
+      "html": "<div class=\"sg-segmented\" aria-label=\"View\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\"><span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\"><span class=\"sg-segmented__label\">Grid</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\"><span class=\"sg-segmented__label\">Board</span></button></div>"
+    },
+    {
+      "title": "Icon only (labels kept for screen readers)",
+      "html": "<div class=\"sg-segmented sg-segmented--icon\" aria-label=\"View\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4.5h8M5 8h8M5 11.5h8M2.5 4.5h.01M2.5 8h.01M2.5 11.5h.01\"/></svg><span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"9\" y=\"2.5\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"2.5\" y=\"9\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"9\" y=\"9\" width=\"4.5\" height=\"4.5\" rx=\"1\"/></svg><span class=\"sg-segmented__label\">Grid</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"3.5\" height=\"11\" rx=\"1\"/><rect x=\"7\" y=\"2.5\" width=\"3.5\" height=\"7\" rx=\"1\"/><rect x=\"11.5\" y=\"2.5\" width=\"2\" height=\"9\" rx=\"1\"/></svg><span class=\"sg-segmented__label\">Board</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"chart\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13V8M8 13V3M13 13V6\"/></svg><span class=\"sg-segmented__label\">Chart</span></button></div>"
+    },
+    {
+      "title": "Sizes",
+      "html": "<div class=\"stack\"><div class=\"sg-segmented sg-segmented--sm\" aria-label=\"View\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\"><span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\"><span class=\"sg-segmented__label\">Grid</span></button></div><div class=\"sg-segmented sg-segmented--lg\" aria-label=\"View\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\"><span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\"><span class=\"sg-segmented__label\">Grid</span></button></div></div>"
+    },
+    {
+      "title": "Block, three options",
+      "html": "<div class=\"sg-segmented sg-segmented--block\" aria-label=\"Section\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\"><span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\"><span class=\"sg-segmented__label\">Grid</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\"><span class=\"sg-segmented__label\">Board</span></button></div>"
+    },
+    {
+      "title": "Six segments (scrolls when narrow)",
+      "html": "<div class=\"sg-segmented sg-segmented--icon\" aria-label=\"View\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4.5h8M5 8h8M5 11.5h8M2.5 4.5h.01M2.5 8h.01M2.5 11.5h.01\"/></svg><span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"9\" y=\"2.5\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"2.5\" y=\"9\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"9\" y=\"9\" width=\"4.5\" height=\"4.5\" rx=\"1\"/></svg><span class=\"sg-segmented__label\">Grid</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"3.5\" height=\"11\" rx=\"1\"/><rect x=\"7\" y=\"2.5\" width=\"3.5\" height=\"7\" rx=\"1\"/><rect x=\"11.5\" y=\"2.5\" width=\"2\" height=\"9\" rx=\"1\"/></svg><span class=\"sg-segmented__label\">Board</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"chart\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13V8M8 13V3M13 13V6\"/></svg><span class=\"sg-segmented__label\">Chart</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"map\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 4l3.5-1.5 4 1.5 3.5-1.5v9.5L10 13.5l-4-1.5-3.5 1.5z\"/></svg><span class=\"sg-segmented__label\">Map</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"table\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"3\" width=\"11\" height=\"10\" rx=\"1.5\"/><path d=\"M2.5 7h11M7 7v6\"/></svg><span class=\"sg-segmented__label\">Table</span></button></div>"
+    },
+    {
+      "title": "One disabled",
+      "html": "<div class=\"sg-segmented\" aria-label=\"Plan\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\">Monthly</button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\">Yearly</button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" disabled>Lifetime</button></div>"
+    }
+  ],
+  "props": [
+    [
+      "size",
+      "sm 32, md 40, lg 48",
+      "md"
+    ],
+    [
+      "block",
+      "fills the row; items share width",
+      "false"
+    ],
+    [
+      "segments",
+      "two to six, short labels",
+      "none"
+    ],
+    [
+      "sg-segmented--icon",
+      "icon only; each item keeps a visually hidden label",
+      "off"
+    ],
+    [
+      "event",
+      "sg:change with detail.value",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "One stop, on the selected item"
+    ],
+    [
+      "Arrow Left/Right",
+      "Moves and selects; wraps"
+    ],
+    [
+      "Home, End",
+      "First or last item"
+    ]
+  ],
+  "a11y": [
+    "role=radiogroup with role=radio items, aria-checked and roving tabindex. Not tablist: no panels. If each choice owns a panel, use Tabs.",
+    "The group needs an aria-label.",
+    "Selection follows focus. No confirm step.",
+    "Icon-only items keep a hidden text label as the name.",
+    "The pill is decoration. The selected item also changes text colour.",
+    "Arrow keys skip disabled items."
+  ],
+  "do": [
+    "Two to six options, one or two word labels.",
+    "Use it when options swap a view or setting in place."
+  ],
+  "dont": [
+    "Page navigation. Use the nav or Tabs.",
+    "Actions. Each segment is a choice, not a button."
+  ],
+  "component": "segmented",
+  "guidance": {
+    "use": [
+      "Icons only for familiar glyphs, with hidden label text.",
+      "On phones, two to four labelled segments. Longer sets scroll."
+    ],
+    "avoid": [
+      "Six labelled segments in a narrow space.",
+      "Unclear icon-only segments."
+    ],
+    "keyboard": [
+      "Tab once, then Left and Right move and select.",
+      "Home and End jump to first and last."
+    ]
+  },
+  "viewer": {
+    "template": "<div class=\"sg-segmented sg-segmented--{size}{icls}{blk}\" aria-label=\"View\"><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"true\" data-value=\"list\">{i1}<span class=\"sg-segmented__label\">List</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"grid\" data-state=\"{state}\" {dis}>{i2}<span class=\"sg-segmented__label\">Grid</span></button>{rest}</div>",
+    "controls": [
+      {
+        "id": "count",
+        "label": "Segments",
+        "options": [
+          {
+            "label": "2",
+            "set": {
+              "rest": ""
+            }
+          },
+          {
+            "label": "3",
+            "set": {
+              "rest": "<button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\">{i3}<span class=\"sg-segmented__label\">Board</span></button>"
+            }
+          },
+          {
+            "label": "4",
+            "set": {
+              "rest": "<button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\">{i3}<span class=\"sg-segmented__label\">Board</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"chart\">{i4}<span class=\"sg-segmented__label\">Chart</span></button>"
+            }
+          },
+          {
+            "label": "5",
+            "set": {
+              "rest": "<button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\">{i3}<span class=\"sg-segmented__label\">Board</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"chart\">{i4}<span class=\"sg-segmented__label\">Chart</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"map\">{i5}<span class=\"sg-segmented__label\">Map</span></button>"
+            }
+          },
+          {
+            "label": "6",
+            "set": {
+              "rest": "<button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"board\">{i3}<span class=\"sg-segmented__label\">Board</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"chart\">{i4}<span class=\"sg-segmented__label\">Chart</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"map\">{i5}<span class=\"sg-segmented__label\">Map</span></button><button type=\"button\" class=\"sg-segmented__item\" role=\"radio\" aria-checked=\"false\" data-value=\"table\">{i6}<span class=\"sg-segmented__label\">Table</span></button>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "style",
+        "label": "Style",
+        "options": [
+          {
+            "label": "Labels",
+            "set": {
+              "icls": "",
+              "i1": "",
+              "i2": "",
+              "i3": "",
+              "i4": "",
+              "i5": "",
+              "i6": ""
+            }
+          },
+          {
+            "label": "Icons only",
+            "set": {
+              "icls": " sg-segmented--icon",
+              "i1": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4.5h8M5 8h8M5 11.5h8M2.5 4.5h.01M2.5 8h.01M2.5 11.5h.01\"/></svg>",
+              "i2": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"9\" y=\"2.5\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"2.5\" y=\"9\" width=\"4.5\" height=\"4.5\" rx=\"1\"/><rect x=\"9\" y=\"9\" width=\"4.5\" height=\"4.5\" rx=\"1\"/></svg>",
+              "i3": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"2.5\" width=\"3.5\" height=\"11\" rx=\"1\"/><rect x=\"7\" y=\"2.5\" width=\"3.5\" height=\"7\" rx=\"1\"/><rect x=\"11.5\" y=\"2.5\" width=\"2\" height=\"9\" rx=\"1\"/></svg>",
+              "i4": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 13V8M8 13V3M13 13V6\"/></svg>",
+              "i5": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.5 4l3.5-1.5 4 1.5 3.5-1.5v9.5L10 13.5l-4-1.5-3.5 1.5z\"/></svg>",
+              "i6": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2.5\" y=\"3\" width=\"11\" height=\"10\" rx=\"1.5\"/><path d=\"M2.5 7h11M7 7v6\"/></svg>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "Small",
+            "set": {
+              "size": "sm"
+            }
+          },
+          {
+            "label": "Medium",
+            "set": {
+              "size": "md"
+            }
+          },
+          {
+            "label": "Large",
+            "set": {
+              "size": "lg"
+            }
+          }
+        ]
+      },
+      {
+        "id": "width",
+        "label": "Width",
+        "options": [
+          {
+            "label": "Hug",
+            "set": {
+              "blk": ""
+            }
+          },
+          {
+            "label": "Full",
+            "set": {
+              "blk": " sg-segmented--block"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State of segment 2",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "dis": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover",
+              "dis": ""
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "pressed",
+              "dis": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus",
+              "dis": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "dis": "disabled"
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 160
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "class": "sg-crumbs",
+  "title": "Breadcrumbs",
+  "level": "molecule",
+  "summary": "Shows where a page sits in the hierarchy and a way back up. Five or more levels hide the middle behind a button. On phones only a back link shows.",
+  "responsive": "Adapts to its own width: below 40rem only a link back to the parent shows. Wider, the trail wraps and five or more levels collapse the middle. On touch each link is 48 tall.",
+  "states": [
+    "hover",
+    "focus"
+  ],
+  "selectors": [
+    ".sg-crumbs__list",
+    ".sg-crumbs__item",
+    ".sg-crumbs__link",
+    ".sg-crumbs__current",
+    ".sg-crumbs__more",
+    ".sg-crumbs--full",
+    "[aria-current=\"page\"]",
+    "[data-collapsed=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Short",
+      "html": "<nav class=\"sg-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"sg-crumbs__list\"><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#components\">Components</a></li><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#fields\">Fields</a></li><li class=\"sg-crumbs__item\"><span class=\"sg-crumbs__current\" aria-current=\"page\">Select</span></li></ol></nav>"
+    },
+    {
+      "title": "Long (collapses)",
+      "html": "<nav class=\"sg-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"sg-crumbs__list\"><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#home\">Home</a></li><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#docs\">Docs</a></li><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#components\">Components</a></li><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#fields\">Fields</a></li><li class=\"sg-crumbs__item\"><span class=\"sg-crumbs__current\" aria-current=\"page\">Select</span></li></ol></nav>"
+    }
+  ],
+  "props": [
+    [
+      "items",
+      "links, then current page as text",
+      "none"
+    ],
+    [
+      "collapse",
+      "five or more hide the middle",
+      "auto"
+    ],
+    [
+      "phone",
+      "below 40rem a back link only; sg-crumbs--full keeps the trail",
+      "back link"
+    ],
+    [
+      "overflow button",
+      "sg-btn ghost icon. Planned: open a Menu",
+      "expand"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Each link and the overflow button is a stop"
+    ],
+    [
+      "Enter / Space on the overflow button",
+      "Shows hidden levels, focuses the first"
+    ]
+  ],
+  "a11y": [
+    "Nav landmark labelled Breadcrumb, with an ordered list.",
+    "The current page is text with aria-current=page.",
+    "The overflow button states the hidden count and has aria-expanded.",
+    "Links are 32 high on phones."
+  ],
+  "do": [
+    "Show the real hierarchy, not click history.",
+    "Match page titles."
+  ],
+  "dont": [
+    "Use it as the only navigation.",
+    "Show it on top-level pages.",
+    "Make the current page a link."
+  ],
+  "component": "breadcrumbs",
+  "viewer": {
+    "template": "<nav class=\"sg-crumbs\" aria-label=\"Breadcrumb\"><ol class=\"sg-crumbs__list\"><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#\" data-state=\"{state}\">Home</a></li>{middle}<li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#\">Fields</a></li><li class=\"sg-crumbs__item\"><span class=\"sg-crumbs__current\" aria-current=\"page\">{current}</span></li></ol></nav>",
+    "controls": [
+      {
+        "id": "trail",
+        "label": "Trail",
+        "options": [
+          {
+            "label": "Short",
+            "set": {
+              "middle": ""
+            }
+          },
+          {
+            "label": "Long",
+            "set": {
+              "middle": "<li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#\">Docs</a></li><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#\">Components</a></li><li class=\"sg-crumbs__item\"><a class=\"sg-crumbs__link\" href=\"#\">Forms</a></li>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "First link",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover"
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "pressed"
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus"
+            }
+          }
+        ]
+      },
+      {
+        "id": "current",
+        "label": "Current page",
+        "type": "text",
+        "default": "Select"
+      }
+    ],
+    "stageHeight": 120
+  },
+  "guidance": {
+    "use": [
+      "Use it on pages three or more levels deep.",
+      "The separator is decorative CSS."
+    ],
+    "avoid": [
+      "Do not use it as the only navigation.",
+      "Do not link the current page."
+    ],
+    "keyboard": [
+      "Tab moves through the links.",
+      "Enter on the dots reveals hidden levels."
+    ]
+  }
+}

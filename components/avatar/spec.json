@@ -1,0 +1,212 @@
+{
+  "component": "avatar",
+  "class": "sg-avatar",
+  "title": "Avatar",
+  "level": "atom",
+  "summary": "A round picture, initials or icon for a person or thing. A group stacks avatars and ends with a +N count.",
+  "responsive": "Size comes from the size token and never shrinks. Initials and image fill the circle. Groups overlap, so cap the count and end with a +N avatar.",
+  "states": [],
+  "selectors": [
+    ".sg-avatar--xs",
+    ".sg-avatar--sm",
+    ".sg-avatar--md",
+    ".sg-avatar--lg",
+    ".sg-avatar--ember",
+    ".sg-avatar--blue",
+    ".sg-avatar--violet",
+    ".sg-avatar--cyan",
+    ".sg-avatar--fuchsia",
+    ".sg-avatar--slate",
+    ".sg-avatar--count",
+    ".sg-avatar__img",
+    ".sg-avatar__initials",
+    ".sg-avatar__icon",
+    ".sg-avatar-group",
+    "[data-failed]"
+  ],
+  "examples": [
+    {
+      "title": "Sizes 24 to 48",
+      "html": "<div class=\"row\"><span class=\"sg-avatar sg-avatar--xs\" role=\"img\" aria-label=\"Maya Chen\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span><span class=\"sg-avatar sg-avatar--sm\" role=\"img\" aria-label=\"Maya Chen\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span><span class=\"sg-avatar sg-avatar--md\" role=\"img\" aria-label=\"Maya Chen\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span><span class=\"sg-avatar sg-avatar--lg\" role=\"img\" aria-label=\"Maya Chen\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span></div>"
+    },
+    {
+      "title": "Colours",
+      "html": "<div class=\"row\"><span class=\"sg-avatar sg-avatar--md\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--ember\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--blue\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--violet\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--cyan\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--fuchsia\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--slate\" role=\"img\" aria-label=\"Alex Bell\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AB</span></span></div>"
+    },
+    {
+      "title": "Image, icon, failed image",
+      "html": "<div class=\"row\"><span class=\"sg-avatar sg-avatar--md\" role=\"img\" aria-label=\"Maya Chen\"><img class=\"sg-avatar__img\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23888'/%3E%3Ccircle cx='24' cy='19' r='8' fill='%23ccc'/%3E%3Cpath d='M8 48c2-12 10-16 16-16s14 4 16 16z' fill='%23ccc'/%3E%3C/svg%3E\" alt=\"\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span><span class=\"sg-avatar sg-avatar--md\" role=\"img\" aria-label=\"Guest\"><svg class=\"sg-avatar__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"5.5\" r=\"2.75\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.75 14c.5-2.6 2.5-4 5.25-4s4.75 1.4 5.25 4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span class=\"sg-avatar sg-avatar--md\" role=\"img\" aria-label=\"Broken image\"><img class=\"sg-avatar__img\" src=\"missing.png\" alt=\"\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">BR</span></span></div>"
+    },
+    {
+      "title": "Group with overflow",
+      "html": "<div class=\"row\"><span class=\"sg-avatar-group\" role=\"group\" aria-label=\"Design team, 7 people\"><span class=\"sg-avatar sg-avatar--sm\" role=\"img\" aria-label=\"Maya Chen\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span><span class=\"sg-avatar sg-avatar--sm sg-avatar--blue\" role=\"img\" aria-label=\"Jo Reyes\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">JR</span></span><span class=\"sg-avatar sg-avatar--sm sg-avatar--cyan\" role=\"img\" aria-label=\"Ana Lopez\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AL</span></span><span class=\"sg-avatar sg-avatar--sm sg-avatar--count\" role=\"img\" aria-label=\"4 more people\"><span aria-hidden=\"true\">+4</span></span></span><span class=\"sg-avatar-group\" role=\"group\" aria-label=\"Design team, 7 people\"><span class=\"sg-avatar sg-avatar--md\" role=\"img\" aria-label=\"Maya Chen\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--blue\" role=\"img\" aria-label=\"Jo Reyes\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">JR</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--cyan\" role=\"img\" aria-label=\"Ana Lopez\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">AL</span></span><span class=\"sg-avatar sg-avatar--md sg-avatar--count\" role=\"img\" aria-label=\"4 more people\"><span aria-hidden=\"true\">+4</span></span></span></div>"
+    },
+    {
+      "title": "Beside a name",
+      "html": "<div class=\"row\"><span class=\"sg-avatar sg-avatar--sm\" aria-hidden=\"true\"><span class=\"sg-avatar__initials\">MC</span></span><span>Maya Chen</span></div>"
+    }
+  ],
+  "props": [
+    [
+      "size",
+      "xs 24, sm 32, md 40, lg 48",
+      "md"
+    ],
+    [
+      "content",
+      "initials, image (initials behind) or icon",
+      "initials"
+    ],
+    [
+      "colour",
+      "neutral, ember, blue, violet, cyan, fuchsia, slate",
+      "neutral"
+    ],
+    [
+      "group",
+      "wrap in sg-avatar-group. End with sg-avatar--count",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "None",
+      "Not interactive. Wrap in a button or link to act."
+    ]
+  ],
+  "a11y": [
+    "Alone: role=img with an aria-label of the full name.",
+    "Beside the name as text: aria-hidden=true.",
+    "A group has role=group and a label with the count.",
+    "Empty alt on the image. Initials stay in the markup as a fallback."
+  ],
+  "guidance": {
+    "use": [
+      "Show people in lists, tables, cards and comments.",
+      "Keep one colour per person everywhere."
+    ],
+    "avoid": [
+      "A status dot.",
+      "More than five avatars in a group. End with +N.",
+      "Colour to carry meaning."
+    ],
+    "keyboard": [
+      "An avatar takes no focus.",
+      "If clickable, wrap it in a button or link."
+    ]
+  },
+  "viewer": {
+    "template": "<span class=\"sg-avatar sg-avatar--{size}{hue}\" role=\"img\" aria-label=\"Maya Chen\">{content}</span>",
+    "controls": [
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "32",
+            "set": {
+              "size": "sm"
+            }
+          },
+          {
+            "label": "24",
+            "set": {
+              "size": "xs"
+            }
+          },
+          {
+            "label": "40",
+            "set": {
+              "size": "md"
+            }
+          },
+          {
+            "label": "48",
+            "set": {
+              "size": "lg"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hue",
+        "label": "Colour",
+        "options": [
+          {
+            "label": "Neutral",
+            "set": {
+              "hue": ""
+            }
+          },
+          {
+            "label": "Ember",
+            "set": {
+              "hue": " sg-avatar--ember"
+            }
+          },
+          {
+            "label": "Blue",
+            "set": {
+              "hue": " sg-avatar--blue"
+            }
+          },
+          {
+            "label": "Violet",
+            "set": {
+              "hue": " sg-avatar--violet"
+            }
+          },
+          {
+            "label": "Cyan",
+            "set": {
+              "hue": " sg-avatar--cyan"
+            }
+          },
+          {
+            "label": "Fuchsia",
+            "set": {
+              "hue": " sg-avatar--fuchsia"
+            }
+          },
+          {
+            "label": "Slate",
+            "set": {
+              "hue": " sg-avatar--slate"
+            }
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "label": "Content",
+        "options": [
+          {
+            "label": "Initials",
+            "set": {
+              "content": "<span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span>"
+            }
+          },
+          {
+            "label": "Image",
+            "set": {
+              "content": "<img class=\"sg-avatar__img\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23888'/%3E%3Ccircle cx='24' cy='19' r='8' fill='%23ccc'/%3E%3Cpath d='M8 48c2-12 10-16 16-16s14 4 16 16z' fill='%23ccc'/%3E%3C/svg%3E\" alt=\"\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span>"
+            }
+          },
+          {
+            "label": "Image fails",
+            "set": {
+              "content": "<img class=\"sg-avatar__img\" src=\"missing.png\" alt=\"\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span>"
+            }
+          },
+          {
+            "label": "Icon",
+            "set": {
+              "content": "<svg class=\"sg-avatar__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"5.5\" r=\"2.75\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M2.75 14c.5-2.6 2.5-4 5.25-4s4.75 1.4 5.25 4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>"
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 160
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@singularity-ds/css",
+  "version": "0.1.0",
+  "description": "Singularity component styles (plain CSS) and the vanilla JavaScript behaviour. Framework-neutral.",
+  "license": "MIT",
+  "author": "Piyush Modi",
+  "files": [
+    "singularity.css",
+    "singularity.js",
+    "components",
+    "fonts",
+    "LICENSE"
+  ],
+  "exports": {
+    "./singularity.css": "./singularity.css",
+    "./singularity.js": "./singularity.js",
+    "./components/*.css": "./components/*.css",
+    "./fonts/*": "./fonts/*"
+  },
+  "dependencies": {
+    "@singularity-ds/tokens": "0.1.0"
+  },
+  "sideEffects": [
+    "*.css",
+    "*.js"
+  ]
+}

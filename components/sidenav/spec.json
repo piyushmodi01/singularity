@@ -1,0 +1,349 @@
+{
+  "class": "sg-sidenav",
+  "title": "Side nav",
+  "level": "organism",
+  "summary": "A fixed left column that holds the site tree: brand, collapsible groups, small caps labels and top-level links. On small screens it moves behind a Browse button.",
+  "responsive": "Follows the viewport: a 16rem column from 64rem, and a collapsible block at the top of the page below it. The tree scrolls inside on a short screen.",
+  "states": [
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-sidenav__brand",
+    ".sg-sidenav__group",
+    ".sg-sidenav__summary",
+    ".sg-sidenav__top",
+    ".sg-sidenav__list",
+    ".sg-sidenav__label",
+    ".sg-sidenav__link",
+    ".sg-sidenav__toggle",
+    ".sg-sidenav__tree",
+    ".sg-sidenav-layout",
+    "[aria-current=\"page\"]",
+    "[aria-disabled=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Brand, two groups, a top-level link",
+      "html": "<nav class=\"sg-sidenav\" aria-label=\"Example\"><a class=\"sg-sidenav__brand\" href=\"#\"><svg viewBox=\"0 0 64 64\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M 0.8 33.3 C 4.3 34 7.5 35 10.2 35 C 18.2 35 27.84 34.8 30.4 34.4 C 25.9 33.2 15.38 32.1 15.88 28.5 A 16.5 16.5 0 0 1 47.12 25.4 L 54.03 25.4 A 23 23 0 0 0 9 31.6 C 8.95 32.9 5.5 33.3 0.8 33.3ZM 63.2 30.7 C 59.7 30 56.5 29 53.8 29 C 45.8 29 36.16 29.2 33.6 29.6 C 38.1 30.8 48.62 31.9 48.12 35.5 A 16.5 16.5 0 0 1 16.88 38.6 L 9.97 38.6 A 23 23 0 0 0 55 32.4 C 55.05 31.1 58.5 30.7 63.2 30.7Z\"/></svg><span>Singularity</span></a><button type=\"button\" class=\"sg-sidenav__toggle\" aria-expanded=\"false\" aria-controls=\"sg-ex-tree\">Browse <span class=\"sg-sidenav__current\">Button</span></button><div class=\"sg-sidenav__tree\" id=\"sg-ex-tree\"><details class=\"sg-sidenav__group\" open><summary class=\"sg-sidenav__summary\">Components</summary><ul class=\"sg-sidenav__list\"><li class=\"sg-sidenav__label\">Atoms</li><li><a class=\"sg-sidenav__link\" href=\"#\" aria-current=\"page\">Button</a></li><li><a class=\"sg-sidenav__link\" href=\"#\">Field</a></li><li class=\"sg-sidenav__label\">Molecules</li><li><a class=\"sg-sidenav__link\" href=\"#\">Tabs</a></li></ul></details><details class=\"sg-sidenav__group\"><summary class=\"sg-sidenav__summary\">Standards</summary><ul class=\"sg-sidenav__list\"><li><a class=\"sg-sidenav__link\" href=\"#\">Forms</a></li><li><span class=\"sg-sidenav__link\" aria-disabled=\"true\">More coming soon...</span></li></ul></details><a class=\"sg-sidenav__top\" href=\"#\">Build with AI</a></div></nav>"
+    }
+  ],
+  "props": [
+    [
+      "brand",
+      "logo and name, linked home",
+      "required"
+    ],
+    [
+      "groups",
+      "collapsible details sections",
+      "2 to 5"
+    ],
+    [
+      "labels",
+      "small caps subheadings",
+      "optional"
+    ],
+    [
+      "top-level link",
+      "sg-sidenav__top, no group",
+      "optional"
+    ],
+    [
+      "current",
+      "aria-current=\"page\" on the open page",
+      "one"
+    ],
+    [
+      "disabled",
+      "aria-disabled=\"true\" on a placeholder",
+      "optional"
+    ],
+    [
+      "toggle",
+      "shows the tree on small screens",
+      "required"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Each group heading and link is a stop"
+    ],
+    [
+      "Enter or Space",
+      "Opens or closes a group"
+    ],
+    [
+      "Enter",
+      "Follows a link"
+    ]
+  ],
+  "a11y": [
+    "A labelled nav, so it is a landmark.",
+    "The current page has aria-current and a filled background.",
+    "Groups are details elements and work without script.",
+    "The small-screen toggle has aria-expanded and controls the tree.",
+    "A disabled entry is plain text with aria-disabled, not a tab stop."
+  ],
+  "do": [
+    "Open the group with the current page.",
+    "Keep labels to the real hierarchy."
+  ],
+  "dont": [
+    "Nest groups more than one level.",
+    "Make a disabled entry look like a link."
+  ],
+  "component": "sidenav",
+  "viewer": {
+    "template": "<nav class=\"sg-sidenav\" aria-label=\"Example\" data-compact=\"{compact}\" data-open=\"{open}\" style=\"{box}\"><a class=\"sg-sidenav__brand\" href=\"#\"><svg viewBox=\"0 0 64 64\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M 0.8 33.3 C 4.3 34 7.5 35 10.2 35 C 18.2 35 27.84 34.8 30.4 34.4 C 25.9 33.2 15.38 32.1 15.88 28.5 A 16.5 16.5 0 0 1 47.12 25.4 L 54.03 25.4 A 23 23 0 0 0 9 31.6 C 8.95 32.9 5.5 33.3 0.8 33.3ZM 63.2 30.7 C 59.7 30 56.5 29 53.8 29 C 45.8 29 36.16 29.2 33.6 29.6 C 38.1 30.8 48.62 31.9 48.12 35.5 A 16.5 16.5 0 0 1 16.88 38.6 L 9.97 38.6 A 23 23 0 0 0 55 32.4 C 55.05 31.1 58.5 30.7 63.2 30.7Z\"/></svg><span>Singularity</span></a><button type=\"button\" class=\"sg-sidenav__toggle\" aria-expanded=\"{exp}\" aria-controls=\"sg-sidenav-tree\">Browse <span class=\"sg-sidenav__current\">{curLabel}</span></button><div class=\"sg-sidenav__tree\" id=\"sg-sidenav-tree\">{tree}</div></nav>",
+    "controls": [
+      {
+        "id": "mode",
+        "label": "Width",
+        "options": [
+          {
+            "label": "Expanded",
+            "set": {
+              "compact": "",
+              "open": "",
+              "exp": "false",
+              "box": "position:relative;height:32rem"
+            }
+          },
+          {
+            "label": "Compact",
+            "set": {
+              "compact": "true",
+              "open": "false",
+              "exp": "false",
+              "box": "width:26rem;max-width:100%"
+            }
+          },
+          {
+            "label": "Compact, tree open",
+            "set": {
+              "compact": "true",
+              "open": "true",
+              "exp": "true",
+              "box": "width:26rem;max-width:100%"
+            }
+          }
+        ]
+      },
+      {
+        "id": "groups",
+        "label": "Groups",
+        "options": [
+          {
+            "label": "One",
+            "set": {
+              "tree": "<details class=\"sg-sidenav__group\" open><summary class=\"sg-sidenav__summary\">Components</summary><ul class=\"sg-sidenav__list\">{lab1}<li><a class=\"sg-sidenav__link\" href=\"#button\" {cBtn}>Button</a></li><li><a class=\"sg-sidenav__link\" href=\"#field\" {cFld}>Field</a></li>{lab2}<li><a class=\"sg-sidenav__link\" href=\"#select\" data-state=\"{st}\">Select</a></li><li><a class=\"sg-sidenav__link\" href=\"#tabs\" {cTabs}>Tabs</a></li>{dis}</ul></details>",
+              "g": "1"
+            }
+          },
+          {
+            "label": "Two and a link",
+            "set": {
+              "tree": "<details class=\"sg-sidenav__group\" open><summary class=\"sg-sidenav__summary\">Components</summary><ul class=\"sg-sidenav__list\">{lab1}<li><a class=\"sg-sidenav__link\" href=\"#button\" {cBtn}>Button</a></li><li><a class=\"sg-sidenav__link\" href=\"#field\" {cFld}>Field</a></li>{lab2}<li><a class=\"sg-sidenav__link\" href=\"#select\" data-state=\"{st}\">Select</a></li><li><a class=\"sg-sidenav__link\" href=\"#tabs\" {cTabs}>Tabs</a></li>{dis}</ul></details><details class=\"sg-sidenav__group\" {o2}><summary class=\"sg-sidenav__summary\">Standards</summary><ul class=\"sg-sidenav__list\"><li><a class=\"sg-sidenav__link\" href=\"#forms\" {cFrm}>Forms</a></li><li><a class=\"sg-sidenav__link\" href=\"#navigation\" {cNav}>Navigation</a></li></ul></details><a class=\"sg-sidenav__top\" href=\"#ai\">Build with AI</a>",
+              "g": "2"
+            }
+          },
+          {
+            "label": "Three and a link",
+            "set": {
+              "tree": "<details class=\"sg-sidenav__group\" open><summary class=\"sg-sidenav__summary\">Components</summary><ul class=\"sg-sidenav__list\">{lab1}<li><a class=\"sg-sidenav__link\" href=\"#button\" {cBtn}>Button</a></li><li><a class=\"sg-sidenav__link\" href=\"#field\" {cFld}>Field</a></li>{lab2}<li><a class=\"sg-sidenav__link\" href=\"#select\" data-state=\"{st}\">Select</a></li><li><a class=\"sg-sidenav__link\" href=\"#tabs\" {cTabs}>Tabs</a></li>{dis}</ul></details><details class=\"sg-sidenav__group\" {o2}><summary class=\"sg-sidenav__summary\">Standards</summary><ul class=\"sg-sidenav__list\"><li><a class=\"sg-sidenav__link\" href=\"#forms\" {cFrm}>Forms</a></li><li><a class=\"sg-sidenav__link\" href=\"#navigation\" {cNav}>Navigation</a></li></ul></details><details class=\"sg-sidenav__group\" {o3}><summary class=\"sg-sidenav__summary\">Foundations</summary><ul class=\"sg-sidenav__list\"><li><a class=\"sg-sidenav__link\" href=\"#color\" {cCol}>Color</a></li><li><a class=\"sg-sidenav__link\" href=\"#type\" {cTyp}>Type</a></li></ul></details><a class=\"sg-sidenav__top\" href=\"#ai\">Build with AI</a>",
+              "g": "3"
+            }
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "label": "Open groups",
+        "options": [
+          {
+            "label": "All",
+            "set": {
+              "o2": "open",
+              "o3": "open"
+            }
+          },
+          {
+            "label": "First only",
+            "set": {
+              "o2": "",
+              "o3": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "labels",
+        "label": "Labels",
+        "options": [
+          {
+            "label": "Shown",
+            "set": {
+              "lab1": "<li class=\"sg-sidenav__label\">Atoms</li>",
+              "lab2": "<li class=\"sg-sidenav__label\">Molecules</li>"
+            }
+          },
+          {
+            "label": "Hidden",
+            "set": {
+              "lab1": "",
+              "lab2": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "current",
+        "label": "Current",
+        "options": [
+          {
+            "label": "Button",
+            "set": {
+              "cBtn": "aria-current=\"page\"",
+              "cFld": "",
+              "cTabs": "",
+              "cFrm": "",
+              "cNav": "",
+              "cCol": "",
+              "cTyp": "",
+              "curLabel": "Button"
+            }
+          },
+          {
+            "label": "Tabs",
+            "set": {
+              "cBtn": "",
+              "cFld": "",
+              "cTabs": "aria-current=\"page\"",
+              "cFrm": "",
+              "cNav": "",
+              "cCol": "",
+              "cTyp": "",
+              "curLabel": "Tabs"
+            }
+          },
+          {
+            "label": "Navigation",
+            "set": {
+              "cBtn": "",
+              "cFld": "",
+              "cTabs": "",
+              "cFrm": "",
+              "cNav": "aria-current=\"page\"",
+              "cCol": "",
+              "cTyp": "",
+              "curLabel": "Navigation"
+            },
+            "when": {
+              "g": [
+                "2",
+                "3"
+              ]
+            }
+          },
+          {
+            "label": "Color",
+            "set": {
+              "cBtn": "",
+              "cFld": "",
+              "cTabs": "",
+              "cFrm": "",
+              "cNav": "",
+              "cCol": "aria-current=\"page\"",
+              "cTyp": "",
+              "curLabel": "Color"
+            },
+            "when": {
+              "g": [
+                "3"
+              ]
+            }
+          },
+          {
+            "label": "None",
+            "set": {
+              "cBtn": "",
+              "cFld": "",
+              "cTabs": "",
+              "cFrm": "",
+              "cNav": "",
+              "cCol": "",
+              "cTyp": "",
+              "curLabel": "Choose a page"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "when": {
+          "compact": [
+            ""
+          ]
+        },
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "st": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "st": "hover"
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "st": "focus"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dis",
+        "label": "Placeholder entry",
+        "options": [
+          {
+            "label": "Off",
+            "set": {
+              "dis": ""
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "dis": "<li><span class=\"sg-sidenav__link\" aria-disabled=\"true\">More coming soon...</span></li>"
+            }
+          }
+        ]
+      }
+    ],
+    "stage": "overlay",
+    "stageHeight": 560
+  },
+  "guidance": {
+    "use": [
+      "Expanded is the 16rem desktop column.",
+      "Compact is below 64rem, with the tree behind Browse."
+    ],
+    "avoid": [
+      "Do not nest groups deeper than one level.",
+      "Do not style disabled entries like links."
+    ],
+    "keyboard": [
+      "Tab stops on every heading, link and Browse.",
+      "Enter or Space opens a group or Browse."
+    ]
+  }
+}

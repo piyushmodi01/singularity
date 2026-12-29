@@ -1,0 +1,304 @@
+{
+  "class": "sg-grid",
+  "title": "Layout",
+  "level": "atom",
+  "summary": "A container and column grid: 4 columns on phone, 8 on tablet, 12 on desktop and wide. Margins and gutters use the space scale. Helpers: nav clearance, readable column, stacks, field pairs, action bar.",
+  "responsive": "The one component that follows the viewport: 4, 8, 12 and 12 columns at phone, tablet, desktop and wide. Everything placed inside adapts to its own column.",
+  "states": [],
+  "selectors": [
+    ".sg-container",
+    ".sg-container--fluid",
+    ".sg-grid",
+    ".sg-col-full",
+    ".sg-col-1",
+    ".sg-col-2",
+    ".sg-col-3",
+    ".sg-col-4",
+    ".sg-col-tablet-1",
+    ".sg-col-tablet-2",
+    ".sg-col-tablet-3",
+    ".sg-col-tablet-4",
+    ".sg-col-tablet-5",
+    ".sg-col-tablet-6",
+    ".sg-col-tablet-7",
+    ".sg-col-tablet-8",
+    ".sg-col-tablet-full",
+    ".sg-col-desktop-1",
+    ".sg-col-desktop-2",
+    ".sg-col-desktop-3",
+    ".sg-col-desktop-4",
+    ".sg-col-desktop-5",
+    ".sg-col-desktop-6",
+    ".sg-col-desktop-7",
+    ".sg-col-desktop-8",
+    ".sg-col-desktop-9",
+    ".sg-col-desktop-10",
+    ".sg-col-desktop-11",
+    ".sg-col-desktop-12",
+    ".sg-col-desktop-full",
+    ".sg-col-wide-1",
+    ".sg-col-wide-2",
+    ".sg-col-wide-3",
+    ".sg-col-wide-4",
+    ".sg-col-wide-5",
+    ".sg-col-wide-6",
+    ".sg-col-wide-7",
+    ".sg-col-wide-8",
+    ".sg-col-wide-9",
+    ".sg-col-wide-10",
+    ".sg-col-wide-11",
+    ".sg-col-wide-12",
+    ".sg-col-wide-full",
+    ".sg-page",
+    ".sg-readable",
+    ".sg-stack",
+    ".sg-stack--section",
+    ".sg-pair",
+    ".sg-actionbar"
+  ],
+  "examples": [
+    {
+      "title": "Page: main, aside, three cards",
+      "html": "<div class=\"sg-container\"><div class=\"sg-grid\"><div class=\"sg-card sg-card--sm sg-col-4 sg-col-tablet-8 sg-col-desktop-8\"><h3 class=\"sg-card__title\">Main</h3><p class=\"sg-card__body\">4 of 4 on phone, 8 of 8 on tablet, 8 of 12 on desktop.</p></div><div class=\"sg-card sg-card--sm sg-col-4 sg-col-tablet-8 sg-col-desktop-4\"><h3 class=\"sg-card__title\">Aside</h3><p class=\"sg-card__body\">Stacks under main until desktop.</p></div><div class=\"sg-card sg-card--sm sg-col-4 sg-col-tablet-4 sg-col-desktop-4\"><h3 class=\"sg-card__title\">One</h3></div><div class=\"sg-card sg-card--sm sg-col-4 sg-col-tablet-4 sg-col-desktop-4\"><h3 class=\"sg-card__title\">Two</h3></div><div class=\"sg-card sg-card--sm sg-col-4 sg-col-tablet-8 sg-col-desktop-4\"><h3 class=\"sg-card__title\">Three</h3><p class=\"sg-card__body\">Full row on tablet, a third on desktop.</p></div></div></div>"
+    },
+    {
+      "title": "Spans per breakpoint",
+      "html": "<div class=\"sg-container\"><div class=\"sg-grid\"><div class=\"sg-card sg-card--sm sg-col-2 sg-col-tablet-2 sg-col-desktop-2\"><h3 class=\"sg-card__title\">Item 1</h3></div><div class=\"sg-card sg-card--sm sg-col-2 sg-col-tablet-2 sg-col-desktop-2\"><h3 class=\"sg-card__title\">Item 2</h3></div><div class=\"sg-card sg-card--sm sg-col-2 sg-col-tablet-2 sg-col-desktop-4\"><h3 class=\"sg-card__title\">Item 3</h3></div><div class=\"sg-card sg-card--sm sg-col-2 sg-col-tablet-2 sg-col-desktop-4\"><h3 class=\"sg-card__title\">Item 4</h3></div></div></div>"
+    },
+    {
+      "title": "Full width row",
+      "html": "<div class=\"sg-container\"><div class=\"sg-grid\"><div class=\"sg-card sg-card--sm sg-col-full\"><h3 class=\"sg-card__title\">Banner</h3><p class=\"sg-card__body\">sg-col-full spans every column at every breakpoint.</p></div><div class=\"sg-card sg-card--sm sg-col-2 sg-col-tablet-4 sg-col-desktop-6\"><h3 class=\"sg-card__title\">Half</h3></div><div class=\"sg-card sg-card--sm sg-col-2 sg-col-tablet-4 sg-col-desktop-6\"><h3 class=\"sg-card__title\">Half</h3></div></div></div>"
+    },
+    {
+      "title": "Fluid container",
+      "html": "<div class=\"sg-container sg-container--fluid\"><div class=\"sg-grid\"><div class=\"sg-card sg-card--sm sg-col-4 sg-col-tablet-8 sg-col-desktop-12\"><h3 class=\"sg-card__title\">Edge to edge inside the margins</h3></div></div></div>"
+    },
+    {
+      "title": "Readable column, pairs, action bar",
+      "html": "<div class=\"sg-container\"><div class=\"sg-grid\"><div class=\"sg-col-full\"><div class=\"sg-readable sg-stack\"><section class=\"sg-card\"><h3 class=\"sg-card__title\">Profile</h3><div class=\"sg-pair\"><div class=\"sg-card sg-card--flat\">First</div><div class=\"sg-card sg-card--flat\">Last</div></div></section><div class=\"sg-actionbar\"><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--md\">Cancel</button><button type=\"button\" class=\"sg-btn sg-btn--primary sg-btn--md\">Save changes</button></div></div></div></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "sg-container",
+      "centres content, sets side margin, max width 90rem",
+      "required on a page"
+    ],
+    [
+      "sg-container--fluid",
+      "same margin, no max width",
+      "off"
+    ],
+    [
+      "sg-grid",
+      "4, 8, 12, 12 columns plus gutter",
+      "required"
+    ],
+    [
+      "sg-col-N",
+      "span N from phone up (1 to 4)",
+      "auto (1 column)"
+    ],
+    [
+      "sg-col-tablet-N",
+      "span N from 48rem (1 to 8)",
+      "inherits"
+    ],
+    [
+      "sg-col-desktop-N",
+      "span N from 64rem (1 to 12)",
+      "inherits"
+    ],
+    [
+      "sg-col-wide-N",
+      "span N from 90rem (1 to 12)",
+      "inherits"
+    ],
+    [
+      "sg-col-full",
+      "all columns; sg-col-tablet-full, -desktop-full, -wide-full per breakpoint",
+      "none"
+    ],
+    [
+      "sg-page",
+      "on the container: clears the fixed nav pill (16 + 48) plus a 32 gap above the title, 56 below",
+      "required on main when a nav is present"
+    ],
+    [
+      "sg-readable",
+      "centred column, 40rem max",
+      "off"
+    ],
+    [
+      "sg-stack / sg-stack--section",
+      "vertical flow; 20 between fields, 32 between sections",
+      "off"
+    ],
+    [
+      "sg-pair",
+      "two short fields side by side from 48rem, else stacked",
+      "off"
+    ],
+    [
+      "sg-actionbar",
+      "sticky bottom row; secondary left of primary from 48rem, stacked below with primary on top",
+      "off"
+    ]
+  ],
+  "keyboard": [
+    [
+      "n/a",
+      "No interaction. DOM order is reading order."
+    ]
+  ],
+  "a11y": [
+    "The grid is visual only. Source order is reading and Tab order.",
+    "Use a real table for tabular data.",
+    "At 200% zoom the page falls to the phone layout. Every span must still read in one column."
+  ],
+  "do": [
+    "Wrap every page in one sg-container with sg-grid inside.",
+    "Give every child a phone span. Add tablet, desktop or wide only where the layout changes.",
+    "Test at 393, 834, 1194, 1470 and 1728 wide.",
+    "Use space tokens between items inside a cell."
+  ],
+  "dont": [
+    "Hard-code a column width, margin or gutter in px.",
+    "Write a new @media query for layout. Use span classes.",
+    "Nest sg-container.",
+    "Reorder content visually away from reading order."
+  ],
+  "component": "layout",
+  "viewer": {
+    "template": "<div class=\"sg-container sg-container--fluid\" style=\"--layout-columns:{cols};--layout-margin:var(--space-{margin});--layout-gutter:var(--space-{gutter});width:100%;min-width:{minw};max-width:{width};background:{tint}\"><div class=\"sg-grid\" style=\"background:var(--bg-page)\">{body}</div></div>",
+    "controls": [
+      {
+        "id": "bp",
+        "label": "Breakpoint",
+        "options": [
+          {
+            "label": "Phone",
+            "set": {
+              "cols": "4",
+              "margin": 16,
+              "gutter": 16,
+              "width": "24.5rem",
+              "guide": "<div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">1</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">2</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">3</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">4</div>",
+              "s1": "4",
+              "s2": "4",
+              "s3": "4",
+              "s4": "4",
+              "s5": "4",
+              "bpname": "Phone",
+              "minw": "0"
+            }
+          },
+          {
+            "label": "Tablet",
+            "set": {
+              "cols": "8",
+              "margin": 24,
+              "gutter": 16,
+              "width": "52rem",
+              "guide": "<div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">1</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">2</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">3</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">4</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">5</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">6</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">7</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">8</div>",
+              "s1": "8",
+              "s2": "8",
+              "s3": "4",
+              "s4": "4",
+              "s5": "8",
+              "bpname": "Tablet",
+              "minw": "36rem"
+            }
+          },
+          {
+            "label": "Desktop",
+            "set": {
+              "cols": "12",
+              "margin": 32,
+              "gutter": 24,
+              "width": "74.5rem",
+              "guide": "<div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">1</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">2</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">3</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">4</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">5</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">6</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">7</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">8</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">9</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">10</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">11</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">12</div>",
+              "s1": "8",
+              "s2": "4",
+              "s3": "4",
+              "s4": "4",
+              "s5": "4",
+              "bpname": "Desktop",
+              "minw": "52rem"
+            }
+          },
+          {
+            "label": "Wide",
+            "set": {
+              "cols": "12",
+              "margin": 40,
+              "gutter": 24,
+              "width": "90rem",
+              "guide": "<div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">1</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">2</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">3</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">4</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">5</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">6</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">7</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">8</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">9</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">10</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">11</div><div style=\"min-height:var(--space-56);display:grid;place-items:center;border-radius:var(--radius-6);background:var(--state-pressed);color:var(--text-muted);font:500 var(--text-caption-size) var(--font-mono)\">12</div>",
+              "s1": "8",
+              "s2": "4",
+              "s3": "4",
+              "s4": "4",
+              "s5": "4",
+              "bpname": "Wide",
+              "minw": "52rem"
+            }
+          }
+        ]
+      },
+      {
+        "id": "content",
+        "label": "Content",
+        "options": [
+          {
+            "label": "Columns",
+            "set": {
+              "body": "{guide}"
+            }
+          },
+          {
+            "label": "Cards",
+            "set": {
+              "body": "<div class=\"sg-card sg-card--sm\" style=\"grid-column:span {s1}\"><h3 class=\"sg-card__title\">Main</h3><p class=\"sg-card__body\">{s1} of {cols} columns.</p></div><div class=\"sg-card sg-card--sm\" style=\"grid-column:span {s2}\"><h3 class=\"sg-card__title\">Aside</h3></div><div class=\"sg-card sg-card--sm\" style=\"grid-column:span {s3}\"><h3 class=\"sg-card__title\">One</h3></div><div class=\"sg-card sg-card--sm\" style=\"grid-column:span {s4}\"><h3 class=\"sg-card__title\">Two</h3></div><div class=\"sg-card sg-card--sm\" style=\"grid-column:span {s5}\"><h3 class=\"sg-card__title\">Three</h3></div>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "margins",
+        "label": "Margins",
+        "options": [
+          {
+            "label": "Shown",
+            "set": {
+              "tint": "var(--state-hover)"
+            }
+          },
+          {
+            "label": "Hidden",
+            "set": {
+              "tint": "transparent"
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 560,
+    "caption": "{bpname} layout: {cols} columns, {margin} px margin, {gutter} px gutter, container up to {width}",
+    "scroll": true
+  },
+  "guidance": {
+    "use": [
+      "Pick a breakpoint to see columns, margin and gutter. Margins are tinted; gutters are the gaps.",
+      "Each breakpoint shows at real or stage width."
+    ],
+    "avoid": [
+      "Treating the stage as a page: on a real page the window sets the breakpoint.",
+      "Hard-coded px widths, margins or gutters."
+    ],
+    "keyboard": [
+      "No interaction. DOM order is reading order.",
+      "Do not reorder content visually."
+    ]
+  }
+}

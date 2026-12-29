@@ -1,0 +1,201 @@
+{
+  "class": "sg-tabs",
+  "title": "Tabs",
+  "level": "molecule",
+  "summary": "Switches between panels of one page. Same selected pill as the segmented control, with real panels. Tabs can show a count or be disabled.",
+  "responsive": "Tabs stay on one line. When the list is too wide it scrolls sideways with equal padding at both ends. On touch it grows to 48 tall.",
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-tabs__list",
+    ".sg-tabs__tab",
+    ".sg-tabs__count",
+    ".sg-tabs__panel",
+    "[aria-selected=\"true\"]",
+    "[hidden]",
+    "[data-sg-ready]"
+  ],
+  "examples": [
+    {
+      "title": "Text",
+      "html": "<div class=\"sg-tabs\"><div class=\"sg-tabs__list\" aria-label=\"Sections\"><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"true\">Foundations</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Components</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Patterns</button></div><div class=\"sg-tabs__panel\">Foundations panel.</div><div class=\"sg-tabs__panel\" hidden>Components panel.</div><div class=\"sg-tabs__panel\" hidden>Patterns panel.</div></div>"
+    },
+    {
+      "title": "With count",
+      "html": "<div class=\"sg-tabs\"><div class=\"sg-tabs__list\" aria-label=\"Mail\"><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"true\">Inbox <span class=\"sg-tabs__count\">12</span></button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Sent <span class=\"sg-tabs__count\">3</span></button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Drafts <span class=\"sg-tabs__count\">148</span></button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Trash <span class=\"sg-tabs__count\">0</span></button></div><div class=\"sg-tabs__panel\">Inbox panel.</div><div class=\"sg-tabs__panel\" hidden>Sent panel.</div><div class=\"sg-tabs__panel\" hidden>Drafts panel.</div><div class=\"sg-tabs__panel\" hidden>Trash panel.</div></div>"
+    },
+    {
+      "title": "With a disabled tab",
+      "html": "<div class=\"sg-tabs\"><div class=\"sg-tabs__list\" aria-label=\"Sections\"><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"true\">Overview</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Activity</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\" disabled>Billing</button></div><div class=\"sg-tabs__panel\">Overview panel.</div><div class=\"sg-tabs__panel\" hidden>Activity panel.</div><div class=\"sg-tabs__panel\" hidden>Billing panel.</div></div>"
+    },
+    {
+      "title": "Scrolls when narrow",
+      "html": "<div style=\"width:min(20rem,100%)\"><div class=\"sg-tabs\"><div class=\"sg-tabs__list\" aria-label=\"Sections\"><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Overview</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"true\">Tokens</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Components</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Patterns</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Changelog</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Roadmap</button></div><div class=\"sg-tabs__panel\" hidden>Tokens are the single source of truth. Everything else is generated from them.</div><div class=\"sg-tabs__panel\">Components use tokens only. A check fails the build on a raw value.</div><div class=\"sg-tabs__panel\" hidden>Patterns say when to use which component, and when not to.</div><div class=\"sg-tabs__panel\" hidden>Tokens are the single source of truth. Everything else is generated from them.</div><div class=\"sg-tabs__panel\" hidden>Components use tokens only. A check fails the build on a raw value.</div><div class=\"sg-tabs__panel\" hidden>Patterns say when to use which component, and when not to.</div></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "tabs",
+      "one per panel, same order",
+      "none"
+    ],
+    [
+      "selected",
+      "one tab has aria-selected=true",
+      "first"
+    ],
+    [
+      "count",
+      "add <span class=\"sg-tabs__count\">12</span> inside the tab",
+      "none"
+    ],
+    [
+      "disabled",
+      "on the tab. Arrows skip it",
+      "off"
+    ],
+    [
+      "event",
+      "sg:change with detail.index",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Into the tab list (selected tab), then the panel"
+    ],
+    [
+      "Arrow Left/Right",
+      "Move to and show the next tab; wraps; skips disabled"
+    ],
+    [
+      "Home, End",
+      "First or last tab"
+    ]
+  ],
+  "a11y": [
+    "role=tablist, tab and tabpanel, with aria-controls and aria-labelledby wired by script. The tab list needs an aria-label.",
+    "Automatic activation: focusing a tab shows its panel. Use for light panels.",
+    "Panels are focusable so keyboard users can scroll.",
+    "The selected tab shows by pill and text colour. A count is read after the label ('Inbox 12').",
+    "Disabled tabs use the disabled attribute, so they leave the tab order."
+  ],
+  "do": [
+    "Keep labels to one or two words and the set to seven or fewer.",
+    "Keep panels peers."
+  ],
+  "dont": [
+    "Tabs for steps in a flow.",
+    "Hiding required fields in an unselected tab.",
+    "Nesting tabs."
+  ],
+  "component": "tabs",
+  "guidance": {
+    "use": [
+      "Show a count only when it matters; keep it a plain number.",
+      "Disable a tab only if the person can enable it; say how nearby."
+    ],
+    "avoid": [
+      "Icons or long text in the count.",
+      "Disabled tabs with no hint why."
+    ],
+    "keyboard": [
+      "Tab enters on the selected tab.",
+      "Arrows, Home, End move and show."
+    ]
+  },
+  "viewer": {
+    "template": "<div class=\"sg-tabs\"><div class=\"sg-tabs__list\" aria-label=\"Sections\"><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"true\">Overview{c1}</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\" data-state=\"{state}\" {dis2}>Activity{c2}</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\">Files{c3}</button><button type=\"button\" class=\"sg-tabs__tab\" aria-selected=\"false\" {dis4}>Archive{c4}</button></div><div class=\"sg-tabs__panel\">Overview panel. Tokens are the single source of truth.</div><div class=\"sg-tabs__panel\" hidden>Activity panel.</div><div class=\"sg-tabs__panel\" hidden>Files panel.</div><div class=\"sg-tabs__panel\" hidden>Archive panel.</div></div>",
+    "controls": [
+      {
+        "id": "kind",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Text",
+            "set": {
+              "c1": "",
+              "c2": "",
+              "c3": "",
+              "c4": ""
+            }
+          },
+          {
+            "label": "With count",
+            "set": {
+              "c1": " <span class=\"sg-tabs__count\">12</span>",
+              "c2": " <span class=\"sg-tabs__count\">3</span>",
+              "c3": " <span class=\"sg-tabs__count\">148</span>",
+              "c4": " <span class=\"sg-tabs__count\">0</span>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State of tab 2",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "dis2": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover",
+              "dis2": ""
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "pressed",
+              "dis2": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus",
+              "dis2": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "dis2": "disabled"
+            }
+          }
+        ]
+      },
+      {
+        "id": "last",
+        "label": "Last tab",
+        "options": [
+          {
+            "label": "Enabled",
+            "set": {
+              "dis4": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "dis4": "disabled"
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 200
+  }
+}

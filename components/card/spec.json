@@ -1,0 +1,241 @@
+{
+  "class": "sg-card",
+  "title": "Card",
+  "level": "molecule",
+  "summary": "A bounded container for one idea. One large target when interactive.",
+  "responsive": "Fills its column and wraps its title and text. Change the number of columns in the grid, not the card.",
+  "states": [
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-card--sm",
+    ".sg-card--lg",
+    ".sg-card--flat",
+    ".sg-card--interactive",
+    ".sg-card__header",
+    ".sg-card__title",
+    ".sg-card__body",
+    ".sg-card__footer",
+    ".sg-card__media",
+    "[data-loading=\"true\"]",
+    ".sg-card--interactive:hover",
+    ".sg-card--interactive:focus-visible",
+    ".sg-card--interactive:active"
+  ],
+  "examples": [
+    {
+      "title": "Static",
+      "html": "<div class=\"sg-card \"><p class=\"sg-card__eyebrow\">Foundations</p><div class=\"sg-card__header\"><h3 class=\"sg-card__title\">Tokens</h3><span class=\"sg-tag sg-tag--sm sg-tag--blue\">New</span></div><p class=\"sg-card__body\">Colour, type, space and the rules for using them.</p><div class=\"sg-card__footer\"><button class=\"sg-btn sg-btn--secondary sg-btn--sm\">Read more</button></div></div>"
+    },
+    {
+      "title": "Interactive",
+      "html": "<a href=\"#card\" class=\"sg-card sg-card--interactive\"><p class=\"sg-card__eyebrow\">Component</p><h3 class=\"sg-card__title\">Button</h3><p class=\"sg-card__body\">Four variants, three sizes, five states.</p></a>"
+    },
+    {
+      "title": "Selected",
+      "html": "<button type=\"button\" class=\"sg-card sg-card--interactive\" aria-pressed=\"true\" style=\"text-align:start\"><h3 class=\"sg-card__title\">Team plan</h3><p class=\"sg-card__body\">Selected cards take the focus colour on their border.</p></button>"
+    },
+    {
+      "title": "Disabled",
+      "html": "<div class=\"sg-card sg-card--interactive\" aria-disabled=\"true\"><h3 class=\"sg-card__title\">Enterprise</h3><p class=\"sg-card__body\">Unavailable on your plan.</p></div>"
+    },
+    {
+      "title": "Loading",
+      "html": "<div class=\"sg-card\" data-loading=\"true\" aria-busy=\"true\"><h3 class=\"sg-card__title\">Loading title</h3><p class=\"sg-card__body\">Loading the description text here.</p></div>"
+    },
+    {
+      "title": "Sizes",
+      "html": "<div class=\"stack\"><div class=\"sg-card sg-card--sm\"><h3 class=\"sg-card__title\">Small</h3><p class=\"sg-card__body\">16px padding.</p></div><div class=\"sg-card sg-card--lg\"><h3 class=\"sg-card__title\">Large</h3><p class=\"sg-card__body\">32px padding.</p></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "size",
+      "sm 16, md 20 (default), lg 32 padding",
+      "md"
+    ],
+    [
+      "variant",
+      "default, flat",
+      "default"
+    ],
+    [
+      "interactive",
+      "one link or button covers the card",
+      "false"
+    ],
+    [
+      "slots",
+      "media, eyebrow, header, title, body, footer",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Interactive card is one stop. Its own buttons are separate"
+    ],
+    [
+      "Enter / Space",
+      "Activates an interactive card"
+    ]
+  ],
+  "a11y": [
+    "Real root: a to navigate, button to select. Never a clickable div.",
+    "No button inside an interactive card.",
+    "Loading cards set aria-busy."
+  ],
+  "do": [
+    "One idea and one primary action per card.",
+    "Place it on the page background."
+  ],
+  "dont": [
+    "A card inside a card. Use flat sections or a divider.",
+    "A clickable card with several buttons."
+  ],
+  "component": "card",
+  "viewer": {
+    "template": "<{tag} class=\"sg-card{size}{variant}{kind}\" data-state=\"{state}\" {attrs}><p class=\"sg-card__eyebrow\">Component</p><h3 class=\"sg-card__title\">{title}</h3><p class=\"sg-card__body\">{body}</p></{tag}>",
+    "controls": [
+      {
+        "id": "kind",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Static",
+            "set": {
+              "tag": "div",
+              "kind": "",
+              "href": "",
+              "attrs": "",
+              "type": "static"
+            }
+          },
+          {
+            "label": "Link",
+            "set": {
+              "tag": "a",
+              "kind": " sg-card--interactive",
+              "attrs": "href=\"#viewer\"",
+              "type": "link"
+            }
+          },
+          {
+            "label": "Button",
+            "set": {
+              "tag": "button",
+              "kind": " sg-card--interactive",
+              "attrs": "type=\"button\" style=\"text-align:start\"",
+              "type": "button"
+            }
+          }
+        ]
+      },
+      {
+        "id": "variant",
+        "label": "Variant",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "variant": ""
+            }
+          },
+          {
+            "label": "Flat",
+            "set": {
+              "variant": " sg-card--flat"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "Small",
+            "set": {
+              "size": " sg-card--sm"
+            }
+          },
+          {
+            "label": "Medium",
+            "set": {
+              "size": ""
+            }
+          },
+          {
+            "label": "Large",
+            "set": {
+              "size": " sg-card--lg"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "when": {
+              "type": [
+                "link",
+                "button"
+              ]
+            },
+            "set": {
+              "state": "hover"
+            }
+          },
+          {
+            "label": "Pressed",
+            "when": {
+              "type": [
+                "link",
+                "button"
+              ]
+            },
+            "set": {
+              "state": "pressed"
+            }
+          },
+          {
+            "label": "Focus",
+            "when": {
+              "type": [
+                "link",
+                "button"
+              ]
+            },
+            "set": {
+              "state": "focus"
+            }
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Button"
+      },
+      {
+        "id": "body",
+        "label": "Body",
+        "type": "text",
+        "default": "Four variants, three sizes, six states."
+      }
+    ],
+    "stageHeight": 240
+  }
+}

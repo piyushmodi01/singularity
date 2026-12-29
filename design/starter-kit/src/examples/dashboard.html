@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team dashboard</title>
+  <link rel="stylesheet" href="../singularity/tokens.css">
+  <link rel="stylesheet" href="../singularity/singularity.css">
+  <style>
+    h1 { margin: 0 0 var(--space-12); font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-line); font-weight: var(--text-heading-1-weight); letter-spacing: -0.03em; }
+    .lead { margin: 0; color: var(--text-muted); }
+    .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-16); padding-block: var(--space-24); }
+    .top__who { display: flex; align-items: center; gap: var(--space-12); }
+    .featured { border-color: var(--focus-ring); }
+  </style>
+</head>
+<body>
+  <a class="sg-skip" href="#main">Skip to content</a>
+  <div class="sg-sidenav-layout">
+    <nav class="sg-sidenav" aria-label="App">
+      <a class="sg-sidenav__brand" href="#overview"><span>Northwind</span></a>
+      <button type="button" class="sg-sidenav__toggle" aria-expanded="false" aria-controls="app-tree">Browse <span class="sg-sidenav__current">Overview</span></button>
+      <div class="sg-sidenav__tree" id="app-tree">
+        <a class="sg-sidenav__top" href="#overview" aria-current="page">Overview</a>
+        <details class="sg-sidenav__group" open>
+          <summary class="sg-sidenav__summary">Work</summary>
+          <ul class="sg-sidenav__list">
+            <li><a class="sg-sidenav__link" href="#projects">Projects</a></li>
+            <li><a class="sg-sidenav__link" href="#reports">Reports</a></li>
+          </ul>
+        </details>
+        <a class="sg-sidenav__top" href="#settings">Settings</a>
+      </div>
+    </nav>
+
+    <main class="sg-container" id="main">
+      <header class="top">
+        <div>
+          <h1>Overview</h1>
+          <p class="lead">How the team is doing this week.</p>
+        </div>
+        <div class="top__who">
+          <button type="button" class="sg-btn sg-btn--primary" id="new-report"><span class="sg-btn__label">New report</span></button>
+          <span class="sg-avatar sg-avatar--md" role="img" aria-label="Maya Chen"><span class="sg-avatar__initials" aria-hidden="true">MC</span></span>
+        </div>
+      </header>
+
+      <div class="sg-grid">
+        <section class="sg-card sg-col-4 sg-col-tablet-4 sg-col-desktop-4" aria-labelledby="h-open">
+          <p class="sg-card__eyebrow">Open</p>
+          <h2 class="sg-card__title" id="h-open">12 projects</h2>
+          <p class="sg-card__body">Three changed since Monday.</p>
+        </section>
+        <section class="sg-card sg-col-4 sg-col-tablet-4 sg-col-desktop-4" aria-labelledby="h-done">
+          <p class="sg-card__eyebrow">Done</p>
+          <h2 class="sg-card__title" id="h-done">48 tasks</h2>
+          <p class="sg-card__body">Up from 41 last week.</p>
+        </section>
+        <section class="sg-card featured sg-col-4 sg-col-tablet-8 sg-col-desktop-4" aria-labelledby="h-top">
+          <div class="sg-card__header"><h2 class="sg-card__title" id="h-top">Top project</h2><span class="sg-tag sg-tag--sm sg-tag--ember">Featured</span></div>
+          <p class="sg-card__body">Checkout rebuild is two days ahead.</p>
+        </section>
+
+        <section class="sg-col-full" aria-label="Details">
+          <div class="sg-tabs">
+            <div class="sg-tabs__list" aria-label="Details">
+              <button type="button" class="sg-tabs__tab" aria-selected="true">Activity</button>
+              <button type="button" class="sg-tabs__tab" aria-selected="false">Team</button>
+            </div>
+            <div class="sg-tabs__panel">Nothing new today.</div>
+            <div class="sg-tabs__panel" hidden>Seven people on this team.</div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../singularity/singularity.js"></script>
+  <script>
+    document.getElementById("new-report").addEventListener("click", function () {
+      Singularity.toast({ kind: "success", title: "Report started" });
+    });
+  </script>
+</body>
+</html>

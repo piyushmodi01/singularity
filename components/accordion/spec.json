@@ -1,0 +1,195 @@
+{
+  "component": "accordion",
+  "class": "sg-accordion",
+  "title": "Accordion",
+  "level": "molecule",
+  "summary": "A stack of headings that each show or hide a section. Single mode keeps one open; multiple lets several stay open. Numbered adds 01, 02, 03.",
+  "responsive": "Fills its container. Titles and content wrap, the open panel grows, and nothing scrolls sideways. Rows are already 48 tall, so touch needs no change.",
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-accordion--numbered",
+    ".sg-accordion__item",
+    ".sg-accordion__heading",
+    ".sg-accordion__trigger",
+    ".sg-accordion__number",
+    ".sg-accordion__title",
+    ".sg-accordion__chevron",
+    ".sg-accordion__panel",
+    ".sg-accordion__inner",
+    ".sg-accordion__content",
+    ".sg-accordion__trigger:disabled",
+    ".sg-accordion__trigger[aria-expanded=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Single (one open)",
+      "html": "<div class=\"sg-accordion\"><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex1-t0\" aria-expanded=\"true\" aria-controls=\"ex1-p0\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">What is included?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex1-p0\" role=\"region\" aria-labelledby=\"ex1-t0\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Every plan has the full component set and updates.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex1-t1\" aria-expanded=\"false\" aria-controls=\"ex1-p1\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">How do I change my plan?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex1-p1\" role=\"region\" aria-labelledby=\"ex1-t1\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Open Settings, choose Plan, then pick a new one.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex1-t2\" aria-expanded=\"false\" aria-controls=\"ex1-p2\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">Can I cancel at any time?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex1-p2\" role=\"region\" aria-labelledby=\"ex1-t2\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Yes. Access stays until the end of the period.</p></div></div></div></div></div>"
+    },
+    {
+      "title": "Multiple",
+      "html": "<div class=\"sg-accordion\" data-multiple><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex2-t0\" aria-expanded=\"true\" aria-controls=\"ex2-p0\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">What is included?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex2-p0\" role=\"region\" aria-labelledby=\"ex2-t0\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Every plan has the full component set and updates.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex2-t1\" aria-expanded=\"true\" aria-controls=\"ex2-p1\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">How do I change my plan?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex2-p1\" role=\"region\" aria-labelledby=\"ex2-t1\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Open Settings, choose Plan, then pick a new one.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex2-t2\" aria-expanded=\"false\" aria-controls=\"ex2-p2\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">Can I cancel at any time?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex2-p2\" role=\"region\" aria-labelledby=\"ex2-t2\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Yes. Access stays until the end of the period.</p></div></div></div></div></div>"
+    },
+    {
+      "title": "Numbered",
+      "html": "<div class=\"sg-accordion sg-accordion--numbered\"><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex3-t0\" aria-expanded=\"true\" aria-controls=\"ex3-p0\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">What is included?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex3-p0\" role=\"region\" aria-labelledby=\"ex3-t0\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Every plan has the full component set and updates.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex3-t1\" aria-expanded=\"false\" aria-controls=\"ex3-p1\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">How do I change my plan?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex3-p1\" role=\"region\" aria-labelledby=\"ex3-t1\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Open Settings, choose Plan, then pick a new one.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex3-t2\" aria-expanded=\"false\" aria-controls=\"ex3-p2\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">Can I cancel at any time?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex3-p2\" role=\"region\" aria-labelledby=\"ex3-t2\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Yes. Access stays until the end of the period.</p></div></div></div></div></div>"
+    },
+    {
+      "title": "With a disabled item",
+      "html": "<div class=\"sg-accordion\"><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex4-t0\" aria-expanded=\"true\" aria-controls=\"ex4-p0\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">What is included?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex4-p0\" role=\"region\" aria-labelledby=\"ex4-t0\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Every plan has the full component set and updates.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex4-t1\" aria-expanded=\"false\" aria-controls=\"ex4-p1\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">How do I change my plan?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex4-p1\" role=\"region\" aria-labelledby=\"ex4-t1\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Open Settings, choose Plan, then pick a new one.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"ex4-t2\" aria-expanded=\"false\" aria-controls=\"ex4-p2\" disabled><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">Can I cancel at any time?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"ex4-p2\" role=\"region\" aria-labelledby=\"ex4-t2\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Yes. Access stays until the end of the period.</p></div></div></div></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "mode",
+      "single (default) or data-multiple on the root",
+      "single"
+    ],
+    [
+      "numbered",
+      "add sg-accordion--numbered",
+      "off"
+    ],
+    [
+      "open by default",
+      "aria-expanded=true on the trigger",
+      "closed"
+    ],
+    [
+      "disabled",
+      "disabled on the trigger",
+      "off"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Moves between headers and open content"
+    ],
+    [
+      "Enter, Space",
+      "Opens or closes the focused section"
+    ],
+    [
+      "Down arrow, Up arrow",
+      "Next or previous header; wraps"
+    ],
+    [
+      "Home, End",
+      "First or last header"
+    ]
+  ],
+  "a11y": [
+    "Each header is a button in a heading, with aria-expanded and aria-controls.",
+    "Each panel has role=region and aria-labelledby pointing at its header.",
+    "Closed panels are hidden from keyboard and screen readers.",
+    "Height animation is off for reduced motion. Arrow keys skip disabled headers."
+  ],
+  "guidance": {
+    "use": [
+      "Shorten pages of questions, settings or steps.",
+      "Titles say what is inside."
+    ],
+    "avoid": [
+      "Hiding content needed for a task.",
+      "Nesting accordions or long forms inside a section."
+    ],
+    "keyboard": [
+      "Tab to a header, Enter or Space.",
+      "Arrows, Home, End move between headers."
+    ]
+  },
+  "viewer": {
+    "template": "<div class=\"sg-accordion{numbered}\"{multiple}><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"v-t0\" aria-expanded=\"true\" aria-controls=\"v-p0\" data-state=\"{state}\" {disabled}><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">{label}</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"v-p0\" role=\"region\" aria-labelledby=\"v-t0\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Every plan has the full component set and updates.</p></div></div></div></div><div class=\"sg-accordion__item\"><h3 class=\"sg-accordion__heading\"><button type=\"button\" class=\"sg-accordion__trigger\" id=\"v-t1\" aria-expanded=\"false\" aria-controls=\"v-p1\"><span class=\"sg-accordion__number\" aria-hidden=\"true\"></span><span class=\"sg-accordion__title\">How do I change my plan?</span><svg class=\"sg-icon sg-accordion__chevron\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 6l4 4 4-4\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></h3><div class=\"sg-accordion__panel\" id=\"v-p1\" role=\"region\" aria-labelledby=\"v-t1\"><div class=\"sg-accordion__inner\"><div class=\"sg-accordion__content\"><p>Open Settings, choose Plan, then pick a new one.</p></div></div></div></div></div>",
+    "controls": [
+      {
+        "id": "numbered",
+        "label": "Numbered",
+        "options": [
+          {
+            "label": "Off",
+            "set": {
+              "numbered": ""
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "numbered": " sg-accordion--numbered"
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiple",
+        "label": "Mode",
+        "options": [
+          {
+            "label": "Single",
+            "set": {
+              "multiple": ""
+            }
+          },
+          {
+            "label": "Multiple",
+            "set": {
+              "multiple": " data-multiple"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "pressed",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus",
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "disabled": "disabled"
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Title",
+        "type": "text",
+        "default": "What is included?"
+      }
+    ],
+    "stageHeight": 280
+  }
+}

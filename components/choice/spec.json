@@ -1,0 +1,304 @@
+{
+  "class": "sg-choice",
+  "title": "Choice",
+  "level": "atom",
+  "summary": "Checkbox, radio and switch share one anatomy. Checkbox for several on, radio for exactly one, switch for an immediate change. Groups add a legend, helper and error text, a required mark and a parent checkbox with a mixed state.",
+  "responsive": "Labels wrap beside the box and row groups wrap onto new lines. On touch each option is at least 44 tall.",
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-choice__input",
+    ".sg-choice__box",
+    ".sg-choice__label",
+    ".sg-choice__hint",
+    ".sg-choice--check",
+    ".sg-choice--radio",
+    ".sg-choice--switch",
+    ".sg-choice-group",
+    ".sg-choice-group__legend",
+    ".sg-choice-group__items",
+    ".sg-choice-group__items--row",
+    ".sg-choice-group__items--indent",
+    ":checked",
+    ":indeterminate",
+    "[data-invalid=\"true\"]",
+    "[data-required=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Checkbox",
+      "html": "<div class=\"sg-choice-group\"><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" checked><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Email me about releases</span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" ><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Product news<span class=\"sg-choice__hint\">At most once a month.</span></span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" data-indeterminate><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Select all (mixed)</span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" disabled><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Disabled</span></label></div>"
+    },
+    {
+      "title": "Vertical group with a parent",
+      "html": "<fieldset class=\"sg-field sg-choice-group\" data-required=\"true\"><legend class=\"sg-choice-group__legend\">Notify me about</legend><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" data-sg-parent><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">All updates</span></label><div class=\"sg-choice-group__items sg-choice-group__items--indent\"><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" checked><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Releases</span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" ><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Comments</span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" disabled><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Billing</span></label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Choose at least one.</p><p class=\"sg-field__error\">Choose at least one to continue.</p></div></fieldset>"
+    },
+    {
+      "title": "Horizontal group with an error",
+      "html": "<fieldset class=\"sg-field sg-choice-group\" data-invalid=\"true\"><legend class=\"sg-choice-group__legend\">Days</legend><div class=\"sg-choice-group__items sg-choice-group__items--row\"><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" ><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Mon</span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" ><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Tue</span></label><label class=\"sg-choice sg-choice--check\"><input type=\"checkbox\" class=\"sg-choice__input\" ><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Wed</span></label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Pick the days you work.</p><p class=\"sg-field__error\">Pick at least one day.</p></div></fieldset>"
+    },
+    {
+      "title": "Required radio group",
+      "html": "<fieldset class=\"sg-field sg-choice-group\" data-required=\"true\"><legend class=\"sg-choice-group__legend\">Density</legend><div class=\"sg-choice-group__items\"><label class=\"sg-choice sg-choice--radio\"><input type=\"radio\" class=\"sg-choice__input\" name=\"den\" checked><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Comfortable</span></label><label class=\"sg-choice sg-choice--radio\"><input type=\"radio\" class=\"sg-choice__input\" name=\"den\"><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Compact</span></label><label class=\"sg-choice sg-choice--radio\"><input type=\"radio\" class=\"sg-choice__input\" name=\"den\" disabled><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Dense (unavailable)</span></label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">You can change this later.</p><p class=\"sg-field__error\">Choose a density.</p></div></fieldset>"
+    },
+    {
+      "title": "Horizontal radio group",
+      "html": "<fieldset class=\"sg-field sg-choice-group\"><legend class=\"sg-choice-group__legend\">Plan</legend><div class=\"sg-choice-group__items sg-choice-group__items--row\"><label class=\"sg-choice sg-choice--radio\"><input type=\"radio\" class=\"sg-choice__input\" name=\"plan\" checked><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Monthly</span></label><label class=\"sg-choice sg-choice--radio\"><input type=\"radio\" class=\"sg-choice__input\" name=\"plan\"><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Yearly</span></label></div></fieldset>"
+    },
+    {
+      "title": "Switch",
+      "html": "<div class=\"sg-choice-group\"><label class=\"sg-choice sg-choice--switch\"><input type=\"checkbox\" role=\"switch\" class=\"sg-choice__input\" checked><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Reduce motion</span></label><label class=\"sg-choice sg-choice--switch\"><input type=\"checkbox\" role=\"switch\" class=\"sg-choice__input\" ><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Notifications</span></label><label class=\"sg-choice sg-choice--switch\"><input type=\"checkbox\" role=\"switch\" class=\"sg-choice__input\" disabled checked><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Managed by your admin</span></label></div>"
+    },
+    {
+      "title": "Forced states",
+      "html": "<div class=\"sg-choice-group sg-choice-group--row\"><label class=\"sg-choice sg-choice--check\" data-state=\"hover\"><input type=\"checkbox\" class=\"sg-choice__input\"><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Hover</span></label><label class=\"sg-choice sg-choice--check\" data-state=\"pressed\"><input type=\"checkbox\" class=\"sg-choice__input\"><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Pressed</span></label><label class=\"sg-choice sg-choice--check\" data-state=\"focus\"><input type=\"checkbox\" class=\"sg-choice__input\"><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Focus</span></label></div>"
+    },
+    {
+      "title": "Invalid checkbox",
+      "html": "<label class=\"sg-choice sg-choice--check\" data-invalid=\"true\"><input type=\"checkbox\" class=\"sg-choice__input\" aria-invalid=\"true\"><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">I accept the terms (required)</span></label>"
+    }
+  ],
+  "props": [
+    [
+      "type",
+      "check, radio, switch",
+      "check"
+    ],
+    [
+      "checked / indeterminate",
+      "boolean. Mixed: data-indeterminate or parent (data-sg-parent), never by hand",
+      "false"
+    ],
+    [
+      "hint",
+      "one line under the label",
+      "none"
+    ],
+    [
+      "group",
+      "fieldset.sg-field.sg-choice-group, legend, .sg-choice-group__items, optional .sg-field__foot. Needs field.css",
+      "none"
+    ],
+    [
+      "layout",
+      "items column (default) or --row",
+      "column"
+    ],
+    [
+      "data-required",
+      "on group: (required) after legend, required on radios",
+      "off"
+    ],
+    [
+      "data-invalid",
+      "on group: shows error, hides helper, reds boxes",
+      "off"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Space",
+      "Toggles a checkbox or switch; selects the focused radio"
+    ],
+    [
+      "Arrow keys",
+      "Move and select in a radio group (wraps)"
+    ],
+    [
+      "Tab",
+      "One stop per checkbox or switch, one per radio group"
+    ]
+  ],
+  "a11y": [
+    "The input is real, under the box, so screen readers and forms work as usual.",
+    "Switch uses role=switch and applies at once. If it needs Save, use a checkbox.",
+    "The whole label is the hit area, 32px tall at least.",
+    "A group is a fieldset with a legend, so its name is read with each option.",
+    "Helper or error text links with aria-describedby (only the visible one). aria-invalid follows data-invalid. Errors use words, not just colour.",
+    "A parent checkbox is mixed when only some children are on. Clicking it sets all enabled children. Disabled ones stay."
+  ],
+  "do": [
+    "Checkbox when several can be on.",
+    "Radio group when exactly one must be chosen, with a safe default.",
+    "Switch only when the change applies at once."
+  ],
+  "dont": [
+    "A checkbox for a single immediate action.",
+    "A radio group for more than seven options (use select).",
+    "A switch inside a form that needs Save."
+  ],
+  "component": "choice",
+  "guidance": {
+    "use": [
+      "Group related options under a legend.",
+      "Parent checkbox for select-all.",
+      "Legend says what is required. Error says what is wrong.",
+      "Order options by how common they are."
+    ],
+    "avoid": [
+      "A link inside the label.",
+      "A group with no legend.",
+      "Error text that only says 'Invalid'."
+    ],
+    "keyboard": [
+      "Tab to a checkbox or switch, Space toggles.",
+      "Radio group: Tab once, arrows move."
+    ]
+  },
+  "viewer": {
+    "template": "{open}<label class=\"sg-choice sg-choice--{kind}\" data-state=\"{state}\" {invalid}><input type=\"{itype}\" {role} class=\"sg-choice__input\" {name} {checked} {disabled}><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Option one</span></label>{more}{close}",
+    "controls": [
+      {
+        "id": "type",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Checkbox",
+            "set": {
+              "kind": "check",
+              "itype": "checkbox",
+              "role": "",
+              "name": ""
+            }
+          },
+          {
+            "label": "Radio",
+            "set": {
+              "kind": "radio",
+              "itype": "radio",
+              "role": "",
+              "name": "name=\"demo\""
+            }
+          },
+          {
+            "label": "Switch",
+            "set": {
+              "kind": "switch",
+              "itype": "checkbox",
+              "role": "role=\"switch\"",
+              "name": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "checked",
+        "label": "Value",
+        "options": [
+          {
+            "label": "Off",
+            "set": {
+              "checked": ""
+            }
+          },
+          {
+            "label": "On",
+            "set": {
+              "checked": "checked"
+            }
+          },
+          {
+            "label": "Mixed",
+            "set": {
+              "checked": "data-indeterminate"
+            },
+            "when": {
+              "kind": [
+                "check"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "disabled": "",
+              "invalid": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover",
+              "disabled": "",
+              "invalid": ""
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "pressed",
+              "disabled": "",
+              "invalid": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus",
+              "disabled": "",
+              "invalid": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "disabled": "disabled",
+              "invalid": ""
+            }
+          },
+          {
+            "label": "Invalid",
+            "set": {
+              "state": "",
+              "disabled": "",
+              "invalid": "data-invalid=\"true\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "layout",
+        "label": "Layout",
+        "options": [
+          {
+            "label": "Single",
+            "set": {
+              "open": "",
+              "more": "",
+              "close": ""
+            }
+          },
+          {
+            "label": "Group, vertical",
+            "set": {
+              "open": "<fieldset class=\"sg-field sg-choice-group\" data-required=\"true\"><legend class=\"sg-choice-group__legend\">Choose your options</legend><div class=\"sg-choice-group__items\">",
+              "more": "<label class=\"sg-choice sg-choice--{kind}\"><input type=\"{itype}\" {role} class=\"sg-choice__input\" {name}><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Option two</span></label><label class=\"sg-choice sg-choice--{kind}\"><input type=\"{itype}\" {role} class=\"sg-choice__input\" {name}><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Option three</span></label>",
+              "close": "</div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Pick what fits.</p><p class=\"sg-field__error\">Pick at least one to continue.</p></div></fieldset>"
+            }
+          },
+          {
+            "label": "Group, horizontal",
+            "set": {
+              "open": "<fieldset class=\"sg-field sg-choice-group\"><legend class=\"sg-choice-group__legend\">Choose your options</legend><div class=\"sg-choice-group__items sg-choice-group__items--row\">",
+              "more": "<label class=\"sg-choice sg-choice--{kind}\"><input type=\"{itype}\" {role} class=\"sg-choice__input\" {name}><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Option two</span></label><label class=\"sg-choice sg-choice--{kind}\"><input type=\"{itype}\" {role} class=\"sg-choice__input\" {name}><span class=\"sg-choice__box\"></span><span class=\"sg-choice__label\">Option three</span></label>",
+              "close": "</div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Pick what fits.</p></div></fieldset>"
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 260
+  }
+}

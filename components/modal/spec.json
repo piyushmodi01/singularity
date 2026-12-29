@@ -1,0 +1,193 @@
+{
+  "class": "sg-modal",
+  "title": "Modal",
+  "level": "organism",
+  "contain": true,
+  "minHeight": "30rem",
+  "summary": "A window that holds a task: a form, settings or long content. It blocks the page until closed. Only the body scrolls. For a short yes or no, use Dialog.",
+  "responsive": "Centred from 40rem up, a bottom sheet below it, both inside the safe area. Header and footer stay in place and the body scrolls when the screen is short.",
+  "states": [],
+  "selectors": [
+    ".sg-modal__scrim",
+    ".sg-modal__panel",
+    ".sg-modal__header",
+    ".sg-modal__title",
+    ".sg-modal__desc",
+    ".sg-modal__body",
+    ".sg-modal__footer",
+    ".sg-modal__close",
+    ".sg-modal--sm",
+    ".sg-modal--lg",
+    ".sg-modal--confirm",
+    ".sg-modal--inline"
+  ],
+  "examples": [
+    {
+      "title": "Open it",
+      "html": "<div class=\"row\"><button class=\"sg-btn sg-btn--primary\" data-sg-open=\"m-edit\">Edit profile</button><button class=\"sg-btn sg-btn--secondary\" data-sg-open=\"m-long\">Long content</button><button class=\"sg-btn sg-btn--secondary\" data-sg-open=\"m-lock\">Not closable</button></div><div class=\"sg-modal\" id=\"m-edit\" hidden><div class=\"sg-modal__scrim\"></div><div class=\"sg-modal__panel\"><div class=\"sg-modal__header\"><div><h2 class=\"sg-modal__title\">Edit profile</h2><p class=\"sg-modal__desc\">Changes are visible to your team.</p></div><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--icon sg-modal__close\" data-sg-close aria-label=\"Close\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div><div class=\"sg-modal__body\"><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"m1\" placeholder=\" \" value=\"Piyush\"><label class=\"sg-field__label\" for=\"m1\">Display name</label></div></div></div><div class=\"sg-modal__footer\"><button class=\"sg-btn sg-btn--secondary\" data-sg-close>Cancel</button><button class=\"sg-btn sg-btn--primary\" data-sg-close>Save changes</button></div></div></div><div class=\"sg-modal sg-modal--lg\" id=\"m-long\" hidden><div class=\"sg-modal__scrim\"></div><div class=\"sg-modal__panel\"><div class=\"sg-modal__header\"><div><h2 class=\"sg-modal__title\">Terms of use</h2></div><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--icon sg-modal__close\" data-sg-close aria-label=\"Close\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div><div class=\"sg-modal__body\"><p>Paragraph 1. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 2. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 3. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 4. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 5. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 6. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 7. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 8. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 9. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 10. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 11. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 12. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 13. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 14. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 15. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 16. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 17. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 18. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 19. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 20. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 21. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 22. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 23. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 24. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 25. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 26. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 27. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 28. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 29. Only this area scrolls. The title and the buttons stay in view.</p><p>Paragraph 30. Only this area scrolls. The title and the buttons stay in view.</p></div><div class=\"sg-modal__footer\"><button class=\"sg-btn sg-btn--secondary\" data-sg-close>Decline</button><button class=\"sg-btn sg-btn--primary\" data-sg-close>Accept</button></div></div></div><div class=\"sg-modal sg-modal--sm\" id=\"m-lock\" data-closable=\"false\" hidden><div class=\"sg-modal__scrim\"></div><div class=\"sg-modal__panel\"><div class=\"sg-modal__header\"><div><h2 class=\"sg-modal__title\">Uploading files</h2><p class=\"sg-modal__desc\">Escape and the dimmed page do nothing while this is open.</p></div></div><div class=\"sg-modal__body\">Please wait until it finishes.</div><div class=\"sg-modal__footer\"><button class=\"sg-btn sg-btn--primary\" data-sg-close>Done</button></div></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "size",
+      "sm 24rem, md 32rem, lg 44rem; bottom sheet below 40rem",
+      "md"
+    ],
+    [
+      "data-closable=\"false\"",
+      "No Escape or scrim dismissal. Omit close button too",
+      "true"
+    ],
+    [
+      "close control",
+      "sg-btn sg-btn--ghost sg-btn--icon, sg-modal__close (position only), data-sg-close",
+      "present"
+    ],
+    [
+      "footer",
+      "one to three sg-btn, right aligned; stacked on phones, main on top",
+      "two"
+    ],
+    [
+      "initial focus",
+      "[data-sg-initial] or [autofocus], else first control, else footer",
+      "first control"
+    ],
+    [
+      "api",
+      "Singularity.modal.open(id, opener), close(id); data-sg-open, data-sg-close; events sg:open, sg:close",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab / Shift+Tab",
+      "Cycles inside the modal only"
+    ],
+    [
+      "Escape",
+      "Closes it (not when closable is false)"
+    ],
+    [
+      "Open",
+      "Focus goes to first field or action; closing returns it"
+    ],
+    [
+      "Scrollable body",
+      "Tab stop so arrows and Page Down scroll"
+    ]
+  ],
+  "a11y": [
+    "role=dialog, aria-modal=true, named by the title (aria-labelledby), described by the text.",
+    "The page behind is inert and does not scroll. Focus cannot leave.",
+    "The close button is named Close. A modal that cannot close has none.",
+    "Reduced motion: no slide or fade."
+  ],
+  "do": [
+    "Use it for a task that must finish first: edit, create, confirm.",
+    "Name footer buttons after the result: Save changes.",
+    "Keep the title short."
+  ],
+  "dont": [
+    "Open a modal from a modal.",
+    "Show information. Use a page, panel or toast.",
+    "Ask a quick yes or no. Use Dialog.",
+    "Run a multi-step flow. Use a page."
+  ],
+  "component": "modal",
+  "viewer": {
+    "stage": "overlay",
+    "template": "<div class=\"sg-modal sg-modal--inline sg-modal--{size}\"{lock}><div class=\"sg-modal__scrim\"></div><div class=\"sg-modal__panel\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"mv-t\"><div class=\"sg-modal__header\"><div><h2 class=\"sg-modal__title\" id=\"mv-t\">{title}</h2><p class=\"sg-modal__desc\">Changes are visible to your team.</p></div>{close}</div><div class=\"sg-modal__body\"><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"mv-f\" placeholder=\" \" value=\"Piyush\"><label class=\"sg-field__label\" for=\"mv-f\">Display name</label></div></div></div><div class=\"sg-modal__footer\">{cancelBtn}<button class=\"sg-btn sg-btn--primary\" type=\"button\" data-sg-close>{confirm}</button></div></div></div>",
+    "controls": [
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "Small",
+            "set": {
+              "size": "sm"
+            }
+          },
+          {
+            "label": "Medium",
+            "set": {
+              "size": "md"
+            }
+          },
+          {
+            "label": "Large",
+            "set": {
+              "size": "lg"
+            }
+          }
+        ]
+      },
+      {
+        "id": "closable",
+        "label": "Closable",
+        "options": [
+          {
+            "label": "Yes",
+            "set": {
+              "lock": "",
+              "close": "<button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--icon sg-modal__close\" data-sg-close aria-label=\"Close\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>"
+            }
+          },
+          {
+            "label": "No",
+            "set": {
+              "lock": " data-closable=\"false\"",
+              "close": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "actions",
+        "label": "Footer",
+        "options": [
+          {
+            "label": "Two buttons",
+            "set": {
+              "cancelBtn": "<button class=\"sg-btn sg-btn--secondary\" type=\"button\" data-sg-close>Cancel</button>"
+            }
+          },
+          {
+            "label": "One button",
+            "set": {
+              "cancelBtn": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Edit profile"
+      },
+      {
+        "id": "confirm",
+        "label": "Confirm label",
+        "type": "text",
+        "default": "Save changes"
+      }
+    ],
+    "stageHeight": 420
+  },
+  "guidance": {
+    "use": [
+      "Long content: only the body scrolls.",
+      "Must-finish work: closable off."
+    ],
+    "avoid": [
+      "Information that could sit on the page.",
+      "A modal on a modal."
+    ],
+    "keyboard": [
+      "Focus stays inside; Escape closes unless closable is off.",
+      "Focus returns to the opener."
+    ]
+  }
+}

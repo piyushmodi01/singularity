@@ -1,0 +1,19 @@
+{
+  "name": "@singularity-ds/cli",
+  "version": "0.1.0",
+  "description": "Installs the Singularity design system and its AI skill into a project: npx @singularity-ds/cli init",
+  "license": "MIT",
+  "author": "Piyush Modi",
+  "type": "module",
+  "bin": {
+    "singularity": "./bin/singularity.mjs"
+  },
+  "files": [
+    "bin",
+    "skill",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

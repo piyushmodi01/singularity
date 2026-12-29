@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page title</title>
+<link rel="stylesheet" href="dist/tokens.css">
+<link rel="stylesheet" href="dist/singularity.css">
+<style>
+body { margin: 0; background: var(--bg-page); color: var(--text-primary); font-family: var(--font-sans); font-size: var(--text-body-size); line-height: var(--text-body-line); }
+h1 { margin: 0 0 var(--space-12); font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-line); font-weight: var(--text-heading-1-weight); letter-spacing: -0.03em; }
+.lead { margin: 0; max-width: 64ch; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<a class="sg-skip" href="#main">Skip to content</a>
+<header class="sg-nav" data-autohide>
+  <div class="sg-nav__bar">
+    <a class="sg-nav__brand" href="#">Product</a>
+    <nav class="sg-nav__links" aria-label="Primary">
+      <a class="sg-nav__link" href="#" aria-current="page">Home</a>
+      <a class="sg-nav__link" href="#">Reports</a>
+    </nav>
+    <button type="button" class="sg-nav__toggle" aria-label="Menu">
+      <svg class="sg-icon" viewBox="0 0 16 16" fill="none"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main class="sg-container sg-page" id="main">
+  <div class="sg-grid">
+    <div class="sg-col-full">
+      <div class="sg-readable sg-stack sg-stack--section">
+        <header>
+          <h1>Settings</h1>
+          <p class="lead">One sentence on what this page is for.</p>
+        </header>
+
+        <form class="sg-stack sg-stack--section" id="settings-form" novalidate>
+          <section class="sg-card" aria-labelledby="h-general">
+            <h2 class="sg-card__title" id="h-general">General</h2>
+            <div class="sg-stack">
+              <div class="sg-field">
+                <div class="sg-field__control"><input class="sg-field__input" id="name" name="name" placeholder=" " autocomplete="off" required><label class="sg-field__label" for="name">Name</label></div>
+                <div class="sg-field__foot"><p class="sg-field__help">Shown to everyone.</p><p class="sg-field__error"></p></div>
+              </div>
+              <div class="sg-pair">
+                <div class="sg-field"><div class="sg-field__control"><input class="sg-field__input" id="first" name="first" placeholder=" " autocomplete="given-name"><label class="sg-field__label" for="first">First name</label></div></div>
+                <div class="sg-field"><div class="sg-field__control"><input class="sg-field__input" id="last" name="last" placeholder=" " autocomplete="family-name"><label class="sg-field__label" for="last">Last name</label></div></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="sg-actionbar">
+            <button type="button" class="sg-btn sg-btn--ghost sg-btn--md">Cancel</button>
+            <button type="submit" class="sg-btn sg-btn--primary sg-btn--md">Save changes</button>
+          </div>
+        </form>
+
+        <section class="sg-card" aria-labelledby="h-danger">
+          <h2 class="sg-card__title" id="h-danger">Danger zone</h2>
+          <p class="sg-card__body">What deleting removes, and that it cannot be undone.</p>
+          <div class="sg-card__footer"><button type="button" class="sg-btn sg-btn--danger sg-btn--md" data-sg-open="m-delete">Delete</button></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<footer class="sg-footer">
+  <div class="sg-footer__legal"><span>Footer text</span></div>
+</footer>
+<script src="dist/singularity.js"></script>
+</body>
+</html>

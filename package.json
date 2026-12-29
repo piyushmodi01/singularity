@@ -1,0 +1,17 @@
+{
+  "name": "singularity-ds-workspace",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "sync": "node packages/scripts/sync.mjs",
+    "build": "npm run sync && npm run build -w @singularity-ds/vue",
+    "test": "npm run test -w @singularity-ds/vue"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "@types/node": "^22.0.0"
+  }
+}

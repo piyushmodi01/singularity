@@ -1,0 +1,232 @@
+{
+  "class": "sg-datepicker",
+  "title": "Date picker",
+  "level": "molecule",
+  "summary": "A date field with a calendar. People type or pick a date, with the same value. Built on the field, so the label floats the same way.",
+  "responsive": "The calendar is seven columns that shrink to fit. It opens under the field from 40rem and as a bottom sheet below it. Day cells are 48 tall on touch.",
+  "states": [
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-datepicker__toggle",
+    ".sg-datepicker__panel",
+    ".sg-datepicker__grid",
+    ".sg-datepicker__day",
+    ".sg-datepicker__nav",
+    ".sg-datepicker__title",
+    ".sg-datepicker__today",
+    ".sg-datepicker--inline",
+    "[aria-current=\"date\"]",
+    "[aria-selected=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Single date",
+      "html": "<div class=\"sg-datepicker\" data-sg-datepicker><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"dp1\" placeholder=\" \" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"dp1\">Start date</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Type 2026-11-03 or pick a day.</p><p class=\"sg-field__error\"></p></div></div></div>"
+    },
+    {
+      "title": "With a value",
+      "html": "<div class=\"sg-datepicker\" data-sg-datepicker data-value=\"2026-11-03\"><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"dp2\" placeholder=\" \" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"dp2\">Due date</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Type 2026-11-03 or pick a day.</p><p class=\"sg-field__error\"></p></div></div></div>"
+    },
+    {
+      "title": "Limited range",
+      "html": "<div class=\"sg-datepicker\" data-sg-datepicker data-min=\"2026-11-02\" data-max=\"2026-11-27\" data-value=\"2026-11-12\"><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"dp3\" placeholder=\" \" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"dp3\">Review date</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Available November 2 to 27.</p><p class=\"sg-field__error\"></p></div></div></div>"
+    },
+    {
+      "title": "Week starts on Monday",
+      "html": "<div class=\"sg-datepicker\" data-sg-datepicker data-week-start=\"1\"><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"dp4\" placeholder=\" \" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"dp4\">Release date</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Type 2026-11-03 or pick a day.</p><p class=\"sg-field__error\"></p></div></div></div>"
+    },
+    {
+      "title": "Disabled",
+      "html": "<div class=\"sg-datepicker\" data-sg-datepicker data-value=\"2026-12-01\"><div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"dp5\" placeholder=\" \" autocomplete=\"off\" disabled><label class=\"sg-field__label\" for=\"dp5\">Locked date</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Set by your admin.</p><p class=\"sg-field__error\"></p></div></div></div>"
+    },
+    {
+      "title": "Inline calendar",
+      "html": "<div class=\"sg-datepicker sg-datepicker--inline\" data-sg-datepicker data-value=\"2026-11-03\"></div>"
+    }
+  ],
+  "props": [
+    [
+      "data-value",
+      "ISO date, YYYY-MM-DD. Selected day",
+      "none"
+    ],
+    [
+      "data-min, data-max",
+      "ISO dates. Days outside are disabled",
+      "none"
+    ],
+    [
+      "data-week-start",
+      "0 is Sunday, 1 is Monday",
+      "0"
+    ],
+    [
+      "data-locale",
+      "BCP 47 tag",
+      "page language, else en-US"
+    ],
+    [
+      "sg-datepicker--inline",
+      "calendar without a field",
+      "false"
+    ],
+    [
+      "event",
+      "sg:change on the wrapper; detail.value is the ISO date or empty",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Arrow Down in the field",
+      "Open on the selected day"
+    ],
+    [
+      "Enter in the field",
+      "Read and format the typed date"
+    ],
+    [
+      "Arrow keys",
+      "Move one day or week"
+    ],
+    [
+      "Home, End",
+      "First or last day of the week"
+    ],
+    [
+      "Page Up, Page Down",
+      "Month; with Shift, year"
+    ],
+    [
+      "Enter, Space",
+      "Choose the focused day"
+    ],
+    [
+      "Esc",
+      "Close, focus to the field"
+    ],
+    [
+      "Tab",
+      "Month buttons, day grid, Today, then on"
+    ]
+  ],
+  "a11y": [
+    "The calendar is a dialog with a labelled grid. Each day has a full spoken name, such as Tuesday, November 3, 2026.",
+    "One day is in the tab order; arrows move between days.",
+    "Today is ringed and the selected day is filled and bold, not colour alone.",
+    "Errors name the format and link with aria-describedby."
+  ],
+  "do": [
+    "Let people type the date.",
+    "Show the format in the helper text.",
+    "When only some days are valid, set min and max and say so.",
+    "Name the date in the label: Due date, not Date."
+  ],
+  "dont": [
+    "Use it for far-past dates like a birth date.",
+    "Disable days without saying why.",
+    "Use it on phones when the native input is enough.",
+    "Use two pickers for a range without checking the order."
+  ],
+  "component": "datepicker",
+  "viewer": {
+    "template": "<div class=\"sg-datepicker{inline}\" data-sg-datepicker {value} {week}>{field}</div>",
+    "controls": [
+      {
+        "id": "mode",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Field",
+            "set": {
+              "inline": "",
+              "field": "<div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"vw-dp\" placeholder=\" \" autocomplete=\"off\" {disabled}><label class=\"sg-field__label\" for=\"vw-dp\">{label}</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Type 2026-11-03 or pick a day.</p><p class=\"sg-field__error\"></p></div></div>"
+            }
+          },
+          {
+            "label": "Inline",
+            "set": {
+              "inline": " sg-datepicker--inline",
+              "field": "",
+              "disabled": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "label": "Value",
+        "options": [
+          {
+            "label": "Empty",
+            "set": {
+              "value": ""
+            }
+          },
+          {
+            "label": "Set",
+            "set": {
+              "value": "data-value=\"2026-11-03\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "week",
+        "label": "Week starts",
+        "options": [
+          {
+            "label": "Sunday",
+            "set": {
+              "week": "data-week-start=\"0\""
+            }
+          },
+          {
+            "label": "Monday",
+            "set": {
+              "week": "data-week-start=\"1\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "when": {
+              "inline": [
+                ""
+              ]
+            },
+            "set": {
+              "disabled": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "when": {
+              "inline": [
+                ""
+              ]
+            },
+            "set": {
+              "disabled": "disabled"
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "type": "text",
+        "default": "Start date"
+      }
+    ],
+    "stageHeight": 420
+  }
+}

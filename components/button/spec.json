@@ -1,0 +1,467 @@
+{
+  "component": "button",
+  "class": "sg-btn",
+  "variants": [
+    "primary",
+    "secondary",
+    "ghost",
+    "danger"
+  ],
+  "sizes": [
+    "sm",
+    "md",
+    "lg"
+  ],
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled",
+    "loading"
+  ],
+  "tokens": [
+    "border-control",
+    "control-lg",
+    "control-md",
+    "control-selected-bg",
+    "control-selected-text",
+    "control-sm",
+    "duration-fast",
+    "duration-glide",
+    "easing",
+    "fill-primary",
+    "fill-primary-glow",
+    "focus-ring",
+    "font-sans",
+    "radius-full",
+    "space-16",
+    "space-20",
+    "space-24",
+    "space-4",
+    "space-8",
+    "state-fill-hover",
+    "state-fill-pressed",
+    "state-hover",
+    "state-pressed",
+    "status-danger",
+    "text-disabled",
+    "text-label-lg-line",
+    "text-label-lg-size",
+    "text-label-lg-weight",
+    "text-label-md-line",
+    "text-label-md-size",
+    "text-label-md-weight",
+    "text-label-sm-line",
+    "text-label-sm-size",
+    "text-label-sm-weight",
+    "text-on-primary",
+    "text-primary"
+  ],
+  "title": "Button",
+  "level": "atom",
+  "summary": "The action control. Four variants, three sizes, and icon-only, toggle, link, full-width and group forms.",
+  "responsive": "Does not change with the viewport. A long label wraps and the button grows taller instead of cutting the text. On touch the hit area grows to 48 with no layout shift.",
+  "selectors": [
+    ".sg-btn__label",
+    ".sg-btn__icon",
+    ".sg-btn__spinner",
+    ".sg-btn--icon",
+    ".sg-btn--block",
+    ".sg-btn-group",
+    "[aria-pressed]",
+    "[aria-busy]",
+    "a.sg-btn"
+  ],
+  "viewer": {
+    "template": "<{tag} class=\"sg-btn sg-btn--{variant} sg-btn--{size}{extra}\" data-state=\"{state}\" {tattrs} {sattrs}>{spinner}{icon}<span class=\"sg-btn__label\"{lhide}>{label}</span></{tag}>",
+    "controls": [
+      {
+        "id": "variant",
+        "label": "Variant",
+        "options": [
+          {
+            "label": "Primary",
+            "set": {
+              "variant": "primary"
+            }
+          },
+          {
+            "label": "Secondary",
+            "set": {
+              "variant": "secondary"
+            }
+          },
+          {
+            "label": "Ghost",
+            "set": {
+              "variant": "ghost"
+            }
+          },
+          {
+            "label": "Danger",
+            "set": {
+              "variant": "danger",
+              "label": "Delete"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "Small",
+            "set": {
+              "size": "sm"
+            }
+          },
+          {
+            "label": "Medium",
+            "set": {
+              "size": "md"
+            }
+          },
+          {
+            "label": "Large",
+            "set": {
+              "size": "lg"
+            }
+          }
+        ],
+        "default": 1
+      },
+      {
+        "id": "kind",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Standard",
+            "set": {
+              "kind": "standard",
+              "tag": "button",
+              "tattrs": "type=\"button\"",
+              "extra": "",
+              "icon": "",
+              "lhide": ""
+            }
+          },
+          {
+            "label": "With icon",
+            "set": {
+              "kind": "icon-lead",
+              "tag": "button",
+              "tattrs": "type=\"button\"",
+              "extra": "",
+              "icon": "<svg class=\"sg-icon sg-btn__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "lhide": ""
+            }
+          },
+          {
+            "label": "Icon only",
+            "set": {
+              "kind": "icon-only",
+              "tag": "button",
+              "tattrs": "type=\"button\" aria-label=\"{label}\"",
+              "extra": " sg-btn--icon",
+              "icon": "<svg class=\"sg-icon sg-btn__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "lhide": " hidden"
+            }
+          },
+          {
+            "label": "Toggle, off",
+            "set": {
+              "kind": "toggle-off",
+              "tag": "button",
+              "tattrs": "type=\"button\" aria-pressed=\"false\"",
+              "extra": "",
+              "icon": "",
+              "lhide": ""
+            },
+            "when": {
+              "variant": [
+                "secondary",
+                "ghost",
+                "danger"
+              ]
+            }
+          },
+          {
+            "label": "Toggle, on",
+            "set": {
+              "kind": "toggle-on",
+              "tag": "button",
+              "tattrs": "type=\"button\" aria-pressed=\"true\"",
+              "extra": "",
+              "icon": "",
+              "lhide": ""
+            },
+            "when": {
+              "variant": [
+                "secondary",
+                "ghost",
+                "danger"
+              ]
+            }
+          },
+          {
+            "label": "Link",
+            "set": {
+              "kind": "link",
+              "tag": "a",
+              "tattrs": "href=\"#\"",
+              "extra": "",
+              "icon": "",
+              "lhide": ""
+            }
+          },
+          {
+            "label": "Full width",
+            "set": {
+              "kind": "block",
+              "tag": "button",
+              "tattrs": "type=\"button\"",
+              "extra": " sg-btn--block",
+              "icon": "",
+              "lhide": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "sattrs": "",
+              "spinner": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover",
+              "sattrs": "",
+              "spinner": ""
+            }
+          },
+          {
+            "label": "Pressed",
+            "set": {
+              "state": "pressed",
+              "sattrs": "",
+              "spinner": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus",
+              "sattrs": "",
+              "spinner": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "sattrs": "disabled",
+              "spinner": ""
+            },
+            "when": {
+              "kind": [
+                "standard",
+                "icon-lead",
+                "icon-only",
+                "toggle-off",
+                "toggle-on",
+                "block"
+              ]
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "sattrs": "aria-disabled=\"true\" tabindex=\"-1\"",
+              "spinner": ""
+            },
+            "when": {
+              "kind": [
+                "link"
+              ]
+            }
+          },
+          {
+            "label": "Loading",
+            "set": {
+              "state": "",
+              "sattrs": "aria-busy=\"true\"",
+              "spinner": "<span class=\"sg-btn__spinner\" aria-hidden=\"true\"></span>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "type": "text",
+        "default": "Save changes"
+      }
+    ],
+    "stageHeight": 200,
+    "hint": "Hover a primary button to see its glow. Press it to see it move."
+  },
+  "examples": [
+    {
+      "title": "Variants",
+      "html": "<div class=\"sg-btn-group\"><button type=\"button\" class=\"sg-btn sg-btn--primary\"><span class=\"sg-btn__label\">Save changes</span></button><button type=\"button\" class=\"sg-btn sg-btn--secondary\"><span class=\"sg-btn__label\">Cancel</span></button><button type=\"button\" class=\"sg-btn sg-btn--ghost\"><span class=\"sg-btn__label\">Skip</span></button><button type=\"button\" class=\"sg-btn sg-btn--danger\"><span class=\"sg-btn__label\">Delete</span></button></div>"
+    },
+    {
+      "title": "Sizes",
+      "html": "<div class=\"sg-btn-group\"><button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--sm\"><span class=\"sg-btn__label\">Small</span></button><button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--md\"><span class=\"sg-btn__label\">Medium</span></button><button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--lg\"><span class=\"sg-btn__label\">Large</span></button></div>"
+    },
+    {
+      "title": "With icon",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--primary\"><svg class=\"sg-icon sg-btn__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg><span class=\"sg-btn__label\">New project</span></button>"
+    },
+    {
+      "title": "Icon only",
+      "html": "<div class=\"sg-btn-group\"><button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--icon sg-btn--sm\" aria-label=\"Add item\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"sg-btn sg-btn--secondary sg-btn--icon\" aria-label=\"Add item\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--icon sg-btn--lg\" aria-label=\"Add item\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>"
+    },
+    {
+      "title": "Loading",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--primary\" aria-busy=\"true\"><span class=\"sg-btn__spinner\" aria-hidden=\"true\"></span><span class=\"sg-btn__label\">Saving</span></button>"
+    },
+    {
+      "title": "Disabled, with a reason",
+      "html": "<div class=\"sg-btn-group\"><button type=\"button\" class=\"sg-btn sg-btn--primary\" disabled><span class=\"sg-btn__label\">Publish</span></button><span class=\"sg-text-muted\">Add a title first.</span></div>"
+    },
+    {
+      "title": "Toggle",
+      "html": "<div class=\"sg-btn-group\"><button type=\"button\" class=\"sg-btn sg-btn--secondary\" aria-pressed=\"false\"><span class=\"sg-btn__label\">Bold</span></button><button type=\"button\" class=\"sg-btn sg-btn--secondary\" aria-pressed=\"true\"><span class=\"sg-btn__label\">Italic</span></button></div>"
+    },
+    {
+      "title": "Link styled as a button",
+      "html": "<a class=\"sg-btn sg-btn--secondary\" href=\"#docs\"><span class=\"sg-btn__label\">Read the docs</span></a>"
+    },
+    {
+      "title": "Full width",
+      "html": "<div style=\"max-width:20rem\"><button type=\"button\" class=\"sg-btn sg-btn--primary sg-btn--block\"><span class=\"sg-btn__label\">Continue</span></button></div>"
+    },
+    {
+      "title": "Footer pair",
+      "html": "<div class=\"sg-btn-group sg-btn-group--end\"><button type=\"button\" class=\"sg-btn sg-btn--secondary\"><span class=\"sg-btn__label\">Cancel</span></button><button type=\"button\" class=\"sg-btn sg-btn--primary\"><span class=\"sg-btn__label\">Save</span></button></div>"
+    },
+    {
+      "title": "Forced states",
+      "html": "<div class=\"sg-btn-group\"><button type=\"button\" class=\"sg-btn sg-btn--secondary\" data-state=\"hover\"><span class=\"sg-btn__label\">Hover</span></button><button type=\"button\" class=\"sg-btn sg-btn--secondary\" data-state=\"pressed\"><span class=\"sg-btn__label\">Pressed</span></button><button type=\"button\" class=\"sg-btn sg-btn--secondary\" data-state=\"focus\"><span class=\"sg-btn__label\">Focus</span></button></div>"
+    },
+    {
+      "title": "Moment of delight",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--primary sg-btn--lg\"><span class=\"sg-btn__label\">Move over me</span></button><p class=\"note\">On a primary button, a spot of the theme's glow colour follows the pointer, with an edge ring and a soft halo. Pressing shrinks it a little. When <code>Singularity.buttonLoading(btn, false, message, {done: true})</code> finishes, a ring spreads once. Fine pointers only. Reduced motion turns it off. White text stays at 4.5:1 under the brightest point in every theme.</p>"
+    }
+  ],
+  "props": [
+    [
+      "variant",
+      "primary, secondary, ghost, danger",
+      "secondary"
+    ],
+    [
+      "size",
+      "sm 32, md 40, lg 48",
+      "md"
+    ],
+    [
+      "icon",
+      "leading icon. Add .sg-btn__icon or .sg-icon before label",
+      "none"
+    ],
+    [
+      "sg-btn--icon",
+      "icon only, square. Needs aria-label",
+      "off"
+    ],
+    [
+      "aria-pressed",
+      "makes a toggle. Secondary or ghost only",
+      "none"
+    ],
+    [
+      "aria-busy",
+      "loading. Singularity.buttonLoading(button, true). Finish: buttonLoading(button, false, message, {done: true}) adds a ring",
+      "off"
+    ],
+    [
+      "disabled / aria-disabled",
+      "disabled for buttons. aria-disabled keeps focus: for reason tooltips and links",
+      "off"
+    ],
+    [
+      "sg-btn--block",
+      "full width",
+      "off"
+    ],
+    [
+      "sg-btn-group",
+      "one-gap row. --end pushes right, --block shares width",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Moves to the button. Skips disabled buttons"
+    ],
+    [
+      "Enter",
+      "Presses a button or follows a link"
+    ],
+    [
+      "Space",
+      "Presses a button or flips a toggle"
+    ]
+  ],
+  "a11y": [
+    "Real button for actions, real link (a.sg-btn) for navigation. Never a div.",
+    "Icon-only buttons need aria-label or hidden text.",
+    "Toggle uses aria-pressed. The label never changes.",
+    "Loading sets aria-busy, keeps label and width, and blocks Enter, Space and clicks. A polite status message announces the label.",
+    "aria-disabled buttons and links stay focusable but do nothing. Disabled links leave the tab order.",
+    "The 2px focus ring is for keyboard focus only. On touch, the hit area grows to about 48px.",
+    "Reduced motion turns off glow, press shrink and done ring. The spinner slows."
+  ],
+  "guidance": {
+    "use": [
+      "Show loading when the wait is over about one second.",
+      "Put the reason next to a disabled button.",
+      "In a footer, secondary goes left of primary. On a phone, use full width."
+    ],
+    "avoid": [
+      "Disabling without a reason.",
+      "A primary toggle.",
+      "Labels over about 24 characters. They truncate.",
+      "A button inside a button or link."
+    ],
+    "keyboard": [
+      "Tab to reach, Enter or Space to press.",
+      "Loading and aria-disabled buttons ignore Enter and Space."
+    ]
+  },
+  "do": [
+    "One primary per view.",
+    "Start labels with a verb, sentence case, one to three words.",
+    "Secondary is the normal action. Ghost is for toolbars and dense rows.",
+    "Danger is for destructive actions, with a confirm step."
+  ],
+  "dont": [
+    "Two primaries side by side.",
+    "A button for navigation. Use a link.",
+    "Changing the label while loading.",
+    "Danger as the only cancel."
+  ]
+}

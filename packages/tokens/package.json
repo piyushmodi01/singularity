@@ -1,0 +1,20 @@
+{
+  "name": "@singularity-ds/tokens",
+  "version": "0.1.0",
+  "description": "Singularity design tokens: CSS variables for dark and light themes, plus the token JSON.",
+  "license": "MIT",
+  "author": "Piyush Modi",
+  "type": "module",
+  "files": [
+    "tokens.css",
+    "tokens.json",
+    "LICENSE"
+  ],
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

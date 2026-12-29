@@ -1,0 +1,20 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-save jsdom@26
+        working-directory: components
+      - run: python3 tokens/build.py && python3 tokens/check.py
+      - run: python3 components/build.py && python3 components/check_components.py
+      - run: python3 design/_src/make_agent_kit.py && python3 design/_src/make_starter.py
+      - run: python3 components/check_leaks.py
+      - run: python3 components/test_agent_kit.py
+      - run: python3 components/check_runtime.py
+      - run: python3 components/check_version.py

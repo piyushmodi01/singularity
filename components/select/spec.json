@@ -1,0 +1,213 @@
+{
+  "component": "select",
+  "class": "sg-select",
+  "title": "Select",
+  "level": "molecule",
+  "summary": "A form field that picks one option from a list. It opens menu rows in a popover. To pick several, use the token field.",
+  "responsive": "The field fills its container. The list opens under the field and flips up when needed, and below 40rem it is a bottom sheet.",
+  "states": [
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-select__trigger",
+    ".sg-select__value",
+    ".sg-select__empty",
+    "[data-open=\"true\"]",
+    "[data-filled=\"true\"]",
+    "[data-invalid=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Empty",
+      "html": "<div class=\"sg-field sg-select\"><div class=\"sg-field__control\"><button type=\"button\" class=\"sg-select__trigger\" id=\"sel-a\"><span class=\"sg-select__value\"></span></button><label class=\"sg-field__label\" for=\"sel-a\">Team</label></div><div class=\"sg-popover\" id=\"sel-a-pop\" hidden><div class=\"sg-menu\" role=\"listbox\"><div class=\"sg-menu__item\" role=\"option\" data-value=\"design\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Design</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"engineering\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Engineering</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"product\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Product</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"research\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Research</span></div></div></div><input type=\"hidden\" name=\"sel-a\"></div>"
+    },
+    {
+      "title": "With a value",
+      "html": "<div class=\"sg-field sg-select\"><div class=\"sg-field__control\"><button type=\"button\" class=\"sg-select__trigger\" id=\"sel-b\"><span class=\"sg-select__value\"></span></button><label class=\"sg-field__label\" for=\"sel-b\">Team</label></div><div class=\"sg-popover\" id=\"sel-b-pop\" hidden><div class=\"sg-menu\" role=\"listbox\"><div class=\"sg-menu__item\" role=\"option\" data-value=\"design\" aria-selected=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Design</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"engineering\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Engineering</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"product\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Product</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"research\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Research</span></div></div></div><input type=\"hidden\" name=\"sel-b\"></div>"
+    },
+    {
+      "title": "With a disabled option",
+      "html": "<div class=\"sg-field sg-select\"><div class=\"sg-field__control\"><button type=\"button\" class=\"sg-select__trigger\" id=\"sel-c\"><span class=\"sg-select__value\"></span></button><label class=\"sg-field__label\" for=\"sel-c\">Plan</label></div><div class=\"sg-popover\" id=\"sel-c-pop\" hidden><div class=\"sg-menu\" role=\"listbox\"><div class=\"sg-menu__item\" role=\"option\" data-value=\"free\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Free</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"team\" aria-selected=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Team</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"ent\" aria-disabled=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Enterprise (contact sales)</span></div></div></div><input type=\"hidden\" name=\"sel-c\"></div>"
+    },
+    {
+      "title": "Error",
+      "html": "<div class=\"sg-field sg-select\" data-invalid=\"true\"><div class=\"sg-field__control\"><button type=\"button\" class=\"sg-select__trigger\" id=\"sel-d\" aria-describedby=\"sel-d-e\"><span class=\"sg-select__value\"></span></button><label class=\"sg-field__label\" for=\"sel-d\">Region</label></div><div class=\"sg-popover\" id=\"sel-d-pop\" hidden><div class=\"sg-menu\" role=\"listbox\"><div class=\"sg-menu__item\" role=\"option\" data-value=\"na\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">North America</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"eu\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Europe</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"apac\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Asia Pacific</span></div></div></div><input type=\"hidden\" name=\"sel-d\"><div class=\"sg-field__foot\"><p class=\"sg-field__error\" id=\"sel-d-e\">Choose a region to continue.</p></div></div>"
+    },
+    {
+      "title": "Disabled",
+      "html": "<div class=\"sg-field sg-select\"><div class=\"sg-field__control\"><button type=\"button\" class=\"sg-select__trigger\" id=\"sel-e\" disabled><span class=\"sg-select__value\"></span></button><label class=\"sg-field__label\" for=\"sel-e\">Workspace</label></div><div class=\"sg-popover\" id=\"sel-e-pop\" hidden><div class=\"sg-menu\" role=\"listbox\"><div class=\"sg-menu__item\" role=\"option\" data-value=\"main\" aria-selected=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Main workspace</span></div></div></div><input type=\"hidden\" name=\"sel-e\"></div>"
+    }
+  ],
+  "props": [
+    [
+      "options",
+      "div.sg-menu__item with role=option and data-value, in .sg-menu role=listbox. aria-selected sets default",
+      "none"
+    ],
+    [
+      "data-invalid",
+      "on .sg-select: error look. Add .sg-field__error, aria-describedby",
+      "false"
+    ],
+    [
+      "disabled",
+      "on the trigger button",
+      "false"
+    ],
+    [
+      "max visible",
+      "about 5 rows, then scrolls (14rem)",
+      "14rem"
+    ],
+    [
+      "name",
+      "hidden input holds the value",
+      "none"
+    ],
+    [
+      "sg:change",
+      "event on .sg-select. detail.value",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Enter, Space, Arrow Down",
+      "Open on the chosen option (first if empty)"
+    ],
+    [
+      "Arrow Up",
+      "Open on the last option"
+    ],
+    [
+      "Arrow Up / Down",
+      "Move between options"
+    ],
+    [
+      "Home, End",
+      "First or last option"
+    ],
+    [
+      "Type letters",
+      "Closed: open on match. Open: next match"
+    ],
+    [
+      "Enter / Space",
+      "Choose; focus returns to the field"
+    ],
+    [
+      "Escape",
+      "Close, no change"
+    ],
+    [
+      "Tab",
+      "Close, move on"
+    ]
+  ],
+  "a11y": [
+    "A button with aria-haspopup=listbox and aria-expanded. Its name is the label plus the value.",
+    "Options are role=option in a role=listbox. The chosen one has a check and aria-selected.",
+    "Errors link with aria-describedby; aria-invalid is set.",
+    "On phones: bottom sheet, 40px rows."
+  ],
+  "do": [
+    "Use it for five or more options, or when some are unavailable.",
+    "Keep option text to one line.",
+    "Show an error line saying what to do."
+  ],
+  "dont": [
+    "Use it for two or three options. Use radios.",
+    "Put interactive content inside options.",
+    "Use it for multiple choice or actions. Use the token field or a menu."
+  ],
+  "guidance": {
+    "use": [
+      "A fixed list, with room for a field.",
+      "Flips above when no room below."
+    ],
+    "avoid": [
+      "Fewer than five options.",
+      "Running actions."
+    ],
+    "keyboard": [
+      "Arrows and letters move.",
+      "Enter chooses."
+    ]
+  },
+  "viewer": {
+    "stage": "overlay",
+    "template": "<div class=\"sg-field sg-select\" {invalid}><div class=\"sg-field__control\"><button type=\"button\" class=\"sg-select__trigger\" id=\"vsel\" {disabled}><span class=\"sg-select__value\"></span></button><label class=\"sg-field__label\" for=\"vsel\">{label}</label></div><div class=\"sg-popover\" id=\"vsel-pop\" hidden {open}><div class=\"sg-menu\" role=\"listbox\"><div class=\"sg-menu__item\" role=\"option\" data-value=\"design\" {sel}><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Design</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"engineering\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Engineering</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"product\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Product</span></div><div class=\"sg-menu__item\" role=\"option\" data-value=\"research\" aria-disabled=\"true\"><span class=\"sg-menu__mark\" aria-hidden=\"true\"></span><span class=\"sg-menu__text\">Research</span></div></div></div><input type=\"hidden\" name=\"vsel\"><div class=\"sg-field__foot\"><p class=\"sg-field__error\">Choose a team to continue.</p></div></div>",
+    "controls": [
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Open",
+            "set": {
+              "invalid": "",
+              "disabled": "",
+              "open": "data-sg-open",
+              "sel": "aria-selected=\"true\""
+            }
+          },
+          {
+            "label": "Empty",
+            "set": {
+              "invalid": "",
+              "disabled": "",
+              "open": "",
+              "sel": ""
+            }
+          },
+          {
+            "label": "Filled",
+            "set": {
+              "invalid": "",
+              "disabled": "",
+              "open": "",
+              "sel": "aria-selected=\"true\""
+            }
+          },
+          {
+            "label": "Error",
+            "set": {
+              "invalid": "data-invalid=\"true\"",
+              "disabled": "",
+              "open": "",
+              "sel": ""
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "invalid": "",
+              "disabled": "disabled",
+              "open": "",
+              "sel": "aria-selected=\"true\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "type": "text",
+        "default": "Team"
+      }
+    ],
+    "stageHeight": 340,
+    "center": true
+  },
+  "tokens": [
+    "bg-card",
+    "border-control",
+    "border-strong",
+    "focus-ring",
+    "status-danger",
+    "text-primary",
+    "text-muted",
+    "text-disabled"
+  ]
+}

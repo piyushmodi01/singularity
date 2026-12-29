@@ -1,0 +1,328 @@
+{
+  "class": "sg-tag",
+  "title": "Tag",
+  "level": "atom",
+  "summary": "A small label with a rounded outline and a coloured leading glyph: a hash for text, an icon or avatar for others. Colour only marks the category. Tags can be removable or filter toggles.",
+  "responsive": "Text wraps and the tag grows taller, so it never spills out of its row. A list of tags wraps onto new lines.",
+  "states": [
+    "hover",
+    "pressed",
+    "focus",
+    "disabled",
+    "selected"
+  ],
+  "selectors": [
+    ".sg-tag--avatar",
+    ".sg-tag--blue",
+    ".sg-tag--ember",
+    ".sg-tag--icon",
+    ".sg-tag--md",
+    ".sg-tag--fuchsia",
+    ".sg-tag--slate",
+    ".sg-tag--sm",
+    ".sg-tag--cyan",
+    ".sg-tag--violet",
+    ".sg-tag__icon",
+    ".sg-tag__remove",
+    ".sg-tag__remove:focus-visible",
+    ".sg-tag__remove:hover",
+    "[aria-disabled=\"true\"]",
+    "[aria-pressed=\"true\"]",
+    "button.sg-tag:active",
+    "button.sg-tag:focus-visible",
+    "button.sg-tag:hover",
+    "button.sg-tag[aria-pressed=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Categories (md)",
+      "html": "<div class=\"row\"><span class=\"sg-tag\">Neutral</span><span class=\"sg-tag sg-tag--ember\">Ember</span><span class=\"sg-tag sg-tag--blue\">Blue</span><span class=\"sg-tag sg-tag--violet\">Violet</span><span class=\"sg-tag sg-tag--cyan\">Cyan</span><span class=\"sg-tag sg-tag--fuchsia\">Fuchsia</span><span class=\"sg-tag sg-tag--slate\">Slate</span></div>"
+    },
+    {
+      "title": "With an icon",
+      "html": "<div class=\"row\"><span class=\"sg-tag sg-tag--icon sg-tag--cyan\"><svg class=\"sg-icon sg-tag__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8.5l3 3 7-7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Reviewed</span><span class=\"sg-tag sg-tag--icon sg-tag--blue\"><svg class=\"sg-icon sg-tag__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8.5l3 3 7-7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Approved</span><span class=\"sg-tag sg-tag--icon sg-tag--violet\"><svg class=\"sg-icon sg-tag__icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M3 8.5l3 3 7-7\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Shipped</span></div>"
+    },
+    {
+      "title": "Small",
+      "html": "<div class=\"row\"><span class=\"sg-tag sg-tag--sm sg-tag--blue\">Design</span><span class=\"sg-tag sg-tag--sm sg-tag--cyan\">Research</span><span class=\"sg-tag sg-tag--sm\">Draft</span></div>"
+    },
+    {
+      "title": "Removable",
+      "html": "<div class=\"row\"><span class=\"sg-tag sg-tag--violet\">Accessibility<button type=\"button\" class=\"sg-tag__remove\" aria-label=\"Remove Accessibility\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span><span class=\"sg-tag sg-tag--fuchsia\">Motion<button type=\"button\" class=\"sg-tag__remove\" aria-label=\"Remove Motion\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span></div>"
+    },
+    {
+      "title": "Profile tags",
+      "html": "<div class=\"row\"><span class=\"sg-tag sg-tag--avatar\"><span class=\"sg-avatar sg-avatar--xs\" role=\"img\" aria-label=\"Maya Chen\"><img class=\"sg-avatar__img\" src=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Crect width='48' height='48' fill='%23888'/%3E%3Ccircle cx='24' cy='19' r='8' fill='%23ccc'/%3E%3Cpath d='M8 48c2-12 10-16 16-16s14 4 16 16z' fill='%23ccc'/%3E%3C/svg%3E\" alt=\"\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">MC</span></span>Maya Chen</span><span class=\"sg-tag sg-tag--avatar\"><span class=\"sg-avatar sg-avatar--xs\" role=\"img\" aria-label=\"Jo Reyes\"><img class=\"sg-avatar__img\" src=\"missing.png\" alt=\"\"><span class=\"sg-avatar__initials\" aria-hidden=\"true\">JR</span></span>Jo Reyes<button type=\"button\" class=\"sg-tag__remove\" aria-label=\"Remove Jo Reyes\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span></div>"
+    },
+    {
+      "title": "Filter toggles",
+      "html": "<div class=\"row\"><button type=\"button\" class=\"sg-tag sg-tag--blue\" aria-pressed=\"true\">Tokens</button><button type=\"button\" class=\"sg-tag sg-tag--blue\" aria-pressed=\"false\">Components</button><button type=\"button\" class=\"sg-tag sg-tag--blue\" disabled>Archived</button></div>"
+    },
+    {
+      "title": "Forced states",
+      "html": "<div class=\"row\"><button type=\"button\" class=\"sg-tag sg-tag--cyan\" data-state=\"hover\">Hover</button><button type=\"button\" class=\"sg-tag sg-tag--cyan\" data-state=\"pressed\">Pressed</button><button type=\"button\" class=\"sg-tag sg-tag--cyan\" data-state=\"focus\">Focus</button></div>"
+    }
+  ],
+  "props": [
+    [
+      "colour",
+      "neutral, ember, blue, violet, cyan, fuchsia, slate",
+      "neutral"
+    ],
+    [
+      "size",
+      "sm 24, md 32",
+      "md"
+    ],
+    [
+      "removable",
+      "adds a remove button with its own aria-label",
+      "false"
+    ],
+    [
+      "selectable",
+      "a button with aria-pressed; tag.js flips it on click",
+      "false"
+    ],
+    [
+      "icon",
+      "add sg-tag--icon and svg.sg-tag__icon instead of the hash",
+      "none"
+    ],
+    [
+      "avatar",
+      "add sg-tag--avatar and an sg-avatar--xs first; md only",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Moves to a remove button or a filter tag"
+    ],
+    [
+      "Space, Enter",
+      "Toggles a filter tag; removes on a remove button"
+    ],
+    [
+      "Delete, Backspace",
+      "On a remove button, removes the tag"
+    ]
+  ],
+  "a11y": [
+    "Colour never carries meaning alone. The label says it.",
+    "Text is primary colour. Only the leading glyph is coloured, 3:1 or more in both modes.",
+    "A remove button names what it removes. After removing, focus moves to the next remove button, or the row.",
+    "A filter tag is a button with aria-pressed. A disabled one leaves the tab order.",
+    "A profile tag avatar is labelled with the name. Use aria-hidden if the name is also the tag text."
+  ],
+  "do": [
+    "One colour per category, product-wide.",
+    "One or two words per tag.",
+    "Profile tag for a person, avatar inside."
+  ],
+  "dont": [
+    "Show status (success, error). Use a banner or status message.",
+    "Use red or green. They are reserved.",
+    "Put long text or two actions in one tag."
+  ],
+  "component": "tag",
+  "guidance": {
+    "use": [
+      "One colour per category, product-wide.",
+      "Profile tag for a person, avatar inside."
+    ],
+    "avoid": [
+      "Status. Use a banner or status message.",
+      "Red or green. They are reserved."
+    ],
+    "keyboard": [
+      "Tab to a filter tag, Space or Enter toggles.",
+      "Tab to remove button, Enter, Space or Delete removes."
+    ]
+  },
+  "viewer": {
+    "template": "<{tag} class=\"sg-tag sg-tag--{size} {hue}\" data-state=\"{state}\" {attrs}>{label}{remove}</{tag}>",
+    "controls": [
+      {
+        "id": "kind",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Static",
+            "set": {
+              "tag": "span",
+              "kind": "static",
+              "remove": "",
+              "typeattr": ""
+            }
+          },
+          {
+            "label": "Button",
+            "set": {
+              "tag": "button",
+              "kind": "button",
+              "remove": "",
+              "typeattr": "type=\"button\""
+            }
+          },
+          {
+            "label": "Removable",
+            "set": {
+              "tag": "span",
+              "kind": "removable",
+              "remove": "<button type=\"button\" class=\"sg-tag__remove\" aria-label=\"Remove {label}\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>",
+              "typeattr": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "hue",
+        "label": "Colour",
+        "options": [
+          {
+            "label": "Neutral",
+            "set": {
+              "hue": ""
+            }
+          },
+          {
+            "label": "Ember",
+            "set": {
+              "hue": "sg-tag--ember"
+            }
+          },
+          {
+            "label": "Blue",
+            "set": {
+              "hue": "sg-tag--blue"
+            }
+          },
+          {
+            "label": "Violet",
+            "set": {
+              "hue": "sg-tag--violet"
+            }
+          },
+          {
+            "label": "Cyan",
+            "set": {
+              "hue": "sg-tag--cyan"
+            }
+          },
+          {
+            "label": "Fuchsia",
+            "set": {
+              "hue": "sg-tag--fuchsia"
+            }
+          },
+          {
+            "label": "Slate",
+            "set": {
+              "hue": "sg-tag--slate"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "Small",
+            "set": {
+              "size": "sm"
+            }
+          },
+          {
+            "label": "Medium",
+            "set": {
+              "size": "md"
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "attrs": "{typeattr}"
+            }
+          },
+          {
+            "label": "Hover",
+            "when": {
+              "kind": [
+                "button"
+              ]
+            },
+            "set": {
+              "state": "hover",
+              "attrs": "{typeattr}"
+            }
+          },
+          {
+            "label": "Pressed",
+            "when": {
+              "kind": [
+                "button"
+              ]
+            },
+            "set": {
+              "state": "pressed",
+              "attrs": "{typeattr}"
+            }
+          },
+          {
+            "label": "Focus",
+            "when": {
+              "kind": [
+                "button"
+              ]
+            },
+            "set": {
+              "state": "focus",
+              "attrs": "{typeattr}"
+            }
+          },
+          {
+            "label": "Selected",
+            "when": {
+              "kind": [
+                "button"
+              ]
+            },
+            "set": {
+              "state": "",
+              "attrs": "{typeattr} aria-pressed=\"true\""
+            }
+          },
+          {
+            "label": "Disabled",
+            "when": {
+              "kind": [
+                "button"
+              ]
+            },
+            "set": {
+              "state": "",
+              "attrs": "{typeattr} aria-disabled=\"true\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "type": "text",
+        "default": "Foundations"
+      }
+    ],
+    "stageHeight": 160
+  }
+}

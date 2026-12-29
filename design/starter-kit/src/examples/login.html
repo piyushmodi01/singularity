@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="blue" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" href="../singularity/tokens.css">
+  <link rel="stylesheet" href="../singularity/singularity.css">
+  <style>
+    h1 { margin: 0 0 var(--space-12); font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-line); font-weight: var(--text-heading-1-weight); letter-spacing: -0.03em; }
+    .lead { margin: 0; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <a class="sg-skip" href="#main">Skip to content</a>
+  <main class="sg-container sg-page" id="main">
+    <div class="sg-grid">
+      <div class="sg-col-full">
+        <div class="sg-readable sg-stack sg-stack--section">
+          <header>
+            <h1>Sign in</h1>
+            <p class="lead">Use your email and password to open your account.</p>
+          </header>
+
+          <form id="login-form" novalidate>
+            <section class="sg-card" aria-labelledby="h-login">
+              <h2 class="sg-card__title" id="h-login">Welcome back</h2>
+              <div class="sg-stack">
+                <div class="sg-field" id="email-field">
+                  <div class="sg-field__control">
+                    <input class="sg-field__input" id="email" name="email" type="email" placeholder=" " autocomplete="email" inputmode="email" required aria-describedby="email-error">
+                    <label class="sg-field__label" for="email">Email</label>
+                  </div>
+                  <div class="sg-field__foot"><p class="sg-field__error" id="email-error"></p></div>
+                </div>
+                <div class="sg-field">
+                  <div class="sg-field__control">
+                    <input class="sg-field__input" id="password" name="password" type="password" placeholder=" " autocomplete="current-password" required>
+                    <label class="sg-field__label" for="password">Password</label>
+                  </div>
+                </div>
+                <div class="sg-choice-group">
+                  <label class="sg-choice sg-choice--check"><input type="checkbox" class="sg-choice__input" name="remember"><span class="sg-choice__box"></span><span class="sg-choice__label">Keep me signed in</span></label>
+                </div>
+              </div>
+              <div class="sg-card__footer">
+                <button type="submit" class="sg-btn sg-btn--primary sg-btn--lg sg-btn--block"><span class="sg-btn__label">Sign in</span></button>
+              </div>
+            </section>
+          </form>
+
+          <div class="sg-btn-group">
+            <a class="sg-btn sg-btn--ghost" href="#forgot"><span class="sg-btn__label">Forgot your password?</span></a>
+            <a class="sg-btn sg-btn--secondary" href="#signup"><span class="sg-btn__label">Create an account</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../singularity/singularity.js"></script>
+  <script>
+    var form = document.getElementById("login-form");
+    var emailField = document.getElementById("email-field");
+    var email = document.getElementById("email");
+    var error = document.getElementById("email-error");
+    function checkEmail() {
+      var ok = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value);
+      if (email.value === "" || ok) {
+        emailField.removeAttribute("data-invalid");
+        email.removeAttribute("aria-invalid");
+        error.textContent = "";
+        return email.value !== "";
+      }
+      emailField.setAttribute("data-invalid", "true");
+      email.setAttribute("aria-invalid", "true");
+      error.textContent = "Enter a full email address, with an @ sign and a domain.";
+      return false;
+    }
+    email.addEventListener("blur", checkEmail);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!checkEmail()) { email.focus(); return; }
+      Singularity.toast({ kind: "success", title: "Signed in", message: "Welcome back." });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "class": "sg-tokenfield",
+  "title": "Token field",
+  "level": "molecule",
+  "summary": "A field that turns typed or pasted text into removable tags, for free-form lists.",
+  "responsive": "Tags wrap onto new lines inside the field. The input keeps at least 8rem, or the full width when the field is narrower.",
+  "states": [
+    "focus"
+  ],
+  "selectors": [
+    ".sg-tokenfield__list",
+    ".sg-tokenfield__input",
+    "[data-filled=\"true\"]",
+    "[data-max-reached=\"true\"]"
+  ],
+  "examples": [
+    {
+      "title": "Empty",
+      "html": "<div class=\"sg-field sg-tokenfield\" data-sg-tokenfield data-color=\"blue\"><div class=\"sg-field__control\"><ul class=\"sg-tokenfield__list\"></ul><input class=\"sg-tokenfield__input\" id=\"t1\" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"t1\">Reviewers</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Press Enter or comma to add. Paste a list to add many.</p></div><span class=\"sg-sr-only\" data-sg-live aria-live=\"polite\"></span></div>"
+    },
+    {
+      "title": "Values, limit of 5",
+      "html": "<div class=\"sg-field sg-tokenfield\" data-sg-tokenfield data-max=\"5\" data-color=\"violet\"><div class=\"sg-field__control\"><ul class=\"sg-tokenfield__list\"><li><span class=\"sg-tag sg-tag--violet\" data-value=\"Accessibility\">Accessibility<button type=\"button\" class=\"sg-tag__remove\" aria-label=\"Remove Accessibility\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span></li><li><span class=\"sg-tag sg-tag--violet\" data-value=\"Motion\">Motion<button type=\"button\" class=\"sg-tag__remove\" aria-label=\"Remove Motion\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></span></li></ul><input class=\"sg-tokenfield__input\" id=\"t2\" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"t2\">Topics</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Up to 5. Duplicates are rejected.</p></div><span class=\"sg-sr-only\" data-sg-live aria-live=\"polite\"></span></div>"
+    }
+  ],
+  "props": [
+    [
+      "data-max",
+      "max tokens. Input hides at the limit",
+      "none"
+    ],
+    [
+      "data-color",
+      "tag colour for new tokens",
+      "neutral"
+    ],
+    [
+      "event",
+      "sg:change with detail.values",
+      "none"
+    ],
+    [
+      "width",
+      "fills container. Tokens wrap, field grows",
+      "container width"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Enter, comma",
+      "Adds the typed text"
+    ],
+    [
+      "Backspace on empty input",
+      "Removes the last token"
+    ],
+    [
+      "Tab to a remove button, Enter",
+      "Removes that token"
+    ],
+    [
+      "Paste",
+      "Splits on commas and new lines"
+    ]
+  ],
+  "a11y": [
+    "Remove buttons name their token. A polite live region announces changes.",
+    "Duplicates are rejected with a message."
+  ],
+  "do": [
+    "Use it for open lists. For a fixed list, use select with multiple."
+  ],
+  "dont": [
+    "More than about twenty tokens, without an overflow plan.",
+    "Validating on every keystroke. Validate on add."
+  ],
+  "component": "tokenfield",
+  "viewer": {
+    "template": "<div class=\"sg-field sg-tokenfield\" data-sg-tokenfield data-color=\"{color}\" {max} data-state=\"{state}\"><div class=\"sg-field__control\"><ul class=\"sg-tokenfield__list\"></ul><input class=\"sg-tokenfield__input\" id=\"vw-tf\" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"vw-tf\">{label}</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Press Enter or comma to add. Paste a list to add many.</p></div><span class=\"sg-sr-only\" data-sg-live aria-live=\"polite\"></span></div>",
+    "controls": [
+      {
+        "id": "color",
+        "label": "Colour",
+        "options": [
+          {
+            "label": "Blue",
+            "set": {
+              "color": "blue"
+            }
+          },
+          {
+            "label": "Ember",
+            "set": {
+              "color": "ember"
+            }
+          },
+          {
+            "label": "Violet",
+            "set": {
+              "color": "violet"
+            }
+          },
+          {
+            "label": "Cyan",
+            "set": {
+              "color": "cyan"
+            }
+          },
+          {
+            "label": "Fuchsia",
+            "set": {
+              "color": "fuchsia"
+            }
+          },
+          {
+            "label": "Slate",
+            "set": {
+              "color": "slate"
+            }
+          }
+        ]
+      },
+      {
+        "id": "max",
+        "label": "Limit",
+        "options": [
+          {
+            "label": "None",
+            "set": {
+              "max": ""
+            }
+          },
+          {
+            "label": "3 tokens",
+            "set": {
+              "max": "data-max=\"3\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus"
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "type": "text",
+        "default": "Reviewers"
+      }
+    ],
+    "stageHeight": 200
+  }
+}

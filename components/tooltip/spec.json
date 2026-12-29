@@ -1,0 +1,133 @@
+{
+  "class": "sg-tooltip",
+  "title": "Tooltip",
+  "level": "atom",
+  "summary": "A short label that names or explains one control. It opens on hover (after a delay) or keyboard focus, closes on Escape, and never holds anything required.",
+  "responsive": "At most 18rem wide with wrapping text, kept inside the viewport and safe area. It needs hover or keyboard focus, so never put required information only in a tooltip.",
+  "states": [],
+  "selectors": [
+    "[data-open=\"true\"]",
+    ".sg-tooltip--static",
+    ".sg-tooltip--multi"
+  ],
+  "examples": [
+    {
+      "title": "On hover or focus",
+      "html": "<div class=\"row\"><button class=\"sg-btn sg-btn--secondary sg-btn--md sg-btn--icon\" aria-label=\"Add\" data-sg-tooltip=\"Add a component\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M8 3v10M3 8h10\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--md\" data-sg-tooltip=\"Copies the token name, not its value\">Copy token</button></div>"
+    },
+    {
+      "title": "Multi-line",
+      "html": "<button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--md\" data-sg-tooltip=\"Kept in search for 90 days.\nThen deleted for good.\">Archive</button>"
+    },
+    {
+      "title": "Placement and delay",
+      "html": "<div class=\"row\"><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--md\" data-sg-tooltip=\"Opens below\" data-sg-placement=\"bottom\">Below</button><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--md\" data-sg-tooltip=\"Opens to the end\" data-sg-placement=\"end\">End</button><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--md\" data-sg-tooltip=\"Shows at once\" data-sg-delay=\"0\">No delay</button></div>"
+    },
+    {
+      "title": "Specimen (open)",
+      "html": "<span class=\"sg-tooltip sg-tooltip--static\" data-open=\"true\">Shortcut: press / to search</span>"
+    },
+    {
+      "title": "Specimen, multi-line (open)",
+      "html": "<span class=\"sg-tooltip sg-tooltip--static sg-tooltip--multi\" data-open=\"true\">Kept in search for 90 days.\nThen deleted for good.</span>"
+    }
+  ],
+  "props": [
+    [
+      "data-sg-tooltip",
+      "the text. One sentence or two lines. No links",
+      "none"
+    ],
+    [
+      "data-sg-placement",
+      "top, bottom, start or end. Flips if no room",
+      "top"
+    ],
+    [
+      "data-sg-delay",
+      "ms before hover shows it. Focus is instant",
+      "300"
+    ],
+    [
+      "Singularity.tooltip",
+      "show(el), hide()",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab / focus",
+      "Shows at once (keyboard focus only)"
+    ],
+    [
+      "Escape",
+      "Dismisses, focus stays"
+    ]
+  ],
+  "a11y": [
+    "The trigger gets aria-describedby while open and keeps its own name.",
+    "Hover opens after 300 ms, with a fine pointer only.",
+    "The pointer can move onto it without closing it.",
+    "It is not interactive and has no focus stops."
+  ],
+  "do": [
+    "Name an icon-only control or add one short phrase, in one or two lines.",
+    "Put essentials in visible text."
+  ],
+  "dont": [
+    "Put required information, links or buttons in it.",
+    "Rely on hover. Touch has none.",
+    "Explain a disabled control. Write the reason beside it."
+  ],
+  "component": "tooltip",
+  "guidance": {
+    "use": [
+      "Use a tooltip for one short line.",
+      "Use a popover when people read more or act, and a menu for a list of actions."
+    ],
+    "avoid": [
+      "Do not hide required information in it.",
+      "Do not put links or buttons in it."
+    ],
+    "keyboard": [
+      "Focus shows it.",
+      "Escape closes it."
+    ]
+  },
+  "viewer": {
+    "stage": "overlay",
+    "template": "<span class=\"sg-tooltip sg-tooltip--static {multi}\" data-open=\"true\">{text}</span>",
+    "controls": [
+      {
+        "id": "lines",
+        "label": "Lines",
+        "options": [
+          {
+            "label": "Single",
+            "set": {
+              "multi": "",
+              "text": "Shortcut: press / to search"
+            }
+          },
+          {
+            "label": "Multi-line",
+            "set": {
+              "multi": "sg-tooltip--multi",
+              "text": "Kept in search for 90 days.\nThen deleted for good."
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 140,
+    "center": true
+  },
+  "tokens": [
+    "bg-card",
+    "border-strong",
+    "radius-6",
+    "shadow-2",
+    "layer-overlay"
+  ],
+  "stageClass": "stage--pad"
+}

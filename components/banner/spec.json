@@ -1,0 +1,193 @@
+{
+  "component": "banner",
+  "class": "sg-banner",
+  "title": "Banner",
+  "level": "molecule",
+  "summary": "A message that sits in the page until it is dealt with or dismissed. Four kinds: neutral, success, warning, error. An icon and a hidden word carry the kind.",
+  "responsive": "Adapts to its own width: below 40rem the actions drop under the text and the close button stays at the end of the top row. Text wraps.",
+  "states": [],
+  "selectors": [
+    ".sg-banner--neutral",
+    ".sg-banner--success",
+    ".sg-banner--warning",
+    ".sg-banner--error",
+    ".sg-banner__icon",
+    ".sg-banner__body",
+    ".sg-banner__title",
+    ".sg-banner__text",
+    ".sg-banner__actions",
+    ".sg-banner__close"
+  ],
+  "examples": [
+    {
+      "title": "Neutral",
+      "html": "<div class=\"sg-banner sg-banner--neutral\" role=\"status\"><span class=\"sg-banner__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><div class=\"sg-banner__body\"><p class=\"sg-banner__title\"><span class=\"sg-sr-only\">Note: </span>Maintenance on Friday</p><p class=\"sg-banner__text\">The service will be slow from 9 to 10 pm.</p></div><div class=\"sg-banner__actions\"><button class=\"sg-btn sg-btn--secondary sg-btn--sm\" type=\"button\">Review</button></div><button class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-banner__close\" type=\"button\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>"
+    },
+    {
+      "title": "Success",
+      "html": "<div class=\"sg-banner sg-banner--success\" role=\"status\"><span class=\"sg-banner__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M5.2 8.2l1.9 1.9 3.7-3.9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></span><div class=\"sg-banner__body\"><p class=\"sg-banner__title\"><span class=\"sg-sr-only\">Success: </span>Changes saved</p><p class=\"sg-banner__text\">Your team can see the new version now.</p></div><div class=\"sg-banner__actions\"><button class=\"sg-btn sg-btn--secondary sg-btn--sm\" type=\"button\">Review</button></div><button class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-banner__close\" type=\"button\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>"
+    },
+    {
+      "title": "Warning",
+      "html": "<div class=\"sg-banner sg-banner--warning\" role=\"alert\"><span class=\"sg-banner__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 2.2l6.2 11H1.8L8 2.2z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M8 6.8v3M8 11.8v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><div class=\"sg-banner__body\"><p class=\"sg-banner__title\"><span class=\"sg-sr-only\">Warning: </span>Storage is almost full</p><p class=\"sg-banner__text\">You have 2 GB left. Remove files or upgrade.</p></div><div class=\"sg-banner__actions\"><button class=\"sg-btn sg-btn--secondary sg-btn--sm\" type=\"button\">Review</button></div><button class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-banner__close\" type=\"button\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>"
+    },
+    {
+      "title": "Error",
+      "html": "<div class=\"sg-banner sg-banner--error\" role=\"alert\"><span class=\"sg-banner__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 5v3.8M8 11v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><div class=\"sg-banner__body\"><p class=\"sg-banner__title\"><span class=\"sg-sr-only\">Error: </span>Payment failed</p><p class=\"sg-banner__text\">Check your card details and try again.</p></div><div class=\"sg-banner__actions\"><button class=\"sg-btn sg-btn--secondary sg-btn--sm\" type=\"button\">Review</button></div><button class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-banner__close\" type=\"button\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div>"
+    },
+    {
+      "title": "Text only",
+      "html": "<div class=\"sg-banner sg-banner--neutral\" role=\"status\"><span class=\"sg-banner__icon\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><div class=\"sg-banner__body\"><p class=\"sg-banner__text\">A short line on its own.</p></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "kind",
+      "neutral, success, warning, error",
+      "neutral"
+    ],
+    [
+      "role",
+      "status for neutral, success; alert for warning, error",
+      "by kind"
+    ],
+    [
+      "action",
+      "sg-btn secondary small, optional",
+      "none"
+    ],
+    [
+      "dismiss",
+      "sg-btn ghost small icon, aria-label, optional",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Action, then dismiss"
+    ],
+    [
+      "Enter, Space",
+      "Activates the focused button"
+    ]
+  ],
+  "a11y": [
+    "Neutral and success use role=status (polite). Warning and error use role=alert (announced at once).",
+    "A hidden word (Note, Success, Warning, Error) starts the title.",
+    "The icon is decorative (aria-hidden).",
+    "Dismiss moves focus to the next focusable item.",
+    "At 393 px wide the action drops to its own line."
+  ],
+  "guidance": {
+    "use": [
+      "Use it for page or account news people should not miss.",
+      "Give one title, one short sentence and one clear action."
+    ],
+    "avoid": [
+      "Do not use it for a result that fades away. Use a toast.",
+      "Do not stack more than two banners.",
+      "Do not make an error dismissible while it remains."
+    ],
+    "keyboard": [
+      "Tab reaches the action, then Dismiss.",
+      "Dismiss moves focus on."
+    ]
+  },
+  "viewer": {
+    "template": "<div class=\"sg-banner sg-banner--{kind}\" role=\"{role}\"><span class=\"sg-banner__icon\">{icon}</span><div class=\"sg-banner__body\"><p class=\"sg-banner__title\"><span class=\"sg-sr-only\">{word}: </span>{title}</p><p class=\"sg-banner__text\">{text}</p></div>{action}{dismiss}</div>",
+    "controls": [
+      {
+        "id": "kind",
+        "label": "Kind",
+        "options": [
+          {
+            "label": "Neutral",
+            "set": {
+              "kind": "neutral",
+              "role": "status",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 7.2V11M8 5v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "word": "Note"
+            }
+          },
+          {
+            "label": "Success",
+            "set": {
+              "kind": "success",
+              "role": "status",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"6.5\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M5.2 8.2l1.9 1.9 3.7-3.9\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",
+              "word": "Success"
+            }
+          },
+          {
+            "label": "Warning",
+            "set": {
+              "kind": "warning",
+              "role": "alert",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M8 2.2l6.2 11H1.8L8 2.2z\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M8 6.8v3M8 11.8v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "word": "Warning"
+            }
+          },
+          {
+            "label": "Error",
+            "set": {
+              "kind": "error",
+              "role": "alert",
+              "icon": "<svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><rect x=\"2\" y=\"2\" width=\"12\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M8 5v3.8M8 11v.01\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg>",
+              "word": "Error"
+            }
+          }
+        ]
+      },
+      {
+        "id": "action",
+        "label": "Action",
+        "options": [
+          {
+            "label": "With action",
+            "set": {
+              "action": "<div class=\"sg-banner__actions\"><button class=\"sg-btn sg-btn--secondary sg-btn--sm\" type=\"button\">Review</button></div>"
+            }
+          },
+          {
+            "label": "No action",
+            "set": {
+              "action": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "dismiss",
+        "label": "Dismiss",
+        "options": [
+          {
+            "label": "With dismiss",
+            "set": {
+              "dismiss": "<button class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-banner__close\" type=\"button\" aria-label=\"Dismiss\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>"
+            }
+          },
+          {
+            "label": "No dismiss",
+            "set": {
+              "dismiss": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "label": "Title",
+        "type": "text",
+        "default": "Changes saved"
+      },
+      {
+        "id": "text",
+        "label": "Text",
+        "type": "text",
+        "default": "Your team can see the new version now."
+      }
+    ],
+    "stageHeight": 180
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "class": "sg-pager",
+  "title": "Pagination",
+  "level": "molecule",
+  "summary": "Moves through a numbered set. First, last and neighbours of the current page always show. On phones it shrinks to previous, 'Page 4 of 20' and next.",
+  "responsive": "Adapts to its own width: below 40rem it shows previous, Page n of N, and next. Wider, it shows the page numbers.",
+  "states": [],
+  "selectors": [
+    ".sg-pager__page",
+    ".sg-pager__gap",
+    ".sg-pager__status",
+    ".sg-pager--sm",
+    "[aria-current=\"page\"]"
+  ],
+  "examples": [
+    {
+      "title": "Page 4 of 20",
+      "html": "<nav class=\"sg-pager\" data-total=\"20\" data-page=\"4\"></nav>"
+    },
+    {
+      "title": "First page, small",
+      "html": "<nav class=\"sg-pager sg-pager--sm\" data-total=\"8\" data-page=\"1\"></nav>"
+    },
+    {
+      "title": "Last page",
+      "html": "<nav class=\"sg-pager\" data-total=\"12\" data-page=\"12\"></nav>"
+    }
+  ],
+  "props": [
+    [
+      "data-total",
+      "number of pages",
+      "none"
+    ],
+    [
+      "data-page",
+      "current page, one based",
+      "1"
+    ],
+    [
+      "size",
+      "md 40, sm 32 (sg-pager--sm)",
+      "md"
+    ],
+    [
+      "controls",
+      "sg-btn; arrows secondary icon, pages ghost",
+      "sg-btn"
+    ],
+    [
+      "event",
+      "sg:pagechange with detail.page",
+      "none"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Each control is a stop"
+    ],
+    [
+      "Enter / Space",
+      "Goes to the page; focus stays on it"
+    ]
+  ],
+  "a11y": [
+    "Nav landmark labelled Pagination. The current page has aria-current=page. Page buttons are named Page N.",
+    "Previous and next are disabled at the ends, not hidden.",
+    "On phones the status text shows the position.",
+    "After a click, focus stays on the control, or moves to the opposite arrow at an end."
+  ],
+  "do": [
+    "Show the total nearby ('241 results').",
+    "Keep the page in the URL."
+  ],
+  "dont": [
+    "Use it for a handful of items.",
+    "Combine it with infinite scroll."
+  ],
+  "component": "pagination",
+  "viewer": {
+    "template": "<nav class=\"sg-pager{size}\" data-total=\"{total}\" data-page=\"{page}\"></nav>",
+    "controls": [
+      {
+        "id": "size",
+        "label": "Size",
+        "options": [
+          {
+            "label": "Medium",
+            "set": {
+              "size": ""
+            }
+          },
+          {
+            "label": "Small",
+            "set": {
+              "size": " sg-pager--sm"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pos",
+        "label": "Position",
+        "options": [
+          {
+            "label": "Middle",
+            "set": {
+              "page": "4",
+              "total": "20"
+            }
+          },
+          {
+            "label": "First page",
+            "set": {
+              "page": "1",
+              "total": "20"
+            }
+          },
+          {
+            "label": "Last page",
+            "set": {
+              "page": "20",
+              "total": "20"
+            }
+          },
+          {
+            "label": "Few pages",
+            "set": {
+              "page": "2",
+              "total": "5"
+            }
+          }
+        ]
+      }
+    ],
+    "stageHeight": 120
+  },
+  "guidance": {
+    "use": [
+      "Use it for long lists.",
+      "The current page is filled."
+    ],
+    "avoid": [
+      "Do not use it for a handful of items.",
+      "Do not add infinite scroll as well."
+    ],
+    "keyboard": [
+      "Tab moves between controls.",
+      "Enter or Space goes to the page."
+    ]
+  }
+}

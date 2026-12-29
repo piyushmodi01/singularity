@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-theme="accretion" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Team settings</title>
+  <link rel="stylesheet" href="../singularity/tokens.css">
+  <link rel="stylesheet" href="../singularity/singularity.css">
+  <style>
+    h1 { margin: 0 0 var(--space-12); font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-line); font-weight: var(--text-heading-1-weight); letter-spacing: -0.03em; }
+    .lead { margin: 0; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <a class="sg-skip" href="#main">Skip to content</a>
+  <header class="sg-nav" data-autohide>
+    <div class="sg-nav__bar">
+      <a class="sg-nav__brand" href="#home">Northwind</a>
+      <nav class="sg-nav__links" id="nav-links" aria-label="Primary">
+        <a class="sg-nav__link" href="#home">Home</a>
+        <a class="sg-nav__link" href="#settings" aria-current="page">Settings</a>
+      </nav>
+      <button type="button" class="sg-nav__toggle" aria-label="Menu" aria-controls="nav-links">
+        <svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sg-container sg-page" id="main">
+    <div class="sg-grid">
+      <div class="sg-col-full">
+        <div class="sg-readable sg-stack sg-stack--section">
+          <header>
+            <h1>Team settings</h1>
+            <p class="lead">Change how your team looks and what it is told about.</p>
+          </header>
+
+          <form class="sg-stack sg-stack--section" id="settings-form" novalidate>
+            <section class="sg-card" aria-labelledby="h-general">
+              <h2 class="sg-card__title" id="h-general">General</h2>
+              <div class="sg-stack">
+                <div class="sg-field">
+                  <div class="sg-field__control"><input class="sg-field__input" id="team-name" name="team-name" placeholder=" " autocomplete="organization" value="Design systems" required><label class="sg-field__label" for="team-name">Team name</label></div>
+                  <div class="sg-field__foot"><p class="sg-field__help">Shown to everyone in the company.</p></div>
+                </div>
+                <div class="sg-pair">
+                  <div class="sg-field"><div class="sg-field__control"><input class="sg-field__input" id="first" name="first" placeholder=" " autocomplete="given-name"><label class="sg-field__label" for="first">Owner first name</label></div></div>
+                  <div class="sg-field"><div class="sg-field__control"><input class="sg-field__input" id="last" name="last" placeholder=" " autocomplete="family-name"><label class="sg-field__label" for="last">Owner last name</label></div></div>
+                </div>
+                <div class="sg-field sg-field--select">
+                  <div class="sg-field__control"><select class="sg-field__input" id="region" name="region"><option>Europe</option><option>North America</option><option>Asia Pacific</option></select><label class="sg-field__label" for="region">Region</label></div>
+                </div>
+                <div class="sg-field sg-field--textarea">
+                  <div class="sg-field__control"><textarea class="sg-field__input" id="about" name="about" placeholder=" " maxlength="200"></textarea><label class="sg-field__label" for="about">About the team (optional)</label></div>
+                  <div class="sg-field__foot"><p class="sg-field__help">Plain text only.</p><span class="sg-field__count"></span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="sg-card" aria-labelledby="h-notify">
+              <h2 class="sg-card__title" id="h-notify">Notifications</h2>
+              <div class="sg-choice-group">
+                <label class="sg-choice sg-choice--switch"><input type="checkbox" role="switch" class="sg-choice__input" name="weekly" checked><span class="sg-choice__box"></span><span class="sg-choice__label">Weekly summary email</span></label>
+                <label class="sg-choice sg-choice--switch"><input type="checkbox" role="switch" class="sg-choice__input" name="mentions"><span class="sg-choice__box"></span><span class="sg-choice__label">Tell me when someone mentions me</span></label>
+              </div>
+            </section>
+
+            <div class="sg-actionbar">
+              <button type="button" class="sg-btn sg-btn--ghost sg-btn--md"><span class="sg-btn__label">Cancel</span></button>
+              <button type="submit" class="sg-btn sg-btn--primary sg-btn--md"><span class="sg-btn__label">Save changes</span></button>
+            </div>
+          </form>
+
+          <section class="sg-card" aria-labelledby="h-danger">
+            <h2 class="sg-card__title" id="h-danger">Danger zone</h2>
+            <p class="sg-card__body">Deleting the team removes its 14 pages for everyone. This cannot be undone.</p>
+            <div class="sg-card__footer">
+              <button type="button" class="sg-btn sg-btn--danger sg-btn--md" data-sg-open="dlg-delete"><span class="sg-btn__label">Delete team</span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="sg-dialog sg-dialog--destructive" id="dlg-delete" hidden>
+    <div class="sg-dialog__scrim"></div>
+    <div class="sg-dialog__panel">
+      <span class="sg-dialog__icon"><svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.8M8 11v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <h2 class="sg-dialog__title">Delete this team?</h2>
+      <p class="sg-dialog__desc">Its 14 pages and all comments are removed for everyone. This cannot be undone.</p>
+      <div class="sg-dialog__actions">
+        <button type="button" class="sg-btn sg-btn--secondary" data-sg-close>Keep team</button>
+        <button type="button" class="sg-btn sg-btn--danger" data-sg-close id="confirm-delete">Delete team</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="sg-footer sg-footer--slim">
+    <div class="sg-footer__legal"><span>Northwind, example page</span></div>
+  </footer>
+
+  <script src="../singularity/singularity.js"></script>
+  <script>
+    document.getElementById("settings-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      Singularity.toast({ kind: "success", title: "Settings saved", message: "Your changes are live." });
+    });
+    document.getElementById("confirm-delete").addEventListener("click", function () {
+      Singularity.toast({ kind: "info", title: "Team deleted" });
+    });
+  </script>
+</body>
+</html>

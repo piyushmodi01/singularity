@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en" data-theme="aurora" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects</title>
+  <link rel="stylesheet" href="../singularity/tokens.css">
+  <link rel="stylesheet" href="../singularity/singularity.css">
+  <style>
+    h1 { margin: 0 0 var(--space-12); font-size: var(--text-heading-1-size); line-height: var(--text-heading-1-line); font-weight: var(--text-heading-1-weight); letter-spacing: -0.03em; }
+    .lead { margin: 0; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <a class="sg-skip" href="#main">Skip to content</a>
+  <header class="sg-nav" data-autohide>
+    <div class="sg-nav__bar">
+      <a class="sg-nav__brand" href="#home">Orbit</a>
+      <nav class="sg-nav__links" id="nav-links" aria-label="Primary">
+        <a class="sg-nav__link" href="#projects" aria-current="page">Projects</a>
+        <a class="sg-nav__link" href="#reports">Reports</a>
+      </nav>
+      <button type="button" class="sg-nav__toggle" aria-label="Menu" aria-controls="nav-links">
+        <svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sg-container sg-page" id="main">
+    <div class="sg-grid">
+      <header class="sg-col-full sg-stack">
+        <div>
+          <h1>Projects</h1>
+          <p class="lead">Everything your team is working on, in one place.</p>
+        </div>
+        <div class="sg-btn-group">
+          <button type="button" class="sg-btn sg-btn--primary" data-sg-open="m-new"><span class="sg-btn__label">New project</span></button>
+        </div>
+      </header>
+
+      <section class="sg-card sg-col-4 sg-col-tablet-4 sg-col-desktop-4" aria-labelledby="p1">
+        <p class="sg-card__eyebrow">Design</p>
+        <div class="sg-card__header"><h2 class="sg-card__title" id="p1">Brand refresh</h2><span class="sg-tag sg-tag--sm sg-tag--violet">Active</span></div>
+        <p class="sg-card__body">New logo, colours and type for the spring launch.</p>
+        <div class="sg-card__footer"><button type="button" class="sg-btn sg-btn--secondary sg-btn--sm" data-sg-open="m-new"><span class="sg-btn__label">Edit</span></button></div>
+      </section>
+
+      <section class="sg-card sg-col-4 sg-col-tablet-4 sg-col-desktop-4" aria-labelledby="p2">
+        <p class="sg-card__eyebrow">Engineering</p>
+        <div class="sg-card__header"><h2 class="sg-card__title" id="p2">Checkout rebuild</h2><span class="sg-tag sg-tag--sm sg-tag--blue">Review</span></div>
+        <p class="sg-card__body">Faster payments with fewer steps.</p>
+        <div class="sg-card__footer"><button type="button" class="sg-btn sg-btn--secondary sg-btn--sm" data-sg-open="m-new"><span class="sg-btn__label">Edit</span></button></div>
+      </section>
+
+      <section class="sg-card sg-col-4 sg-col-tablet-8 sg-col-desktop-4" aria-labelledby="p3">
+        <p class="sg-card__eyebrow">Research</p>
+        <div class="sg-card__header"><h2 class="sg-card__title" id="p3">Customer interviews</h2><span class="sg-tag sg-tag--sm sg-tag--cyan">Planned</span></div>
+        <p class="sg-card__body">Twelve calls to find out what to build next.</p>
+        <div class="sg-card__footer">
+          <button type="button" class="sg-btn sg-btn--secondary sg-btn--sm" data-sg-open="m-new"><span class="sg-btn__label">Edit</span></button>
+          <button type="button" class="sg-btn sg-btn--danger sg-btn--sm" data-sg-open="dlg-archive"><span class="sg-btn__label">Delete</span></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="sg-modal" id="m-new" hidden>
+    <div class="sg-modal__scrim"></div>
+    <div class="sg-modal__panel">
+      <div class="sg-modal__header">
+        <div>
+          <h2 class="sg-modal__title">New project</h2>
+          <p class="sg-modal__desc">Your team will see it right away.</p>
+        </div>
+        <button type="button" class="sg-btn sg-btn--ghost sg-btn--icon sg-modal__close" data-sg-close aria-label="Close"><svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      </div>
+      <div class="sg-modal__body">
+        <div class="sg-stack">
+          <div class="sg-field"><div class="sg-field__control"><input class="sg-field__input" id="proj-name" name="proj-name" placeholder=" " autocomplete="off"><label class="sg-field__label" for="proj-name">Project name</label></div></div>
+          <div class="sg-field sg-field--select"><div class="sg-field__control"><select class="sg-field__input" id="proj-team" name="proj-team"><option>Design</option><option>Engineering</option><option>Research</option></select><label class="sg-field__label" for="proj-team">Team</label></div></div>
+        </div>
+      </div>
+      <div class="sg-modal__footer">
+        <button type="button" class="sg-btn sg-btn--secondary" data-sg-close>Cancel</button>
+        <button type="button" class="sg-btn sg-btn--primary" data-sg-close id="create-project">Create project</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sg-dialog sg-dialog--destructive" id="dlg-archive" hidden>
+    <div class="sg-dialog__scrim"></div>
+    <div class="sg-dialog__panel">
+      <span class="sg-dialog__icon"><svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.8M8 11v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+      <h2 class="sg-dialog__title">Delete this project?</h2>
+      <p class="sg-dialog__desc">All its notes are removed for everyone. This cannot be undone.</p>
+      <div class="sg-dialog__actions">
+        <button type="button" class="sg-btn sg-btn--secondary" data-sg-close>Keep project</button>
+        <button type="button" class="sg-btn sg-btn--danger" data-sg-close id="confirm-archive">Delete project</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../singularity/singularity.js"></script>
+  <script>
+    document.getElementById("create-project").addEventListener("click", function () {
+      Singularity.toast({ kind: "success", title: "Project created" });
+    });
+    document.getElementById("confirm-archive").addEventListener("click", function () {
+      Singularity.toast({ kind: "info", title: "Project deleted" });
+    });
+  </script>
+</body>
+</html>

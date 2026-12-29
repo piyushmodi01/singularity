@@ -1,0 +1,311 @@
+{
+  "class": "sg-field",
+  "title": "Field",
+  "level": "atom",
+  "summary": "Text field, search field, text area and native select. The label sits inside and floats up on focus or value. Helper, error and warning text sit below.",
+  "responsive": "Fills its container up to the width you set. Label, help and error text wrap. The field is already 56 tall, so touch needs no change.",
+  "states": [
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "selectors": [
+    ".sg-field__control",
+    ".sg-field__input",
+    ".sg-field__label",
+    ".sg-field__help",
+    ".sg-field__error",
+    ".sg-field__warning",
+    ".sg-field__count",
+    ".sg-field--select",
+    ".sg-field--textarea",
+    "[data-invalid=\"true\"]",
+    "[data-warning=\"true\"]",
+    ":read-only",
+    ".sg-field--search",
+    ".sg-field__clear"
+  ],
+  "examples": [
+    {
+      "title": "Text field",
+      "html": "<div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"f1\" placeholder=\" \" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"f1\">Work email</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">We only use this to send the invite.</p></div></div>"
+    },
+    {
+      "title": "Search",
+      "html": "<div class=\"sg-field sg-field--search\"><div class=\"sg-field__control\"><span class=\"sg-field__affix\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.75\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.6 10.6L14 14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><input class=\"sg-field__input\" type=\"search\" id=\"f10\" placeholder=\" \" autocomplete=\"off\"><label class=\"sg-field__label\" for=\"f10\">Search components</label><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-field__clear\" aria-label=\"Clear search\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Filters as you type. Esc clears.</p></div></div>"
+    },
+    {
+      "title": "Search, filled",
+      "html": "<div class=\"sg-field sg-field--search\"><div class=\"sg-field__control\"><span class=\"sg-field__affix\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.75\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.6 10.6L14 14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><input class=\"sg-field__input\" type=\"search\" id=\"f11\" placeholder=\" \" autocomplete=\"off\" value=\"Tag\"><label class=\"sg-field__label\" for=\"f11\">Search components</label><button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-field__clear\" aria-label=\"Clear search\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button></div></div>"
+    },
+    {
+      "title": "Filled, with counter",
+      "html": "<div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"f2\" placeholder=\" \" maxlength=\"40\" value=\"Design systems lead\"><label class=\"sg-field__label\" for=\"f2\">Role</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Shown on your profile.</p><span class=\"sg-field__count\"></span></div></div>"
+    },
+    {
+      "title": "Error",
+      "html": "<div class=\"sg-field\" data-invalid=\"true\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"f3\" placeholder=\" \" value=\"piyush@\" aria-invalid=\"true\" aria-describedby=\"f3e\"><label class=\"sg-field__label\" for=\"f3\">Work email</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__error\" id=\"f3e\">Enter a full address, like name@company.com.</p></div></div>"
+    },
+    {
+      "title": "Disabled",
+      "html": "<div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"f4\" placeholder=\" \" value=\"Locked by your admin\" disabled><label class=\"sg-field__label\" for=\"f4\">Workspace</label></div></div>"
+    },
+    {
+      "title": "Read only",
+      "html": "<div class=\"sg-field\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"f5\" placeholder=\" \" value=\"SG-2041\" readonly><label class=\"sg-field__label\" for=\"f5\">Reference</label></div></div>"
+    },
+    {
+      "title": "Text area",
+      "html": "<div class=\"sg-field sg-field--textarea\"><div class=\"sg-field__control\"><textarea class=\"sg-field__input\" id=\"f8\" placeholder=\" \" maxlength=\"200\"></textarea><label class=\"sg-field__label\" for=\"f8\">What should we know?</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Plain text only.</p><span class=\"sg-field__count\"></span></div></div>"
+    },
+    {
+      "title": "Native select",
+      "html": "<div class=\"sg-field sg-field--select\"><div class=\"sg-field__control\"><select class=\"sg-field__input\" id=\"f9\"><option>Design</option><option>Engineering</option><option>Product</option></select><label class=\"sg-field__label\" for=\"f9\">Team</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__help\">Native menu: best on phones.</p></div></div>"
+    },
+    {
+      "title": "Warning",
+      "html": "<div class=\"sg-field\" data-warning=\"true\"><div class=\"sg-field__control\"><input class=\"sg-field__input\" id=\"f12\" placeholder=\" \" value=\"piyush@example.test\" aria-describedby=\"f12w\"><label class=\"sg-field__label\" for=\"f12\">Work email</label></div><div class=\"sg-field__foot\"><p class=\"sg-field__warning\" id=\"f12w\">This domain looks like a test address.</p></div></div>"
+    },
+    {
+      "title": "Forced states",
+      "html": "<div class=\"sg-field\"><div class=\"sg-field__control\" data-state=\"hover\"><input class=\"sg-field__input\" id=\"f6\" placeholder=\" \"><label class=\"sg-field__label\" for=\"f6\">Hover</label></div></div><div class=\"sg-field\"><div class=\"sg-field__control\" data-state=\"focus\"><input class=\"sg-field__input\" id=\"f7\" placeholder=\" \"><label class=\"sg-field__label\" for=\"f7\">Focus</label></div></div>"
+    }
+  ],
+  "props": [
+    [
+      "label",
+      "string, required. Always visible",
+      "none"
+    ],
+    [
+      "type",
+      "text, search (adds magnifier and clear button), textarea, select",
+      "text"
+    ],
+    [
+      "helper",
+      "one line, in .sg-field__help",
+      "none"
+    ],
+    [
+      "error",
+      "data-invalid on .sg-field, plus .sg-field__error. Say how to fix it",
+      "none"
+    ],
+    [
+      "warning",
+      "data-warning on .sg-field, plus .sg-field__warning. Allowed but odd",
+      "none"
+    ],
+    [
+      "maxlength",
+      "number. Adds the counter",
+      "none"
+    ],
+    [
+      "state",
+      "hover, focus, readonly, disabled, invalid, warning",
+      "default"
+    ],
+    [
+      "height",
+      "one size, 56 (control-field)",
+      "56"
+    ]
+  ],
+  "keyboard": [
+    [
+      "Tab",
+      "Moves in and out. In a search field the next stop is the clear button"
+    ],
+    [
+      "Typing",
+      "Label floats up on the first character"
+    ],
+    [
+      "Esc",
+      "Clears a search field. Elsewhere nothing. Fields never trap focus"
+    ],
+    [
+      "Enter",
+      "On the clear button: empties the field and returns focus to it"
+    ]
+  ],
+  "a11y": [
+    "Every control has a real label element, linked by for and id.",
+    "Errors set aria-invalid and link with aria-describedby, with an icon and text. Warnings do the same.",
+    "Input text is 16px so iOS does not zoom.",
+    "Read-only stays focusable and copyable, with a dashed border. Disabled is neither.",
+    "The clear button is a ghost, small, icon-only Button with its own label. Hidden when empty, read-only or disabled. The magnifier is decoration."
+  ],
+  "do": [
+    "Label as a noun: Work email.",
+    "Helper text for format hints. No placeholders.",
+    "Validate on leaving, then on every change once an error shows.",
+    "Say how to fix the error."
+  ],
+  "dont": [
+    "A placeholder as the label.",
+    "An error before the person leaves the field.",
+    "Disabling without saying why nearby.",
+    "Fields wider than needed (max 40ch for text)."
+  ],
+  "component": "field",
+  "guidance": {
+    "use": [
+      "Warning: allowed but probably wrong.",
+      "Read-only: copy but not edit.",
+      "Use the native select on touch devices."
+    ],
+    "avoid": [
+      "A custom clear button. Use the search field's."
+    ],
+    "keyboard": [
+      "Tab moves in and out. Fields never trap focus.",
+      "Esc clears a search field."
+    ]
+  },
+  "viewer": {
+    "template": "<div class=\"sg-field{ftype}\" {wattr}><div class=\"sg-field__control\" data-state=\"{state}\">{affix}{input}<label class=\"sg-field__label\" for=\"demo-field\">{label}</label>{clear}</div><div class=\"sg-field__foot\">{help}<p class=\"sg-field__error\" id=\"demo-field-msg\">Enter a full address, like name@company.com.</p><p class=\"sg-field__warning\" id=\"demo-field-warn\">This looks unusual. Check it before you continue.</p></div></div>",
+    "controls": [
+      {
+        "id": "kind",
+        "label": "Type",
+        "options": [
+          {
+            "label": "Text",
+            "set": {
+              "ftype": "",
+              "affix": "",
+              "clear": "",
+              "input": "<input class=\"sg-field__input\" id=\"demo-field\" placeholder=\" \" value=\"{value}\" {iattr}>"
+            }
+          },
+          {
+            "label": "Search",
+            "set": {
+              "ftype": " sg-field--search",
+              "affix": "<span class=\"sg-field__affix\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"7\" cy=\"7\" r=\"4.75\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M10.6 10.6L14 14\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span>",
+              "clear": "<button type=\"button\" class=\"sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-field__clear\" aria-label=\"Clear search\"><svg class=\"sg-icon\" viewBox=\"0 0 16 16\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 4l8 8M12 4l-8 8\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></button>",
+              "input": "<input class=\"sg-field__input\" id=\"demo-field\" type=\"search\" placeholder=\" \" value=\"{value}\" {iattr}>"
+            }
+          },
+          {
+            "label": "Text area",
+            "set": {
+              "ftype": " sg-field--textarea",
+              "affix": "",
+              "clear": "",
+              "input": "<textarea class=\"sg-field__input\" id=\"demo-field\" placeholder=\" \" {iattr}>{value}</textarea>"
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "label": "Value",
+        "options": [
+          {
+            "label": "Empty",
+            "set": {
+              "value": ""
+            }
+          },
+          {
+            "label": "Filled",
+            "set": {
+              "value": "Design tokens"
+            }
+          }
+        ]
+      },
+      {
+        "id": "helper",
+        "label": "Helper",
+        "options": [
+          {
+            "label": "Helper text",
+            "set": {
+              "help": "<p class=\"sg-field__help\" id=\"demo-field-help\">Shown on your profile.</p>"
+            }
+          },
+          {
+            "label": "None",
+            "set": {
+              "help": ""
+            }
+          }
+        ]
+      },
+      {
+        "id": "state",
+        "label": "State",
+        "options": [
+          {
+            "label": "Default",
+            "set": {
+              "state": "",
+              "wattr": "",
+              "iattr": ""
+            }
+          },
+          {
+            "label": "Hover",
+            "set": {
+              "state": "hover",
+              "wattr": "",
+              "iattr": ""
+            }
+          },
+          {
+            "label": "Focus",
+            "set": {
+              "state": "focus",
+              "wattr": "",
+              "iattr": ""
+            }
+          },
+          {
+            "label": "Read-only",
+            "set": {
+              "state": "",
+              "wattr": "",
+              "iattr": "readonly"
+            }
+          },
+          {
+            "label": "Disabled",
+            "set": {
+              "state": "",
+              "wattr": "",
+              "iattr": "disabled"
+            }
+          },
+          {
+            "label": "Error",
+            "set": {
+              "state": "",
+              "wattr": "data-invalid=\"true\"",
+              "iattr": "aria-invalid=\"true\" aria-describedby=\"demo-field-msg\""
+            }
+          },
+          {
+            "label": "Warning",
+            "set": {
+              "state": "",
+              "wattr": "data-warning=\"true\"",
+              "iattr": "aria-describedby=\"demo-field-warn\""
+            }
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "label": "Label",
+        "type": "text",
+        "default": "Work email"
+      }
+    ],
+    "stageHeight": 220
+  }
+}

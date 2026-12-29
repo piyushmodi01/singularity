@@ -1,0 +1,6 @@
+.DS_Store
+design/_pages/
+node_modules/
+packages/*/dist
+__pycache__/
+*.pyc
