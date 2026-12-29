@@ -2,7 +2,7 @@
 
 A small design system in plain HTML, CSS and JavaScript: design tokens, 25 components and clear rules for using them. No framework, no build step, no dependencies. Made to be used by people and by AI coding agents.
 
-Version 0.1.0 (draft). The API may change before 1.0. Free to use under the MIT licence.
+Version 0.1.0 (draft). The API may change before 1.0. Free to use: code under MIT, documentation under CC BY 4.0.
 
 ![Singularity, accretion theme, dark](docs/img/accretion-dark.png)
 
@@ -102,7 +102,13 @@ See [MAINTAINING.md](MAINTAINING.md) for the layout, the component viewer spec a
 ## Contributing and security
 Contributions are welcome: read [CONTRIBUTING.md](CONTRIBUTING.md) and follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security issues as described in [SECURITY.md](SECURITY.md).
 
-## Licence and credits
-MIT, see [LICENSE](LICENSE). The font, Instrument Sans, is under the SIL Open Font License (`design/dist/fonts/OFL.txt`). The docs site hero is a black hole render by NASA Goddard Space Flight Center, Jeremy Schnittman (SVS 13326).
+## Need help adopting Singularity?
+I design and build design systems and can help you set it up in your product or team, theme it, extend it with new components or connect it to your AI workflow. Get in touch: [piyushmodi.com](https://piyushmodi.com) or [piyushmodi01@gmail.com](mailto:piyushmodi01@gmail.com).
 
-Made by Piyush Modi. Questions or bugs: piyushmodi01@gmail.com
+## Licence and credits
+- **Code, tokens, CSS and JavaScript:** MIT, see [LICENSE](LICENSE).
+- **Documentation** (this README, the other Markdown files, the docs site text and screenshots): CC BY 4.0, see [LICENSE-DOCS](LICENSE-DOCS). Please credit "Singularity by Piyush Modi".
+- **Font:** Instrument Sans, SIL Open Font License (`design/dist/fonts/OFL.txt`).
+- **Hero render:** black hole by NASA Goddard Space Flight Center, Jeremy Schnittman (SVS 13326).
+
+Made by Piyush Modi.

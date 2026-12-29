@@ -208,5 +208,17 @@
       }
     ],
     "stageHeight": 160
-  }
+  },
+  "do": [
+    "Show the full name nearby, or give the avatar an aria-label with it.",
+    "Keep one colour per person everywhere.",
+    "End a group with +N after about five avatars.",
+    "Keep initials as the fallback behind an image."
+  ],
+  "dont": [
+    "A status dot or badge on the avatar.",
+    "Colour to carry meaning.",
+    "Making an avatar clickable without a button or link around it.",
+    "Stretching it. It stays a circle at its size."
+  ]
 }

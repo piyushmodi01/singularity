@@ -8,7 +8,7 @@ TOP = "singularity-starter"
 SPEC = lambda n, i=0: json.loads((ROOT / "components" / n / "spec.json").read_text())["examples"][i]["html"]
 
 README = """Singularity starter __VERSION__ (draft: the API may change before 1.0)
-A small design system in plain HTML, CSS and JS. Free under MIT. No install.
+A small design system in plain HTML, CSS and JS. Free. Code under MIT, docs under CC BY 4.0. No install.
 
 1. TRY IT   Unzip, open the singularity-starter folder, double-click index.html.
    If the page looks styled, it works.
@@ -27,8 +27,8 @@ WORDS
 __GAPLINE__
    check  singularity/check.py needs python3 (python3 --version). Optional.
 
-Licence: MIT (LICENSE). Font Instrument Sans: SIL OFL (singularity/fonts/OFL.txt).
-Site: __SITE__   Contact: __EMAIL__
+Licence: code MIT (LICENSE), docs and .md files CC BY 4.0 (LICENSE-DOCS). Font Instrument Sans: SIL OFL (singularity/fonts/OFL.txt).
+Site: __SITE__   Need help adopting it? __EMAIL__
 """
 
 INDEX = """<!doctype html>
@@ -97,6 +97,7 @@ def build():
     files = {
         "README.txt": README.replace("__PROMPT__", "\n   ".join(textwrap.wrap(PROMPT, 72))).replace("__VERSION__", VERSION).replace("__GAPLINE__", textwrap.fill("gap    Something not built yet: " + NOT_YET + ".", 78, initial_indent="   ", subsequent_indent="          ")).replace("__SITE__", SITE).replace("__EMAIL__", EMAIL),
         "LICENSE": (ROOT / "LICENSE").read_text(),
+        "LICENSE-DOCS": (ROOT / "LICENSE-DOCS").read_text(),
         "index.html": INDEX,
     }
     blobs = {f"singularity/{n}": (DIST / n).read_bytes() for n in ("tokens.css", "singularity.css", "singularity.js", "API.md")}

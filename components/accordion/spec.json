@@ -191,5 +191,17 @@
       }
     ],
     "stageHeight": 280
-  }
+  },
+  "do": [
+    "Write titles that say what is inside.",
+    "Use single mode when sections compete for attention, multiple when people compare.",
+    "Open the first section by default when most people need it.",
+    "Keep each panel short. Link out for long content."
+  ],
+  "dont": [
+    "Hiding the content people need to finish a task.",
+    "Nesting an accordion, or a long form, inside a section.",
+    "Titles like 'More' or 'Details'.",
+    "An accordion for two or three short items. Show them."
+  ]
 }

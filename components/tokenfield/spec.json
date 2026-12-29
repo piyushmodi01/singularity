@@ -68,7 +68,10 @@
     "Duplicates are rejected with a message."
   ],
   "do": [
-    "Use it for open lists. For a fixed list, use select with multiple."
+    "Use it for open lists. For a fixed list, use select with multiple.",
+    "Add on Enter or comma, and accept pasted lists.",
+    "Say the limit in the helper text when you set data-max.",
+    "Name the field in its label, such as Email addresses."
   ],
   "dont": [
     "More than about twenty tokens, without an overflow plan.",
@@ -164,5 +167,20 @@
       }
     ],
     "stageHeight": 200
+  },
+  "guidance": {
+    "use": [
+      "Free-form lists such as tags, emails or keywords.",
+      "Validate when a token is added."
+    ],
+    "avoid": [
+      "More than about twenty tokens without an overflow plan.",
+      "Validating on every keystroke.",
+      "Using it for a fixed list."
+    ],
+    "keyboard": [
+      "Enter or comma adds. Backspace on empty removes the last.",
+      "Tab to a remove button, Enter removes it."
+    ]
   }
 }

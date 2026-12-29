@@ -1,0 +1,28 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Piyush Modi
+
+This licence covers the documentation of Singularity: the README, the other Markdown
+files (API.md, CHANGELOG.md, CONTRIBUTING.md, MAINTAINING.md, the component catalogue
+components.md, tokens.md, rules.md and AGENTS.md), the text and diagrams of the docs
+site, and the screenshots in docs/img.
+
+The source code, the design tokens, the CSS and the JavaScript are covered by the MIT
+licence in the file LICENSE.
+
+You are free to:
+  Share: copy and redistribute the material in any medium or format.
+  Adapt: remix, transform and build on the material for any purpose, even commercially.
+
+Under these terms:
+  Attribution: you must give appropriate credit (for example "Singularity by Piyush
+  Modi, https://piyushmodi.com/singularity/"), provide a link to the licence, and
+  indicate if changes were made. You may do so in any reasonable manner, but not in any
+  way that suggests the licensor endorses you or your use.
+  No additional restrictions: you may not apply legal terms or technological measures
+  that legally restrict others from doing anything the licence permits.
+
+The full legal text is at https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+No warranty. The material is provided "as is".

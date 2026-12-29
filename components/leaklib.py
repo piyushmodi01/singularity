@@ -2,7 +2,7 @@
 and the scan for names that must not appear in them. Standard library only."""
 import re, zipfile, pathlib
 
-ALLOW_FILES = ["LICENSE", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "MAINTAINING.md", "SECURITY.md", "CODE_OF_CONDUCT.md",
+ALLOW_FILES = ["LICENSE", "LICENSE-DOCS", "README.md", "CHANGELOG.md", "CONTRIBUTING.md", "MAINTAINING.md", "SECURITY.md", "CODE_OF_CONDUCT.md",
                "API.md", "VERSION", "package.json", ".gitignore", "design/index.html", "design/tests.html"]
 ALLOW_DIRS = ["tokens", "components", "packages", "skills/singularity", "skills/singularity-new-component", "design/_src",
               "design/dist", "design/starter-kit/src", ".github", "docs"]

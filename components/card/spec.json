@@ -237,5 +237,20 @@
       }
     ],
     "stageHeight": 240
+  },
+  "guidance": {
+    "use": [
+      "Give a card one idea, a title and one primary action.",
+      "Use a flat card for quiet groups on a card-coloured page."
+    ],
+    "avoid": [
+      "Card inside card.",
+      "More than one primary action per card.",
+      "A clickable card that also holds buttons."
+    ],
+    "keyboard": [
+      "An interactive card is one Tab stop.",
+      "Enter or Space activates it."
+    ]
   }
 }

@@ -40,6 +40,11 @@ def check_component(d):
     spec=json.load(open(d/'spec.json'));css=(d/f'{d.name}.css').read_text();name=spec.get('component',d.name);cls=spec['class']
     rule(f'{name}: spec component name matches its folder',name==d.name,f'{name} vs {d.name}')
     rule(f'{name}: spec has no surfaces field','surfaces' not in spec,'remove it')
+    g=spec.get('guidance') or {}
+    rule(f'{name}: has a summary and at least two accessibility notes',len(str(spec.get('summary','')))>=20 and len(spec.get('a11y',[]))>=2,'add summary and a11y notes')
+    rule(f'{name}: has at least two do and two do not lines',len(spec.get('do',[]))>=2 and len(spec.get('dont',[]))>=2,'add do and dont to spec.json')
+    rule(f'{name}: has guidance (use, avoid, keyboard)',all(g.get(k) for k in ('use','avoid','keyboard')),'add guidance.use, .avoid and .keyboard')
+    rule(f'{name}: lists its keyboard behaviour',len(spec.get('keyboard',[]))>=1,'add keyboard')
     ve=viewer_lib.validate(spec)
     if spec.get('viewerExempt') and 'viewer' not in spec:rule(f'{name}: viewer exemption has a reason',len(str(spec['viewerExempt']))>=20,'give the reason in viewerExempt')
     else:rule(f'{name}: viewer block valid and every template renders',not ve,'; '.join(ve[:2]))

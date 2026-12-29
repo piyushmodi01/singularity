@@ -16,8 +16,8 @@ Markup:
 <div class="row"><span class="sg-avatar sg-avatar--xs" role="img" aria-label="Maya Chen"><span class="sg-avatar__initials" aria-hidden="true">MC</span></span><span class="sg-avatar sg-avatar--sm" role="img" aria-label="Maya Chen"><span class="sg-avatar__initials" aria-hidden="true">MC</span></span><span class="sg-avatar sg-avatar--md" role="img" aria-label="Maya Chen"><span class="sg-avatar__initials" aria-hidden="true">MC</span></span><span class="sg-avatar sg-avatar--lg" role="img" aria-label="Maya Chen"><span class="sg-avatar__initials" aria-hidden="true">MC</span></span></div>
 ```
 
-Do: 
-Do not: 
+Do: Show the full name nearby, or give the avatar an aria-label with it. | Keep one colour per person everywhere. | End a group with +N after about five avatars. | Keep initials as the fallback behind an image.
+Do not: A status dot or badge on the avatar. | Colour to carry meaning. | Making an avatar clickable without a button or link around it. | Stretching it. It stays a circle at its size.
 Keyboard: None: Not interactive. Wrap in a button or link to act.
 
 ## Button (atom)
@@ -116,8 +116,8 @@ Markup:
 <div class="sg-accordion"><div class="sg-accordion__item"><h3 class="sg-accordion__heading"><button type="button" class="sg-accordion__trigger" id="ex1-t0" aria-expanded="true" aria-controls="ex1-p0"><span class="sg-accordion__number" aria-hidden="true"></span><span class="sg-accordion__title">What is included?</span><svg class="sg-icon sg-accordion__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="sg-accordion__panel" id="ex1-p0" role="region" aria-labelledby="ex1-t0"><div class="sg-accordion__inner"><div class="sg-accordion__content"><p>Every plan has the full component set and updates.</p></div></div></div></div><div class="sg-accordion__item"><h3 class="sg-accordion__heading"><button type="button" class="sg-accordion__trigger" id="ex1-t1" aria-expanded="false" aria-controls="ex1-p1"><span class="sg-accordion__number" aria-hidden="true"></span><span class="sg-accordion__title">How do I change my plan?</span><svg class="sg-icon sg-accordion__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="sg-accordion__panel" id="ex1-p1" role="region" aria-labelledby="ex1-t1"><div class="sg-accordion__inner"><div class="sg-accordion__content"><p>Open Settings, choose Plan, then pick a new one.</p></div></div></div></div><div class="sg-accordion__item"><h3 class="sg-accordion__heading"><button type="button" class="sg-accordion__trigger" id="ex1-t2" aria-expanded="false" aria-controls="ex1-p2"><span class="sg-accordion__number" aria-hidden="true"></span><span class="sg-accordion__title">Can I cancel at any time?</span><svg class="sg-icon sg-accordion__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div class="sg-accordion__panel" id="ex1-p2" role="region" aria-labelledby="ex1-t2"><div class="sg-accordion__inner"><div class="sg-accordion__content"><p>Yes. Access stays until the end of the period.</p></div></div></div></div></div>
 ```
 
-Do: 
-Do not: 
+Do: Write titles that say what is inside. | Use single mode when sections compete for attention, multiple when people compare. | Open the first section by default when most people need it. | Keep each panel short. Link out for long content.
+Do not: Hiding the content people need to finish a task. | Nesting an accordion, or a long form, inside a section. | Titles like 'More' or 'Details'. | An accordion for two or three short items. Show them.
 Keyboard: Tab: Moves between headers and open content | Enter, Space: Opens or closes the focused section | Down arrow, Up arrow: Next or previous header; wraps | Home, End: First or last header
 
 ## Banner (molecule)
@@ -130,8 +130,8 @@ Markup:
 <div class="sg-banner sg-banner--neutral" role="status"><span class="sg-banner__icon"><svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 7.2V11M8 5v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><div class="sg-banner__body"><p class="sg-banner__title"><span class="sg-sr-only">Note: </span>Maintenance on Friday</p><p class="sg-banner__text">The service will be slow from 9 to 10 pm.</p></div><div class="sg-banner__actions"><button class="sg-btn sg-btn--secondary sg-btn--sm" type="button">Review</button></div><button class="sg-btn sg-btn--ghost sg-btn--sm sg-btn--icon sg-banner__close" type="button" aria-label="Dismiss"><svg class="sg-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
 ```
 
-Do: 
-Do not: 
+Do: Use it for page or account news people should not miss. | Give one title, one short sentence and one clear action. | Pick the kind by what happened: success, warning, error or neutral. | Place it at the top of the content it is about.
+Do not: Using it for a result that fades away. Use a toast. | Stacking more than two banners. | Making an error dismissible while it remains. | Colour or the icon alone to carry the kind. Keep the hidden word.
 Keyboard: Tab: Action, then dismiss | Enter, Space: Activates the focused button
 
 ## Breadcrumbs (molecule)
@@ -284,7 +284,7 @@ Markup:
 <div class="sg-field sg-tokenfield" data-sg-tokenfield data-color="blue"><div class="sg-field__control"><ul class="sg-tokenfield__list"></ul><input class="sg-tokenfield__input" id="t1" autocomplete="off"><label class="sg-field__label" for="t1">Reviewers</label></div><div class="sg-field__foot"><p class="sg-field__help">Press Enter or comma to add. Paste a list to add many.</p></div><span class="sg-sr-only" data-sg-live aria-live="polite"></span></div>
 ```
 
-Do: Use it for open lists. For a fixed list, use select with multiple.
+Do: Use it for open lists. For a fixed list, use select with multiple. | Add on Enter or comma, and accept pasted lists. | Say the limit in the helper text when you set data-max. | Name the field in its label, such as Email addresses.
 Do not: More than about twenty tokens, without an overflow plan. | Validating on every keystroke. Validate on add.
 Keyboard: Enter, comma: Adds the typed text | Backspace on empty input: Removes the last token | Tab to a remove button, Enter: Removes that token | Paste: Splits on commas and new lines
 

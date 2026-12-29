@@ -228,5 +228,20 @@
       }
     ],
     "stageHeight": 420
+  },
+  "guidance": {
+    "use": [
+      "Let people type or pick. Show the format in the helper text.",
+      "Set min and max when only some days are valid, and say so."
+    ],
+    "avoid": [
+      "Far-past dates such as a birth date.",
+      "Disabling days without saying why.",
+      "Two pickers for a range without checking the order."
+    ],
+    "keyboard": [
+      "Arrow Down opens it. Arrow keys move by day or week.",
+      "Enter or Space picks. Esc closes."
+    ]
   }
 }

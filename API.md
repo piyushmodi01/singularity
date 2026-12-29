@@ -1,6 +1,6 @@
 # Singularity JavaScript API
 
-Version 0.1.0 (a draft: the API may change before 1.0). MIT licence.
+Version 0.1.0 (a draft: the API may change before 1.0). Code MIT, docs CC BY 4.0.
 
 **Browser support:** the last two years of evergreen Chrome, Edge, Safari and Firefox. Two features need newer versions. `@property` (the primary button glow) needs Chrome 85, Safari 16.4 or Firefox 128; without it the glow still shows but its position does not animate smoothly. `dvh` (height caps on overlays, menus and the side nav) needs Chrome 108, Safari 15.4 or Firefox 101; without it the cap is dropped, so a tall overlay on a short screen scrolls with the page instead of inside itself (the side nav falls back to `vh`). `color-mix()`, `:has()` and `@container` have `@supports` fallbacks: a plainer page, not lost features. Print styles hide navigation and reset colours. `prefers-contrast: more`, `prefers-reduced-motion` and forced colours are handled.
 

@@ -38,7 +38,7 @@ with zipfile.ZipFile(ZIP) as z:
 kit = Path(tmp.name) / "singularity-starter"
 
 # ---- layout of the zip
-for rel in ["AGENTS.md", "CLAUDE.md", ".cursorrules", "index.html", "LICENSE", "README.txt", "VERSION",
+for rel in ["AGENTS.md", "CLAUDE.md", ".cursorrules", "index.html", "LICENSE", "LICENSE-DOCS", "README.txt", "VERSION",
             "singularity/tokens.css", "singularity/singularity.css", "singularity/singularity.js", "singularity/components.md",
             "singularity/components.json", "singularity/components-compact.md", "singularity/tokens.md", "singularity/rules.md",
             "singularity/check.py", "singularity/fonts/OFL.txt", "examples/login.html", "examples/settings.html",
@@ -121,7 +121,7 @@ ok("(no description yet)" not in tokens, "tokens.md has tokens without a descrip
 # ---- leaks: no internal names anywhere in the kit (README.txt is the docs owner's file: its public contact line is not scanned)
 LEAK = re.compile("|".join(["atl" + "as", "places " + "central", "places " + "tech", "app" + "le", "piyush", "singularity-ds", "/Us" + "ers/", r"\bsurf" + r"aces?\b", r"[\w.+-]+@[\w-]+\.[\w.]+"]), re.I)
 for f in kit.rglob("*"):
-    if f.is_file() and f.suffix in (".md", ".json", ".html", ".py", ".txt", ".css", ".js", "") and f.name not in ("LICENSE", "README.txt") and "fonts" not in f.parts:
+    if f.is_file() and f.suffix in (".md", ".json", ".html", ".py", ".txt", ".css", ".js", "") and f.name not in ("LICENSE", "LICENSE-DOCS", "README.txt") and "fonts" not in f.parts:
         for n, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
             m = LEAK.search(line)
             if m and f.suffix not in (".css", ".js"):

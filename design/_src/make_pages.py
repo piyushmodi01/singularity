@@ -126,7 +126,7 @@ body=f"""<div class="wrap head">{crumbs([('Home','#/'),('Build with AI','')])}<h
 <section class="sec" id="advanced"><div class="wrap"><h2>Advanced</h2><p class="note">Agent skills for people who work on Singularity itself. You do not need them to build with the starter.</p></div></section>
 {skill_block('skills/singularity/SKILL.md','Claude skill: build and review','Builds from Singularity components and tokens only, says so when the system lacks a component, and reviews the result at phone, tablet and laptop widths. It expects the full repository (<code>components/check_page.py</code>), not only the starter.')}
 {skill_block('skills/singularity-to-sketch/SKILL.md','HTML to Sketch (internal tool, advanced)','Turns a rendered Singularity page into editable Sketch layers. It needs a Sketch tool setup that is not part of the starter, and its build step is not tested end to end.')}
-<section class="sec" id="licence"><div class="wrap"><p class="note">{STATUS_LINE} A Figma skill is not built.</p></div></section>"""
+<section class="sec" id="licence"><div class="wrap"><p class="note">{STATUS_LINE} A Figma skill is not built.</p><p class="note">{HELP_LINE}</p></div></section>"""
 page('Build with AI','agents',body,desc='Download the starter and let an AI agent build with Singularity.')
 # ---------- what changed
 def changelog():

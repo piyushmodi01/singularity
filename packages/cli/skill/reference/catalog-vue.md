@@ -10,8 +10,8 @@ A round picture, initials or icon for a person or thing. A group stacks avatars 
 
 Import: `import {  } from "@singularity-ds/vue"`
 
-Do: 
-Do not: 
+Do: Show the full name nearby, or give the avatar an aria-label with it. | Keep one colour per person everywhere. | End a group with +N after about five avatars. | Keep initials as the fallback behind an image.
+Do not: A status dot or badge on the avatar. | Colour to carry meaning. | Making an avatar clickable without a button or link around it. | Stretching it. It stays a circle at its size.
 Keyboard (built in, do not re-implement): None: Not interactive. Wrap in a button or link to act.
 
 ## Button (atom)
@@ -171,8 +171,8 @@ A stack of headings that each show or hide a section. Single mode keeps one open
 
 Import: `import {  } from "@singularity-ds/vue"`
 
-Do: 
-Do not: 
+Do: Write titles that say what is inside. | Use single mode when sections compete for attention, multiple when people compare. | Open the first section by default when most people need it. | Keep each panel short. Link out for long content.
+Do not: Hiding the content people need to finish a task. | Nesting an accordion, or a long form, inside a section. | Titles like 'More' or 'Details'. | An accordion for two or three short items. Show them.
 Keyboard (built in, do not re-implement): Tab: Moves between headers and open content | Enter, Space: Opens or closes the focused section | Down arrow, Up arrow: Next or previous header; wraps | Home, End: First or last header
 
 ## Banner (molecule)
@@ -180,8 +180,8 @@ A message that sits in the page until it is dealt with or dismissed. Four kinds:
 
 Import: `import {  } from "@singularity-ds/vue"`
 
-Do: 
-Do not: 
+Do: Use it for page or account news people should not miss. | Give one title, one short sentence and one clear action. | Pick the kind by what happened: success, warning, error or neutral. | Place it at the top of the content it is about.
+Do not: Using it for a result that fades away. Use a toast. | Stacking more than two banners. | Making an error dismissible while it remains. | Colour or the icon alone to carry the kind. Keep the hidden word.
 Keyboard (built in, do not re-implement): Tab: Action, then dismiss | Enter, Space: Activates the focused button
 
 ## Breadcrumbs (molecule)
@@ -425,7 +425,7 @@ Props:
 ```
 v-model: `string[]`
 
-Do: Use it for open lists. For a fixed list, use select with multiple.
+Do: Use it for open lists. For a fixed list, use select with multiple. | Add on Enter or comma, and accept pasted lists. | Say the limit in the helper text when you set data-max. | Name the field in its label, such as Email addresses.
 Do not: More than about twenty tokens, without an overflow plan. | Validating on every keystroke. Validate on add.
 Keyboard (built in, do not re-implement): Enter, comma: Adds the typed text | Backspace on empty input: Removes the last token | Tab to a remove button, Enter: Removes that token | Paste: Splits on commas and new lines
 

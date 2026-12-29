@@ -295,6 +295,8 @@ def md_details(c):
         L.append("- Keyboard: " + "; ".join("%s: %s" % (k[0], k[1]) for k in c["keyboard"]))
     if c["accessibility"]:
         L.append("- Accessibility: " + " ".join(a if a.endswith(".") else a + "." for a in c["accessibility"]))
+    if c["do"]:
+        L.append("- Do: " + " ".join(d if d.endswith(".") else d + "." for d in c["do"]))
     if c["dont"]:
         L.append("- Avoid: " + " ".join(d if d.endswith(".") else d + "." for d in c["dont"]))
     L.append("- JS init: %s" % c["js"]["init"])

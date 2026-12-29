@@ -39,3 +39,6 @@ Needs python3 and node; the browser checks (3 to 5 below) also need headless Chr
 
 ## Releases
 Edit `CHANGELOG.md` and `VERSION` (one line, for example `0.2.0`), then run `python3 design/_src/make_all.py --keep-going`. It copies the number into `packages/*/package.json`, `Singularity.version`, the banners, `API.md`, `README.md` and the starter zip, and `components/check_version.py` fails if any place disagrees.
+
+## Licence of contributions
+By contributing you agree that code is released under the MIT licence (LICENSE) and documentation under CC BY 4.0 (LICENSE-DOCS).

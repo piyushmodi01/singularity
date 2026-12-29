@@ -189,5 +189,17 @@
       }
     ],
     "stageHeight": 180
-  }
+  },
+  "do": [
+    "Use it for page or account news people should not miss.",
+    "Give one title, one short sentence and one clear action.",
+    "Pick the kind by what happened: success, warning, error or neutral.",
+    "Place it at the top of the content it is about."
+  ],
+  "dont": [
+    "Using it for a result that fades away. Use a toast.",
+    "Stacking more than two banners.",
+    "Making an error dismissible while it remains.",
+    "Colour or the icon alone to carry the kind. Keep the hidden word."
+  ]
 }
